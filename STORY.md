@@ -51,7 +51,7 @@ AGENTS.md stays free for the short pointer to canon.
 
 ## Undistilled Context
 
-7 active Stories.
+8 active Stories.
 
 - [Roadmap](stories/roadmap.md) — own linter and modular cluster with LiteLLM
 - [Another three showing up on its own](stories/another-three-showing-up.md) (SPECULATIVE)
@@ -60,6 +60,7 @@ AGENTS.md stays free for the short pointer to canon.
 - [A Channel for Design](stories/a-channel-for-design.md) (BLOCKED: second working Kind) — the Value landed and the Catalog in `like-to-move-it` has its API entry
 - [Common Language Aligns](stories/common-language-aligns.md) — psychology and common language as small, calibrated contributions to alignment
 - [Code Generation Needs an Understandability and Change-Cost Trial](stories/code-generation-benchmark.md) (MOVING: Luna High G-L Dove failed the adapter contract; Sonnet High G-L Dove and Caveman passed it; vanilla on Sonnet, understandability/change-cost metrics, smaller cases and replications remain) — compare vanilla, Caveman and Dove against School on correctness, boundaries, understandability and change cost
+- [Add Negative Controls to Past Experiments](stories/negative-controls-for-experiments.md) (BLOCKED: missing control runs) — add recorded negative controls to past summary, DeLaCase, code-generation and coercion experiments
 
 ## Provenance Map
 
