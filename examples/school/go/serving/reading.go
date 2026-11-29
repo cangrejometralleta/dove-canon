@@ -67,7 +67,8 @@ func MatchRoutePattern(pattern, rawPath string) (map[string]string, bool) {
 	return names, true
 }
 
-// ReadQueryValues Takes the first Value of a repeated Key; a Pair that cannot be Decoded is Dropped.
+// ReadQueryValues Takes the first Value of a repeated Key, keeping an undecodable Part raw
+// so downstream validation can Reject malformed Values instead of Treating them as absent.
 func ReadQueryValues(rawQuery string) map[string]string {
 	values := map[string]string{}
 	if rawQuery == "" {
@@ -76,17 +77,21 @@ func ReadQueryValues(rawQuery string) map[string]string {
 
 	for _, pair := range strings.Split(rawQuery, "&") {
 		rawName, rawValue, _ := strings.Cut(pair, "=")
-		name, nameErr := url.QueryUnescape(rawName)
-		value, valueErr := url.QueryUnescape(rawValue)
-		if nameErr != nil || valueErr != nil {
-			continue
-		}
+		name := decodeQueryPart(rawName)
 		if _, taken := values[name]; !taken {
-			values[name] = value
+			values[name] = decodeQueryPart(rawValue)
 		}
 	}
 
 	return values
+}
+
+func decodeQueryPart(raw string) string {
+	if decoded, err := url.QueryUnescape(raw); err == nil {
+		return decoded
+	}
+
+	return raw
 }
 
 // WriteResponse Renders the Script's Response: JSON, and no Body for a 204.

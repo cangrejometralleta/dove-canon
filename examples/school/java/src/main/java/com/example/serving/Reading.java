@@ -70,7 +70,7 @@ public final class Reading {
     return Optional.of(names);
   }
 
-  /** readQueryValues Takes the first Value of a repeated Key; a Pair that cannot be Decoded is Dropped. */
+  /** readQueryValues Takes the first Value of a repeated Key, keeping an undecodable Part raw. */
   static Map<String, String> readQueryValues(String rawQuery) {
     Map<String, String> values = new HashMap<>();
     if (rawQuery == null || rawQuery.isEmpty()) {
@@ -79,17 +79,20 @@ public final class Reading {
 
     for (String pair : rawQuery.split("&")) {
       int equals = pair.indexOf('=');
-      String name = equals < 0 ? pair : pair.substring(0, equals);
-      String value = equals < 0 ? "" : pair.substring(equals + 1);
-      try {
-        values.putIfAbsent(URLDecoder.decode(name, StandardCharsets.UTF_8),
-            URLDecoder.decode(value, StandardCharsets.UTF_8));
-      } catch (IllegalArgumentException undecodable) {
-        continue;
-      }
+      String rawName = equals < 0 ? pair : pair.substring(0, equals);
+      String rawValue = equals < 0 ? "" : pair.substring(equals + 1);
+      values.putIfAbsent(decodeQueryPart(rawName), decodeQueryPart(rawValue));
     }
 
     return values;
+  }
+
+  private static String decodeQueryPart(String raw) {
+    try {
+      return URLDecoder.decode(raw, StandardCharsets.UTF_8);
+    } catch (IllegalArgumentException undecodable) {
+      return raw;
+    }
   }
 
   /** writeReply Renders the Script's Response: JSON, and no Body for a 204. */

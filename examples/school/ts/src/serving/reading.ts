@@ -69,7 +69,7 @@ export function matchRoutePattern(pattern: string, rawPath: string): Record<stri
   return names;
 }
 
-/** readQueryValues Takes the first Value of a repeated Key; a Pair that cannot be Decoded is Dropped. */
+/** readQueryValues Takes the first Value of a repeated Key, keeping an undecodable Part raw. */
 export function readQueryValues(rawQuery: string): Record<string, string> {
   const values: Record<string, string> = {};
   if (rawQuery === '') {
@@ -80,15 +80,19 @@ export function readQueryValues(rawQuery: string): Record<string, string> {
     const equals = pair.indexOf('=');
     const rawName = equals < 0 ? pair : pair.slice(0, equals);
     const rawValue = equals < 0 ? '' : pair.slice(equals + 1);
-    try {
-      const name = decodeURIComponent(rawName.replaceAll('+', ' '));
-      values[name] ??= decodeURIComponent(rawValue.replaceAll('+', ' '));
-    } catch {
-      continue;
-    }
+    const name = decodeQueryPart(rawName);
+    values[name] ??= decodeQueryPart(rawValue);
   }
 
   return values;
+}
+
+function decodeQueryPart(raw: string): string {
+  try {
+    return decodeURIComponent(raw.replaceAll('+', ' '));
+  } catch {
+    return raw;
+  }
 }
 
 /** readBoundedBody Reads at most one Byte past the Bound, and Drops a little more so the Socket stays Polite. */

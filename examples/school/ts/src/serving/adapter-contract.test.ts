@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { answerWith } from '../app/answers.ts';
+import { readPageRequest } from '../app/validation.ts';
 import { buildRequest, MAX_BODY_BYTES, type Libretto, type Request, type Server } from '../transport/transport.ts';
 import { ExpressServer } from './express/express-server.ts';
 import { matchRoutePattern } from './reading.ts';
@@ -69,3 +71,28 @@ test('aRoutePatternMatchesOnlyItsOwnShape', () => {
     assert.equal(matchRoutePattern('/students/{id}', path), undefined, path);
   }
 });
+
+for (const [name, adapter] of EVERY_ADAPTER) {
+  test(`${name}KeepsUndecodableQueryValuesSoValidationRejectsThem`, async () => {
+    const libretto: Libretto = {
+      routes: [
+        { method: 'GET', pattern: '/students', handle: answerWith(200, async (request) => readPageRequest(request)) },
+      ],
+      unknown: async () => ({ status: 404, body: undefined }),
+    };
+
+    const running = await adapter.serveRoutes(libretto, ANY_FREE_PORT);
+    const at = (target: string) => `http://localhost:${running.port}${target}`;
+    try {
+      for (const target of ['/students?page=%ZZ', '/students?size=%ZZ', '/students?page=0&size=%ZZ']) {
+        const reply = await fetch(at(target));
+        assert.equal(reply.status, 400, target);
+      }
+
+      const ignored = await fetch(at('/students?foo=%ZZ&page=0&size=2'));
+      assert.equal(ignored.status, 200);
+    } finally {
+      await running.close();
+    }
+  });
+}

@@ -3,6 +3,8 @@ package com.example.serving;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.example.app.Answers;
+import com.example.app.Validation;
 import com.example.serving.spring.SpringServer;
 import com.example.serving.stdlib.StdlibServer;
 import com.example.transport.Libretto;
@@ -11,15 +13,18 @@ import com.example.transport.Response;
 import com.example.transport.Route;
 import com.example.transport.Server;
 
+import java.io.ByteArrayInputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -105,5 +110,25 @@ class AdapterContractTest {
 
       assertEquals(Request.MAX_BODY_BYTES + 1, seen.get().body().length);
     }
+  }
+
+  // Exercises Reading directly because JDK HttpServer rejects malformed % escapes before reaching StdlibServer.
+  @Test
+  void undecodableQueryValuesStillFailPageValidation() throws Exception {
+    Libretto libretto = new Libretto(
+        List.of(new Route("GET", "/students", Answers.answerWith(200, request -> Validation.readPageRequest(request)))),
+        request -> new Response(404, null));
+
+    for (String rawQuery : List.of("page=%ZZ", "size=%ZZ", "page=0&size=%ZZ")) {
+      Reply reply = Reading.answerExchange(libretto, "GET", "/students", rawQuery, Map.of(),
+          new ByteArrayInputStream(new byte[0]));
+      assertEquals(400, reply.status(), rawQuery);
+      assertEquals("{\"error\":\"page or size is not valid\"}",
+          new String(reply.json().orElseThrow(), StandardCharsets.UTF_8), rawQuery);
+    }
+
+    Reply ignored = Reading.answerExchange(libretto, "GET", "/students", "foo=%ZZ&page=0&size=2", Map.of(),
+        new ByteArrayInputStream(new byte[0]));
+    assertEquals(200, ignored.status());
   }
 }
