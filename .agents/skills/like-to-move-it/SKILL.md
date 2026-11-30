@@ -117,6 +117,13 @@ Three Groups. The Line, the Boundary, the Project.
     for required formats. Generate unsupported Copies from that source;
     never maintain them by hand.
 
+16. **Cat and Mouse** — With an explicit Spec or Contract, split Verification
+    across opposing Roles: `dev` writes unit Tests and Surfaces ambiguities
+    instead of guessing; `qa` tests from the Contract outside with smoke
+    Checks and plain-language Questions. Clarify Ambiguities together,
+    escalate any Dispute or relaxed Guarantee to the `Person`, and hold the
+    frozen Contract through the Cycle.
+
 **Anti-patterns to flag** — more than three responsibilities in one
 unit; a name with no verb; a function with no clear return.
 
@@ -191,6 +198,7 @@ Came from one practice and has not yet survived a second.
 **The Project** —
 [Constants](../../../rules/constants.md) ·
 [Tests](../../../rules/tests.md) *(Provisional)* ·
+[Cat and Mouse](../../../rules/cat-and-mouse.md) ·
 [Scripts](../../../rules/scripts.md) *(Provisional)* ·
 [Entrypoints](../../../rules/entrypoints.md) *(Provisional)* ·
 [Vendor Integration](../../../rules/vendor-integration.md)

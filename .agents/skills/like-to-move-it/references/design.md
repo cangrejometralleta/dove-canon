@@ -87,6 +87,18 @@ the Real Holds the Proof that it Survives.
    A real Codebase Feeds; it does not Govern.
    The Story Climbs only if a second project Agrees.
 
+## Contract RoTaTion
+
+When generating from a Spec with opposing `dev` and `qa` Roles (see
+[Cat and Mouse](../../../../rules/cat-and-mouse.md)):
+
+- Let the Builder Surface ambiguities before code instead of guessing.
+- Let the Challenger Audit proposed rules for loopholes and contradictions.
+- Both Signatures clarify an Ambiguity; a Dispute or relaxed Guarantee
+  escalates to the `Person`.
+- Freeze the Contract for the Cycle, then let QA verify from the outside and
+  ask plain-language Questions.
+
 ## What it Returns
 
 Keep it to the Shape and its Decisions, never a Review.
@@ -115,4 +127,6 @@ Keep it to the Shape and its Decisions, never a Review.
   Name the other repository's Step and hand it over.
 - Never let the Origin Win a Disagreement with real running Code.
 - Never present a Decision without its Cost.
+- Never mutate or relax an active Contract alone; hold the frozen Cycle under
+  [Cat and Mouse](../../../../rules/cat-and-mouse.md).
 - Never commit; [PushIt](../../push-it/SKILL.md) does that.
