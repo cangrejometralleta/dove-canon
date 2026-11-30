@@ -116,6 +116,7 @@ RULES.md    el Cómo        reglas verificables, en rules/
 PATTERNS.md el Dónde       raíces que se repiten, en patterns/
 AGENTS.md   el Puntero     lo que un agente carga solo
 .agents/    agents/ y skills/, las operaciones
+cli/        CLI instalador @cangrejometralleta/dove (`build.sh` y `run.sh`)
 examples/   school/ en Go, Java y TypeScript; specs/ guarda lo que los genera
 docs/       la Presentación, en inglés y en español
 stories/    STORY.md, stories/ y chaos/: contexto, aún no canon
@@ -425,6 +426,27 @@ uno su propio pedido.
 Elige el Canon completo si quieres el agente Dove, sus skills y las Reglas,
 Valores y Patrones a los que apuntan. Elige la mini skill si solo quieres la
 voz conversacional breve de Dove en un proyecto existente.
+
+#### CLI instalador: `@cangrejometralleta/dove`
+
+Conecta el Canon completo (`vendor/dove-canon` + symlinks) o instala solo
+`cadencia-dove-mini` de forma interactiva desde la terminal:
+
+```sh
+npx @cangrejometralleta/dove init
+npx @cangrejometralleta/dove status
+npx @cangrejometralleta/dove check .
+npx @cangrejometralleta/dove check "the person guides the machine"
+```
+
+Directo desde GitHub o en local con [build.sh](cli/build.sh) y [run.sh](cli/run.sh):
+
+```sh
+npx github:cangrejometralleta/dove-canon init
+./cli/build.sh && ./cli/run.sh --help
+```
+
+Los comandos contextuales aceptan una cadena, archivo o directorio: `check`, `delacase`, `dirrty`, `stories`, `growth`, `handoff`, `join` y `push`.
 
 #### Canon completo: clone o submodule
 
