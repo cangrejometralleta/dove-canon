@@ -103,7 +103,7 @@ function printHelp(ctx) {
   stdout.write(`${renderBox(commands, theme, { title: theme.accent('Commands') })}\n\n`);
   stdout.write(`${renderBox(options, theme, { title: theme.accent('Options') })}\n\n`);
   stdout.write(`${theme.muted('Examples:')}\n`);
-  stdout.write(`  ${theme.ivory('npx @cangrejometralleta/dove init')}\n`);
+  stdout.write(`  ${theme.ivory('npx @joacorandom/dove init')}\n`);
   stdout.write(`  ${theme.ivory('dove check "the person guides the machine"')}\n`);
   stdout.write(`  ${theme.ivory('dove check README.md')}\n`);
   stdout.write(`  ${theme.ivory('dove check .')}\n`);

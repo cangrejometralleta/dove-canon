@@ -16,7 +16,7 @@ function trimUniformLeft(lines, count) {
 function buildInfoCardLines(version, subtitle, theme) {
   const badge = theme.badge(' DOVE ');
   const versionTag = theme.muted(`v${version}`);
-  const pkg = theme.ivory('@cangrejometralleta/dove');
+  const pkg = theme.ivory('@joacorandom/dove');
   const rule = theme.border('─────────────────────────────');
   const motto = theme.italic(theme.ivory(`"${DOVE_SIGNATURE}"`));
   const sub = subtitle ? theme.muted(subtitle) : theme.muted('Harness for Person & Agent');

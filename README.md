@@ -110,7 +110,7 @@ RULES.md    the How       verifiable rules, in rules/
 PATTERNS.md the Where     recurring roots, in patterns/
 AGENTS.md   the Pointer   what an agent loads on its own
 .agents/    agents/ and skills/, the operations
-cli/        @cangrejometralleta/dove installer CLI (`build.sh` and `run.sh`)
+cli/        @joacorandom/dove installer CLI (`build.sh` and `run.sh`)
 examples/   school/ in Go, Java and TypeScript; specs/ holds what generates them
 docs/       the Presentation, in English and Spanish
 stories/    STORY.md, stories/ and chaos/: context, not yet canon
@@ -417,16 +417,16 @@ Choose the full Canon when you want the Dove agent, its skills and the Rules,
 Values and Patterns those instructions refer to. Choose the mini skill when
 you only want Dove's concise conversational style in an existing project.
 
-#### CLI installer: `@cangrejometralleta/dove`
+#### CLI installer: `@joacorandom/dove`
 
 Wire the full Canon (`vendor/dove-canon` + symlinks) or install only
 `cadencia-dove-mini` interactively from the terminal:
 
 ```sh
-npx @cangrejometralleta/dove init
-npx @cangrejometralleta/dove status
-npx @cangrejometralleta/dove check .
-npx @cangrejometralleta/dove check "the person guides the machine"
+npx @joacorandom/dove init
+npx @joacorandom/dove status
+npx @joacorandom/dove check .
+npx @joacorandom/dove check "the person guides the machine"
 ```
 
 Directly from GitHub or locally via [build.sh](cli/build.sh) and [run.sh](cli/run.sh):

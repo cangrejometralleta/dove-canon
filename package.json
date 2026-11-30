@@ -1,8 +1,11 @@
 {
-  "name": "@cangrejometralleta/dove",
+  "name": "@joacorandom/dove",
   "version": "0.1.0",
   "description": "Installer and status CLI for Dove Canon and its portable agent skills.",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "bin": {
     "dove": "./cli/bin/dove.mjs"
   },

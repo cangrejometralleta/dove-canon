@@ -89,6 +89,7 @@ describe('Dove banner and theme', () => {
     });
     assert.match(out, /╭─/);
     assert.match(out, /DOVE/);
+    assert.match(out, /@joacorandom\/dove/);
     assert.match(out, /Low, slow, and here to help\./);
     assert.match(out, /\x1b\[38;2;/);
   });
