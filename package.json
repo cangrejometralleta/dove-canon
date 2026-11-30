@@ -1,0 +1,41 @@
+{
+  "name": "@cangrejometralleta/dove",
+  "version": "0.1.0",
+  "description": "Installer and status CLI for Dove Canon and its portable agent skills.",
+  "type": "module",
+  "bin": {
+    "dove": "./cli/bin/dove.mjs"
+  },
+  "files": [
+    "cli/",
+    ".agents/",
+    "rules/",
+    "patterns/",
+    "values/",
+    "AGENTS.md",
+    "RULES.md",
+    "VALUES.md",
+    "PATTERNS.md",
+    "README.md",
+    "README.es.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "./cli/build.sh",
+    "start": "./cli/run.sh",
+    "test": "node --test 'cli/test/**/*.test.mjs'"
+  },
+  "keywords": [
+    "dove-canon",
+    "ai-agents",
+    "skills",
+    "claude-code",
+    "codex",
+    "gemini",
+    "cli"
+  ],
+  "license": "MIT"
+}
