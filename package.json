@@ -7,7 +7,7 @@
     "access": "public"
   },
   "bin": {
-    "dove": "./cli/bin/dove.mjs"
+    "dove": "cli/bin/dove.mjs"
   },
   "files": [
     "cli/",
