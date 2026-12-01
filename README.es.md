@@ -217,6 +217,13 @@ La negrita es un segundo nivel y cuesta más: una por sección, o ninguna.
 [Channels](rules/channels.md) cuenta lo que una superficie puede cargar, y
 [Emoji](rules/emoji.md) marca un estado, uno por línea como máximo.
 
+Una primera [medición](references/delacase-measurement.md) sobre un
+procedimiento ficticio revisó la ubicación y el costo, no la comprensión. Solo
+con cambiar las mayúsculas se sumaron siete tokens (2,5 %), y las mayúsculas
+cayeron sobre 44 de 53 entradas marcadas a mano. Una prueba con un modelo como
+lector dejó a plain y a DeLaCase en el techo, así que si DeLaCase ayuda a leer
+sigue abierto. Una sola persona preparó las muestras y la clave.
+
 ## El Código
 
 Cada regla que gobierna código corre en [examples](examples).
@@ -386,6 +393,11 @@ DeLaCase apagado quedó por debajo. La
 [segunda corrida](references/cadencia-dove-token-benchmark.md#second-run-sonnet-at-high-effort-five-conditions-with-a-quality-check)
 detalla sus límites, entre ellos doce resúmenes por condición y un solo juez.
 
+Ninguna corrida puso un Control negativo junto a su resultado: vanilla es una
+línea base, no un Control hecho para fallar o quedarse plano.
+[Experiments](rules/experiments.md) pide uno antes de que un indicador cuente
+como Medición, así que la próxima corrida debería llevarlo.
+
 ### Las skills le dan nombre al trabajo recurrente
 
 Cada skill es una operación, y su archivo enlazado guarda los detalles.
@@ -537,6 +549,12 @@ Un Agente necesita una Sociedad: autoridad explícita, señales independientes,
 el derecho a detenerse y un humano a quien escalar.
 [Coercion](rules/coercion.md) guarda las reglas. Nadie inventa permiso, nadie
 toma represalias, y la presión no puede hacer parecer necesario un daño.
+
+[Cat and Mouse](rules/cat-and-mouse.md) aplica la misma Sociedad a una
+construcción. `dev` entrega un cambio y `qa` intenta romperlo desde el
+Contrato que vive fuera del código. Ninguno modifica el Contrato por sí solo, y
+cualquier desacuerdo, o cualquier propuesta que relaje una garantía, va a la
+Persona.
 
 ## El Nombre
 

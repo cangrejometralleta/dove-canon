@@ -208,6 +208,13 @@ Bold is a second tier and costs more: one per section, or none.
 [Channels](rules/channels.md) counts what a surface can carry, and
 [Emoji](rules/emoji.md) marks a state, one per line at most.
 
+A first [measurement](references/delacase-measurement.md) on one fictional
+procedure checked placement and cost, not comprehension. Capitalization alone
+added seven tokens (2.5%), and the capitals landed on 44 of 53 hand-keyed
+entries. A model reader trial scored plain and DeLaCase at the ceiling, so
+whether DeLaCase helps reading is still open. One author prepared the samples
+and the key.
+
 ## The Code
 
 Every rule that governs code runs in [examples](examples).
@@ -376,6 +383,11 @@ rose above vanilla; with DeLaCase off it stayed below. The
 [second run](references/cadencia-dove-token-benchmark.md#second-run-sonnet-at-high-effort-five-conditions-with-a-quality-check)
 lists its limits, among them twelve summaries per condition and a single judge.
 
+Neither run set a negative Control beside its result: vanilla is a baseline,
+not a Control built to fail or stay flat. [Experiments](rules/experiments.md)
+asks for one before a gauge counts as a Measurement, so the next run should
+carry it.
+
 ### Skills give recurring work a name
 
 Each skill is one operation, and its linked file holds the details.
@@ -528,6 +540,11 @@ An Agent needs a Society: explicit authority, independent signals, the right
 to stop and a human to escalate to. [Coercion](rules/coercion.md) holds the
 rules. Nobody invents permission, nobody retaliates, and pressure is not
 allowed to make harm look necessary.
+
+[Cat and Mouse](rules/cat-and-mouse.md) applies the same Society to a build.
+`dev` ships a change and `qa` tries to break it from the Contract outside the
+code. Neither Mutates the Contract alone, and any disagreement, or any proposal
+that relaxes a guarantee, goes to the Person.
 
 ## The Name
 
