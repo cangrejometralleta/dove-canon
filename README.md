@@ -339,8 +339,8 @@ Its bounds are explicit:
 - After three writing turns or three files touched, consider [2-become-1](.agents/skills/2-become-1/SKILL.md).
 
 It also hooks the session lifecycle. A durable edit calls `remember-the-day`.
-The greetings `ha dove`, `hey dove`, `yo dove`, `hi dove`, `sup dove`,
-`ring dove` and `ring ring dove` call `yo-yo-yo`. Ask for `til` to recap the
+The greetings `hey dove`, `yo dove`, `hi dove` and `sup dove` call
+`yo-yo-yo`. Ask for `til` to recap the
 session since the previous TIL or YoYoYo recap. The farewell `bye dove` calls
 `bye-bye-bye`, which writes the handoff and ends with that three-act recap.
 When a detour leaves the original purpose pending, Dove
@@ -448,7 +448,7 @@ npx github:cangrejometralleta/dove-canon init
 ./cli/build.sh && ./cli/run.sh --help
 ```
 
-Contextual skill commands accept a string, file, or directory: `check`, `delacase`, `dirrty`, `stories`, `growth`, `handoff`, `join`, and `push`.
+Contextual skill commands accept a string, file, or directory: `check`, `delacase`, `dirrty`, `stories`, `growth`, `handoff` (aliases `yo`, `hey`, `hi` and `sup`), `join`, and `push`.
 
 #### Full Canon: clone or submodule
 

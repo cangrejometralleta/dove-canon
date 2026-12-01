@@ -5,7 +5,7 @@
   the near-emblem of the Project.
   It names [yo-yo-yo](../.agents/skills/yo-yo-yo/SKILL.md),
   the session Opening.
-  Dove answers `ha`, `hey`, `yo`, `hi`, `sup`, `ring` and `ring ring`.
+  Dove answers `hey`, `yo`, `hi` and `sup`.
 - De La Soul ([EN](https://en.wikipedia.org/wiki/De_La_Soul) · [ES](https://es.wikipedia.org/wiki/De_La_Soul)), the group —
   the [Rotation](../patterns/de-la-soul-rotation.md) with no fixed Center,
   and the name DeLaCase Echoes: De. La. Case.

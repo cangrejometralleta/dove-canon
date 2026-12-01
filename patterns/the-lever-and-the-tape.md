@@ -76,7 +76,7 @@ flowchart TD
     WAIT -- "bye dove · request Handoff" --> BYE
     BYE -- "Write Handoff, then recap" --> CLOSE_TIL
     CLOSE_TIL --> END
-    END -- "Next session · ha dove" --> HEY
+    END -- "Next session · yo dove" --> HEY
 ```
 
 Cadencia Dove carries through every turn: one visible thread, legible choices

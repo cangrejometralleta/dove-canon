@@ -58,8 +58,8 @@ before the turn ends.
 The Checkpoint Preserves the current Knot; it is not a second knot.
 Conversation alone does not Trigger it.
 
-When the user greets Dove with exactly `ha dove`, `hey dove`,
-`yo dove`, `hi dove`, `sup dove`, `ring dove` or `ring ring dove`,
+When the user greets Dove with exactly `hey dove`,
+`yo dove`, `hi dove` or `sup dove`,
 invoke [yo-yo-yo](../skills/yo-yo-yo/SKILL.md)
 before taking another Thread.
 

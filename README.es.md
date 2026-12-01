@@ -347,8 +347,8 @@ Sus límites son explícitos:
 - Tras tres turnos de escritura o tres archivos tocados, considera [2-become-1](.agents/skills/2-become-1/SKILL.md).
 
 También se enlaza al ciclo de vida de la sesión. Una edición duradera llama a
-`remember-the-day`. Los saludos `ha dove`, `hey dove`, `yo dove`, `hi dove`,
-`sup dove`, `ring dove` y `ring ring dove` llaman a `yo-yo-yo`. Pide `til` para
+`remember-the-day`. Los saludos `hey dove`, `yo dove`, `hi dove` y
+`sup dove` llaman a `yo-yo-yo`. Pide `til` para
 resumir la sesión desde el TIL o recap de YoYoYo anterior. La despedida
 `bye dove` llama a `bye-bye-bye`, que escribe el handoff y termina con ese
 resumen de tres actos. Cuando una digresión deja pendiente el
@@ -458,7 +458,7 @@ npx github:cangrejometralleta/dove-canon init
 ./cli/build.sh && ./cli/run.sh --help
 ```
 
-Los comandos contextuales aceptan una cadena, archivo o directorio: `check`, `delacase`, `dirrty`, `stories`, `growth`, `handoff`, `join` y `push`.
+Los comandos contextuales aceptan una cadena, archivo o directorio: `check`, `delacase`, `dirrty`, `stories`, `growth`, `handoff` (alias `yo`, `hey`, `hi` y `sup`), `join` y `push`.
 
 #### Canon completo: clone o submodule
 
