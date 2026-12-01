@@ -148,6 +148,23 @@ describe('Workspace triage and contextual check router', () => {
   });
 });
 
+describe('Greeting aliases', () => {
+  it('runs the handoff check through the Dove greetings', async () => {
+    const viaHandoff = makeMemoryStream();
+    const viaYo = makeMemoryStream();
+    const io = (stdout) => ({ stdout, cwd: REPO_ROOT, packageRoot: REPO_ROOT });
+    assert.equal(await runDoveCli(['handoff', '--no-logo', '--plain'], io(viaHandoff)), 0);
+    assert.equal(await runDoveCli(['yo', '--no-logo', '--plain'], io(viaYo)), 0);
+    assert.equal(viaYo.read(), viaHandoff.read());
+
+    for (const greeting of [['hey'], ['hi'], ['sup'], ['hey', 'dove'], ['yo', 'dove']]) {
+      const out = makeMemoryStream();
+      assert.equal(await runDoveCli([...greeting, '--no-logo', '--plain'], io(out)), 0);
+      assert.equal(out.read(), viaHandoff.read());
+    }
+  });
+});
+
 describe('PushIt inspection and execution', () => {
   it('inspects repository push plan and runs dry-run without mutating Git', async () => {
     const plan = inspectPushPlan(REPO_ROOT);

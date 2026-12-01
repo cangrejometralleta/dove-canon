@@ -404,7 +404,7 @@ Cada skill es una operación, y su archivo enlazado guarda los detalles.
 
 | Cuándo | Skill | Qué hace |
 | --- | --- | --- |
-| `ha dove`, `hey dove`, `yo dove`, `hi dove`, `sup dove`, `ring dove`, `ring ring dove`, `hola`, `catch me up`, `what remains?`, `where did we leave off?`, `¿en qué quedamos?` o `¿qué falta?` | [yo-yo-yo](.agents/skills/yo-yo-yo/SKILL.md) | Sincroniza la rama, reconstruye el contexto y nombra un siguiente paso. |
+| `hey dove`, `yo dove`, `hi dove`, `sup dove`, `hola`, `catch me up`, `what remains?`, `where did we leave off?`, `¿en qué quedamos?` o `¿qué falta?` | [yo-yo-yo](.agents/skills/yo-yo-yo/SKILL.md) | Sincroniza la rama, reconstruye el contexto y nombra un siguiente paso. |
 | `what are our options?`, `where do we go from here?`, `what can we do next?`, `now what?`, `¿qué opciones tenemos?`, `¿qué hacemos ahora?` o `¿y ahora qué?` | [gimme-gimme-gimme](.agents/skills/gimme-gimme-gimme/SKILL.md) | Presenta hasta tres caminos distintos y concretos; `next-episode` deriva aquí cuando no hay un siguiente paso nombrado; los bloqueos van a `say-no-go`. |
 | Pide la voz conversacional de Dove o Cadencia Dove | [cadencia-dove](.agents/skills/cadencia-dove/SKILL.md) | Aplica el estilo y enmarcado de opciones sin necesitar al agente Dove. |
 | Pide el estilo corto de Dove o gastar menos tokens | [cadencia-dove-mini](.agents/skills/cadencia-dove-mini/SKILL.md) | Una Cadencia Dove compacta, con DeLaCase a pedido y sin links. `npx skills add cangrejometralleta/dove-canon --skill cadencia-dove-mini` la instala sola. |

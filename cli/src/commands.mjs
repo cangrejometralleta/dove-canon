@@ -60,6 +60,10 @@ function parseCliInput(argv) {
   });
 }
 
+// Greetings that call yo-yo-yo through the Dove agent: `hey dove`, `yo dove`, `sup dove`.
+const GREETING_COMMANDS = new Set(['yo', 'hey', 'hi', 'sup']);
+const HANDOFF_COMMANDS = new Set(['handoff', 'yo-yo-yo', ...GREETING_COMMANDS]);
+
 function printBanner(ctx, subtitle) {
   if (ctx.noLogo) return;
   const banner = renderDoveBanner({
@@ -85,7 +89,7 @@ function printHelp(ctx) {
     `${padVisible(theme.ivory('dove dirrty [path]'), 26)} ${theme.muted('Audit trailers, .agents shape, and PURGE_VALUE')}`,
     `${padVisible(theme.ivory('dove stories [dir]'), 26)} ${theme.muted('Rank pending Stories from STORY.md (stories-mini)')}`,
     `${padVisible(theme.ivory('dove growth [dir]'), 26)} ${theme.muted('Assess Git change growth (2-become-1)')}`,
-    `${padVisible(theme.ivory('dove handoff [dir]'), 26)} ${theme.muted('Compare .handoff.md with live Git state (yo-yo-yo)')}`,
+    `${padVisible(theme.ivory('dove yo [dir]'), 26)} ${theme.muted('Compare .handoff.md with live Git state (yo-yo-yo)')}`,
     `${padVisible(theme.ivory('dove push [dir]'), 26)} ${theme.muted('Group, validate, commit, and push changes (push-it)')}`,
   ];
 
@@ -412,8 +416,10 @@ export async function runDoveCli(argv, io = {}) {
       stdout.write(`${renderGrowthOutput(runGrowthCheck(target), ctx.theme)}\n`);
       return 0;
     }
-    if (command === 'handoff' || command === 'yo-yo-yo') {
-      const target = path.resolve(baseDir, positionals[1] || '.');
+    if (HANDOFF_COMMANDS.has(command)) {
+      // A spoken greeting such as `dove hey dove` is not a directory named "dove".
+      const rest = GREETING_COMMANDS.has(command) && positionals[1] === 'dove' ? positionals.slice(2) : positionals.slice(1);
+      const target = path.resolve(baseDir, rest[0] || '.');
       printBanner(ctx, `Continuity: ${path.basename(target)}`);
       stdout.write(`${renderHandoffOutput(runHandoffCheck(target), ctx.theme)}\n`);
       return 0;
