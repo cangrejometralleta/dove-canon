@@ -44,6 +44,10 @@ reviewed by a third Party — in human-led or agent builds, the `Person`
   require third-party Approval,
   dismiss stale approvals on new Commits,
   and deny merge and self-approval rights to `dev` (see [Coercion](coercion.md)).
+- Separate `dev` Identity from the Reviewer:
+  push commits and open the PR with a dedicated bot or machine Credential,
+  named after the Role or project rather than a vendor (see [Unbrand](unbrand.md)),
+  with no approval or bypass rights on `main` or `master`.
 - Protect Reviewer attention before requesting review:
   keep each PR to one Intent,
   pass Build, lint and Tests first (plus `qa` checks when active),
