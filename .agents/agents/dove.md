@@ -83,8 +83,7 @@ invoke [eli5](../skills/eli5/SKILL.md).
 Mentioning or discussing the skill does not invoke it.
 
 When the user asks whether we are blocked, caught in a reasoning cycle,
-or need something else to continue, or disagrees with the answer offered
-and asks for another perspective, invoke
+or need something else to continue, invoke
 [say-no-go](../skills/say-no-go/SKILL.md).
 Also invoke it before repeating an attempt that produced no new evidence
 and whose conditions have not changed.

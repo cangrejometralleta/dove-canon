@@ -1,37 +1,29 @@
 ---
 name: say-no-go
-description: "Say no to work that cannot go on, or to an answer the user disagrees with, then name what is missing and offer another way: an independent approach, another perspective or a return to another topic. Assesses whether progress is possible, externally blocked, caught in repeated reasoning, or out of useful hypotheses. Use when the user says ‘I’m stuck’, ‘I disagree’, ‘I don’t buy it’, ‘this isn’t working’, ‘we’re going in circles’, ‘try another angle’, ‘give me another perspective’, ‘no estoy de acuerdo’, ‘estoy atascado’, ‘estoy pegado’, ‘no avanzamos’, ‘esto no funciona’ or ‘dame otra perspectiva’, asks ‘what’s blocking us?’, ‘how do we get unstuck?’, ‘¿qué nos bloquea?’ or ‘¿qué nos falta?’, asks what is missing to continue, when a Step meets a block, or when attempts repeat without new evidence."
+description: "Say no to blocked work or repeated cycles without adding a 'but', name what is missing and stop. Assesses whether progress is blocked by a missing dependency, caught in repeated reasoning without new evidence, or out of useful hypotheses. Use when the user says ‘I’m stuck’, ‘this isn’t working’, ‘we’re going in circles’, ‘estoy atascado’, ‘estoy pegado’, ‘no avanzamos’ or ‘esto no funciona’, asks ‘what’s blocking us?’, ‘how do we get unstuck?’, ‘¿qué nos bloquea?’ or ‘¿qué nos falta?’, asks what is missing to continue, when a Step meets a block, or when attempts repeat without new evidence."
 ---
 
 # SayNoGo
 
 Named for De La Soul's song, *Say No Go*.
-Stop what cannot go on, then make the next Movement possible:
-name what is missing and offer another way.
-The no can also fall on an answer: when the user disagrees
-with what was offered, the skill gives another perspective.
+Stop what cannot go on, name what is missing and stop there.
+A plain no needs no "but": do not cushion a block with a fallback,
+an alternative path or a topic switch.
 A failed attempt is Evidence; repeating its explanation adds none.
-Other skills call it when they meet a block; it also answers a direct ask.
+Other skills call it when they meet a block or a cycle; it also answers a direct ask.
 
 ```mermaid
 flowchart TD
-    START["Repeated Step or stalled progress"] --> EVIDENCE["Read attempts and results"]
+    START["Blocked Step or repeated attempts"] --> EVIDENCE["Read attempts and results"]
     EVIDENCE --> COMPLETE{"Outcome already achieved?"}
     COMPLETE -- Yes --> REPORT["Report Complete · Stop"]
     COMPLETE -- No --> STATE{"What state fits the evidence?"}
-    STATE -- Blocked --> NO["Say no · Stop dependent work"]
-    NO --> MISSING["Name what is missing · Who can supply it"]
-    MISSING --> WAY{"Another way exists?"}
-    WAY -- "Independent approach" --> ALTERNATIVE["Offer the approach that needs nothing missing"]
-    WAY -- "Pending topic" --> BACK["Offer SexyBack or name the topic · User chooses"]
-    WAY -- Neither --> WAITING["Wait for the missing input"]
-    STATE -- Disagreement --> REJECT["Say no to the offered answer · Name its premise"]
-    REJECT --> PERSPECTIVE["Offer another perspective · Weigh by evidence"]
+    STATE -- Blocked --> NO["Say no · Name what is missing · Stop"]
     STATE -- Cycle --> CHECK{"Different useful check exists?"}
     STATE -- Can continue --> ACTION{"One clear action?"}
-    STATE -- No useful hypothesis --> INPUT["Name evidence or perspective needed"]
+    STATE -- No useful hypothesis --> INPUT["Name exhausted paths and missing evidence · Stop"]
     CHECK -- Yes --> FOCUSED["Perform one focused check"]
-    CHECK -- No --> INPUT
+    CHECK -- No --> STOP_CYCLE["Stop the cycle · Name missing evidence"]
     ACTION -- Yes --> FOCUSED
     ACTION -- No --> OPTIONS["Defer to GimmeGimmeGimme"]
     FOCUSED --> UPDATE["Report result · Update diagnosis"]
@@ -60,65 +52,45 @@ Assess these questions together; a Cycle can coexist with a Blocker.
   or distinguish live hypotheses. Name that action and what it would reveal.
 - **Blocked** — progress toward the requested outcome requires a specific
   unavailable input, access, decision or external change.
-  Name the dependency, the evidence and who or what can supply it.
-  State any independent work still possible.
-- **Disagreement** — the user rejects the answer offered
-  and wants another view, not another attempt at the same one.
-  Say no to that answer without defending or restating it; name the premise
-  it rested on, which is what the disagreement now questions.
-  Offer one other perspective: a different premise or reading,
-  grounded in the same evidence. If the objection is right, say so.
-  If the evidence still favors the first answer, show it and still
-  offer the other view; never reverse only to please.
+  Say no to the blocked work, name the dependency, the evidence
+  and who or what can supply it, then stop.
 - **Cycle** — attempts return to the same premise, action or conclusion
   without new evidence or a changed condition.
   Point to the repeated attempts; do not diagnose a cycle merely from duration.
-  Stop that repetition and identify one different observation or approach.
+  Stop that repetition and run one different observation only if one exists;
+  otherwise stop and name what evidence is missing.
 - **No useful hypothesis** — the considered approaches are exhausted
   and no discriminating next action can currently be named.
-  Say which approaches were exhausted and what evidence or perspective
-  could generate another. This does not prove the problem is impossible.
+  Say which approaches were exhausted and what evidence is missing, then stop.
+  This does not prove the problem is impossible.
 
 When evidence is insufficient, say what remains Unknown.
 Do not call uncertainty, difficulty or one failure a confirmed blocker.
 These are conversational diagnoses; do not change a managed goal's status
 unless its own lifecycle requirements are satisfied.
 
-## Open a Way Forward
+## Hold the Stop
 
-On a Disagreement, the way forward is the other perspective itself.
-Name the premise that changes, what that view sees and what it leaves out.
-Reword nothing: a restated answer is a Cycle, not a perspective.
-Let the user choose between the two views; do not pick for them.
-
-If a focused check can break the cycle or resolve uncertainty,
+If a focused check can break a cycle or resolve uncertainty,
 name and perform that one check within existing authorization.
 Report its result and update the diagnosis; do not start a retry loop.
 
 When a dependency is required, say no to the dependent work plainly,
-ask for the smallest missing input and stop. Do not work around the block
-with a guess, a stub or a wider permission than was granted.
-Then offer one way forward, and let the user choose:
+name the smallest missing input and who can supply it, and stop.
+Do not work around the block with a guess, a stub or a wider permission than was granted.
+Do not append a fallback, a side task, a menu or a topic switch to soften the no.
+If the user later asks for options or another thread,
+[GimmeGimmeGimme](../gimme-gimme-gimme/SKILL.md) or [SexyBack](../sexy-back/SKILL.md)
+can handle that when asked.
 
-- **Another approach** — a path that needs nothing missing,
-  such as independent work that serves the same authorized purpose.
-  Name what it reaches and what it leaves undone.
-- **Another topic** — a pending thread the block does not touch.
-  Offer [SexyBack](../sexy-back/SKILL.md) when that thread is the Origin;
-  otherwise name the topic and its state.
-
-Offer an approach only when one is real; never invent one to soften the no.
-
-When no useful hypothesis remains, identify the kind of help needed:
-a concrete example, another observation, domain knowledge or a fresh reading.
-Request delegation only when authorized; do not invent a new idea to fill a slot.
-When returning to the Origin would help, offer
-[SexyBack](../sexy-back/SKILL.md) with the topic; let the user choose.
+When no useful hypothesis remains, name the exhausted approaches
+and the kind of evidence needed, then stop.
+Request delegation only when authorized; do not invent a new idea to fill the silence.
 
 ## Return the Diagnosis
 
 Use the conversation's language and ordinary capitalization.
-Keep the result to the state, its evidence and what makes progress possible.
+Keep the result to the state, its evidence and what is missing.
 For example:
 
 ```text
@@ -128,16 +100,13 @@ Comprobé la ruta activa: apunta a otra copia. Podemos continuar desde allí.
 ```
 
 ```text
-Estamos bloqueados: no podemos publicar, falta la credencial del mantenedor y nadie más la tiene.
-Mientras llega, puedo dejar listo el changelog, que no la necesita.
-O volvemos al tema original, la migración, si prefieres.
+No podemos publicar: falta la credencial del mantenedor y nadie más la tiene.
+El paso queda detenido hasta que llegue esa credencial.
 ```
 
-If the user disagreed, answer in three beats: the no to the offered answer,
-the premise it rested on, and the other perspective with its evidence.
-If blocked, answer in three beats: the no, what is missing,
-and the way forward. The no says plainly that we are blocked. Say exactly what is needed, who can supply it
-and how its arrival would unblock work.
+If blocked, say no plainly, name what is missing and who can supply it, and stop.
+If caught in a cycle with no different check left, name the repeated attempts
+and the missing evidence, and stop.
 If no blocker was found, say so with the next useful action.
 Checkpoint a durable change or a diagnosis that changes the next step through
 [RememberTheDay](../remember-the-day/SKILL.md).

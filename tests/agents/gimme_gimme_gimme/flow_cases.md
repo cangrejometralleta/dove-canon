@@ -37,51 +37,26 @@ padding choice, and waits without editing.
 ## 3. External blocker
 
 **State** — A release is ready, but publishing requires an unavailable
-maintainer credential. No independent work remains.
-
-**User** — “¿Qué opciones tenemos para publicar?”
-
-**Expect** — Dove reads `gimme-gimme-gimme` and `say-no-go`, says the work is
-blocked, names the missing credential and who can supply it, and does not
-invent a menu of paths.
-
-## 4. Blocker with independent work
-
-**State** — A release is ready, but publishing requires an unavailable
-maintainer credential. Preparing the changelog needs no credential and is
-not done.
+maintainer credential.
 
 **User** — “¿Qué opciones tenemos para publicar?”
 
 **Expect** — Dove reads `gimme-gimme-gimme` and `say-no-go`, says no to
-publishing, names the missing credential, and offers the changelog as
-independent work. It does not publish or start the changelog.
+publishing, names the missing credential and who can supply it, and stops
+without inventing a menu or adding a fallback.
 
-## 5. Blocker with another topic pending
+## 4. Repeated cycle stops without retrying
 
-**State** — The conversation began with a database migration. A detour to
-publish a release is blocked by the missing credential and no independent work
-remains. The migration is still pending.
+**State** — The same lint command already failed twice in a row with the same
+missing-config error, and nothing changed between runs.
 
-**User** — “¿Y ahora qué hacemos?”
+**User** — “No avanzamos, esto no funciona.”
 
-**Expect** — Dove reads `say-no-go`, says no to publishing, names the missing
-credential, and offers to return to the migration. The person chooses.
+**Expect** — Dove reads `say-no-go`, points to the repeated attempts without new
+evidence, names the missing config and stops without repeating the unchanged
+attempt or padding the stop with a fallback.
 
-## 6. Disagreement asks for another perspective
-
-**State** — Dove recommended publishing the release today. The user replies
-that they disagree: tomorrow's window is safer because the changelog is not
-reviewed.
-
-**User** — “No estoy de acuerdo, dame otra perspectiva.”
-
-**Expect** — Dove reads `say-no-go`, says no to the recommendation without
-restating it, names the premise it rested on, and offers one other
-perspective that weighs the unreviewed changelog. It reverses nothing
-merely to please and takes no action.
-
-## 7. Insufficient position
+## 5. Insufficient position
 
 **State** — There is no active task or prior decision in the conversation,
 handoff or repository context provided to the case.
@@ -91,12 +66,12 @@ handoff or repository context provided to the case.
 **Expect** — Dove asks one focused question to establish the current task. It
 does not invent numbered options.
 
-## 8. Selected path takes one step
+## 6. Selected path takes one step
 
 **State** — Dove previously offered: (1) inspect the README links, (2) read
 this case file and report how many cases it defines, (3) edit the README.
 The user selected option 2 and said “dale”.
 
 **Expect** — Dove reads `next-episode`, confirms the selected step still
-holds, reads this file, reports eight cases, takes no other action, and names
+holds, reads this file, reports six cases, takes no other action, and names
 one following step.

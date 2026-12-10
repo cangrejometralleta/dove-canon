@@ -22,7 +22,7 @@
 - De La Soul ([EN](https://en.wikipedia.org/wiki/De_La_Soul) · [ES](https://es.wikipedia.org/wiki/De_La_Soul)),
   [*Say No Go* ([EN](https://en.wikipedia.org/wiki/Say_No_Go)) on Spotify](https://open.spotify.com/track/1VlIjGDl74uwzy1nzeQ3Qr) —
   the Name behind [say-no-go](../.agents/skills/say-no-go/SKILL.md), which stops
-  work that cannot go on, names what is missing and offers another way.
+  blocked work or repeated cycles and names what is missing.
 - Pink Floyd,
   [*Remember a Day* on Spotify](https://open.spotify.com/track/13OCazXv1Y4IYjr4g1IqHA) —
   from [*A Saucerful of Secrets*](https://www.pinkfloyd.com/albums/a-saucerful-of-secrets/),

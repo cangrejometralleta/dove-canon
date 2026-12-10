@@ -15,7 +15,7 @@ then leaves the choice with the user.
 flowchart TD
     START["Several paths compete or user asks for options"] --> POSITION["Read current intent and evidence"]
     POSITION --> BLOCKED{"A dependency prevents progress?"}
-    BLOCKED -- Yes --> SAYNOGO["Defer to SayNoGo · Name blocker · Offer another way"]
+    BLOCKED -- Yes --> SAYNOGO["Defer to SayNoGo · Name blocker · Stop"]
     BLOCKED -- No --> CHOICE{"Several distinct paths remain?"}
     CHOICE -- No --> STEP["Defer to NextEpisode · One clear Step"]
     CHOICE -- Yes --> FRAME["Frame up to three feasible paths"]

@@ -15,7 +15,7 @@ flowchart TD
     END["Session ends"]
 
     BACK["sexy-back<br/>Roll up the detour · Return to the origin"]
-    UNBLOCK["say-no-go<br/>Say no · Name what is missing · Offer another way or perspective"]
+    UNBLOCK["say-no-go<br/>Say no · Name the block or cycle · Stop"]
     CHECKPOINT["remember-the-day<br/>Save the current Thread"]
     TRANSFER["bye-bye-bye<br/>Pass the Thread to a paired repository"]
     PAYLOAD["Build a small context graph"]
@@ -64,9 +64,8 @@ flowchart TD
     WAIT -- "Ask about blockers or repeated reasoning" --> UNBLOCK
     NEXT -- "Before an unchanged retry" --> UNBLOCK
     OPTIONS -- "Progress blocked" --> UNBLOCK
-    WAIT -- "Disagree with the answer · Ask for another perspective" --> UNBLOCK
     UNBLOCK -- "Diagnosis changes the next step" --> CHECKPOINT
-    UNBLOCK -- "Conversation only · Missing input · Alternative or return" --> WAIT
+    UNBLOCK -- "Conversation only · Blocked or stopped" --> WAIT
     WAIT -- "Request commit and Push" --> COMMIT
     COMMIT --> PUSH_CHECK
     PUSH_CHECK -- Yes --> PUSH
@@ -118,7 +117,7 @@ condition for entering the flow.
 
 - [SexyBack](../.agents/skills/sexy-back/SKILL.md) Returns to the original purpose when requested.
   The detour Keeps its results and pending work.
-- [SayNoGo](../.agents/skills/say-no-go/SKILL.md) Stops what cannot go on and names what is missing.
-  It offers another approach or a return to another topic.
+- [SayNoGo](../.agents/skills/say-no-go/SKILL.md) Stops blocked work or repeated cycles and names what is missing.
+  It says no plainly and stops without adding a fallback or topic switch.
   A blocker Needs a dependency; a cycle Needs new evidence.
-  Exhausted hypotheses Need another observation or perspective.
+  Exhausted hypotheses Need another observation.
