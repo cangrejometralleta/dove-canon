@@ -36,6 +36,21 @@ One Adapter may Fill several Ports. The Composition Root Casts it once
 and Hands the same Object to each Port it Fills.
 The Service never Learns that two Questions have one Answerer.
 
+## Explicit Dependency Injection
+
+Every Layer Receives its Dependencies from Outside, through its Constructor
+or Parameters: no global Singleton, no Service Locator and no hidden Container.
+That is what Keeps the Core Testable with Fakes and Portable across Clouds.
+[Providers](../../../rules/providers.md) · [Layers](../../../rules/layers.md)
+
+- `compose` Holds the pure Composition: it Takes every Port and Returns the
+  `Libretto`, Importing no Cloud SDK, no ORM, no Filesystem and no Socket.
+- Each Runtime Entrypoint (`main` for a Container Server, or a Serverless
+  Entrypoint for Web Fetch or AWS Lambda) Builds its concrete Adapters,
+  Injects them into `compose`, and Mounts the `Libretto`.
+- Swapping a Store, a Registry, a Notifier or a Cloud Runtime Edits only its
+  Adapter and the Composition Root.
+
 ## The Failure that Stays Inside
 
 Two Providers Fail in two Ways, and the Spec Tells them Apart.
@@ -58,15 +73,16 @@ no Socket and no Wire Package.
 school     the Core: business Truth, no Provider, no Vendor
 app        the Service, its Ports, the Crossing and Validation
 handler    the Door: Routes and Handler methods
+compose    pure Dependency Injection: Wires Ports into a Libretto, zero Vendors
 transport  Request, Response and Route: the Shapes the Door and the Adapters Share; imports nothing
 wire       the Contract: every Shape a Client Sends or Receives
 faults     controlled Failures, each Carrying its Kind
-store      the only Package that Imports an ORM
+store      the only Package that Imports an ORM; Storage Models Live apart from Queries
 campus     the Registry and the Notifier, one Office Filling both Ports
 tokens     the Token Adapter, standard Library only
-serving    one Package per Framework; the Server and the Request Reading
+serving    pure Dispatch plus one Adapter per Framework or Cloud Runtime (Socket, Web Fetch, Lambda)
 settings   the strict JSON Loader, Validated at Startup
-main       Casts the Players and Picks an Adapter
+main       Casts the concrete Players, Injects them into compose, and Picks an Adapter
 ```
 
 ## Other Languages
@@ -78,7 +94,9 @@ A Language that is not Go Keeps the same Shape, and Answers these Questions its 
 - The Compiler Holds the Boundary where it Can. Where one Module cannot, a Test Reads the
   Imports of each Package and Fails when the Core Names a Vendor; it Says which Vendor may
   Live where, and the Build File is Part of the Check.
-- A Driver the Runtime Finds without an Import, as JDBC does, still Lives in the Store.
+- A Driver the Runtime Finds without an Import, as H2 behind Hibernate or JDBC does, still Lives in the Store.
+- Every Runtime Keeps an ORM Isolated inside `store` (GORM in Go, Drizzle in TypeScript, Hibernate / Jakarta Persistence in Java). Annotations such as `@Entity` Live only on Storage Models inside `store`, never on Business Models in `school`.
+- A Store Receives its ORM Session or Database Handle by Constructor Injection, beside a static Factory that Opens the local Store for Startup.
 - A Port is Named for one Object, and its Actions are that Object's: the Token Issuer
   Mints and Reads.
 - The Door Splits Reading: `serving` Reads Bytes, Method, Path and Headers, and `app`
@@ -93,7 +111,8 @@ A Language that is not Go Keeps the same Shape, and Answers these Questions its 
 ## The Three Shapes
 
 One Student Travels as a Wire Shape, a Business Shape and a Storage Shape.
-The Entity is never the DTO.
+The Entity is never the DTO, and the Storage/ORM Model Lives apart from both
+the Domain and the Repository Queries (`wire`, `school`, `store/models`).
 [Shapes](../../../rules/shapes.md)
 
 ## The Answer
@@ -130,7 +149,9 @@ and a Spec Line with no Test that Pins it is a Wish.
 | Reading, Listing and Dropping go through the Ports | `app`: `TestReadStudent*`, `TestListStudents*`, `TestDeleteStudent*`, `TestCreateCourse*`, `TestReadCourse*` |
 | Each of the Nine Routes Answers its Success Status | `handler`: `TestEachRouteAnswersWithItsDeclaredStatus` |
 | A Request is Checked in Form: Path, Body, Page | `app`: `TestReadPathNumberWantsAPositiveWholeNumber`, `TestReadJSONBodyRefusesAnythingButOneWholeObject`, `TestReadPageRequest*` |
-| Every Framework Answers the same Way | `serving`: `adaptertest.CheckAdapterAnswersTheSameWay`, run by the stdlib, chi and gin Adapters |
+| Every Framework and Cloud Adapter Answers the same Way | `serving`: `adaptertest.CheckAdapterAnswersTheSameWay` (Go: stdlib, chi, gin); `adapter-contract.test.ts` (TS: stdlib, express, fetch, lambda); `AdapterContractTest` (Java: stdlib, spring, lambda) |
+| Explicit DI Runs the same Libretto across Cloud Entrypoints | `compose`: `explicitDependencyInjectionRunsTheSameLibrettoThroughWebFetchAndLambda` (TS); `ComposeTest` (Java: stdlib/lambda through `Compose`) |
+| Portable Composition and Cloud Adapters Import no Runtime or Vendor | `boundaries`: `portableCompositionAndCloudAdaptersImportNoNodeOrVendor` (TS); `BoundariesTest` (Java: `Compose`, `Reading`, `LambdaHandler` import no Spring, Servlet, HttpServer, Hibernate or AWS SDK) |
 | The Store Proves the RUT is Unique | `store`: `TestInsertStudentRowRefusesADuplicateRut` |
 | Each Fault Answers its Status | `handler`: `TestEachFaultReachesTheEdgeWhole`, `app`: `TestReadFaultStatus*` |
 | Every Route but the Token Needs a Caller | `handler`: `TestEveryRouteButTheTokenRefusesAnUnnamedCaller` |
