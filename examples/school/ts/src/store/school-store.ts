@@ -1,145 +1,204 @@
-import Database from 'better-sqlite3';
-import { asc, eq, sql } from 'drizzle-orm';
-import { drizzle, type BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
-import { customType, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+// Drizzle + SQLite Store fulfilling StudentStore and CourseStore via Constructor DI.
 
-import type { CourseStore, StudentStore } from '../app/ports.ts';
-import { pageOffset, RUT_TAKEN, type Course, type CourseId, type Page, type Rut, type Student, type StudentId } from '../school/school.ts';
+import Database from "better-sqlite3";
+import { asc, eq } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/better-sqlite3";
+import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
+import type { CourseStore, StudentStore } from "../app/ports.ts";
+import { MAX_INT64, errRutTaken, isPageBeyondRange } from "../school/school.ts";
+import type { Course, CourseId, Page, Student, StudentId } from "../school/school.ts";
+import {
+  courseRows,
+  decodeCourseRow,
+  decodeStudentRow,
+  encodeCourseRow,
+  encodeStudentRow,
+  studentRows,
+} from "./models.ts";
 
-/** wholeColumn is an SQLite INTEGER Read as a 64 bit bigint, so nothing Rounds. */
-const wholeColumn = customType<{ data: bigint; driverData: bigint }>({ dataType: () => 'integer' });
+const SCHEMA = { courseRows, studentRows };
+const MAX_SAFE_BIGINT = BigInt(Number.MAX_SAFE_INTEGER);
 
-/** numberedByStore is an Identity SQLite Gives: an INTEGER PRIMARY KEY Sent NULL Numbers itself. */
-const numberedByStore = (name: string) => wholeColumn(name).primaryKey().$defaultFn(() => sql`NULL`);
+export type SchoolDatabase = BetterSQLite3Database<typeof SCHEMA>;
 
-/** studentRows is the Storage Shape of a Student: it Knows its Table and no one else does. */
-const studentRows = sqliteTable('student_rows', {
-  id: numberedByStore('id'),
-  rut: text('rut').notNull().unique(),
-  name: text('name').notNull(),
-  age: wholeColumn('age').notNull(),
-  courseId: wholeColumn('course_id').notNull(),
-});
+const CREATE_COURSES_SQL = `
+  CREATE TABLE IF NOT EXISTS courses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    code TEXT NOT NULL,
+    name TEXT NOT NULL
+  )
+`;
 
-/** courseRows is the Storage Shape of a Course. */
-const courseRows = sqliteTable('course_rows', {
-  id: numberedByStore('id'),
-  code: text('code').notNull(),
-  name: text('name').notNull(),
-});
+const CREATE_STUDENTS_SQL = `
+  CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    rut TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    age INTEGER NOT NULL,
+    course_id INTEGER NOT NULL
+  )
+`;
 
-type StudentRow = typeof studentRows.$inferSelect;
-type CourseRow = typeof courseRows.$inferSelect;
+function isSqliteIdInRange(id: bigint): boolean {
+  return id >= 1n && id <= MAX_INT64;
+}
 
-/** UNIQUE_RUT_VIOLATION is how SQLite Says the unique Index on the Rut Refused a Row. */
-const UNIQUE_RUT_VIOLATION = 'UNIQUE constraint failed: student_rows.rut';
+function computeSqlWindow(page: Page): { readonly limit: number; readonly offset: number } | undefined {
+  if (isPageBeyondRange(page)) {
+    return undefined;
+  }
+  const offset = page.page * page.size;
+  if (offset > MAX_SAFE_BIGINT) {
+    return undefined;
+  }
+  const limit = page.size > MAX_SAFE_BIGINT ? Number.MAX_SAFE_INTEGER : Number(page.size);
+  return { limit, offset: Number(offset) };
+}
 
-/**
- * SchoolStore Keeps Students and Courses in one SQLite File through Drizzle.
- * This Module is the only one that Imports the ORM or the Driver.
- * Reference: https://orm.drizzle.team/docs/get-started-sqlite
- */
+function isUniqueConstraintError(error: unknown): boolean {
+  let current: unknown = error;
+  while (current !== null && typeof current === "object") {
+    const record = current as { code?: unknown; message?: unknown; cause?: unknown };
+    if (record.code === "SQLITE_CONSTRAINT_UNIQUE") {
+      return true;
+    }
+    if (typeof record.message === "string" && record.message.includes("UNIQUE constraint failed")) {
+      return true;
+    }
+    current = record.cause;
+  }
+  return false;
+}
+
 export class SchoolStore implements StudentStore, CourseStore {
-  readonly #db: BetterSQLite3Database;
+  private readonly db: SchoolDatabase;
+  private readonly closeHandle?: (() => void) | undefined;
 
-  private constructor(db: BetterSQLite3Database) {
-    this.#db = db;
+  constructor(db: SchoolDatabase, closeHandle?: () => void) {
+    this.db = db;
+    this.closeHandle = closeHandle;
   }
 
-  /** openSchoolStore Opens the Database and Brings its Tables up to Date. */
-  static openSchoolStore(path: string): SchoolStore {
-    const connection = new Database(path);
-    connection.defaultSafeIntegers(true);
-    const db = drizzle(connection);
-    db.run(sql`CREATE TABLE IF NOT EXISTS student_rows (
-      id INTEGER PRIMARY KEY AUTOINCREMENT, rut TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
-      age INTEGER NOT NULL, course_id INTEGER NOT NULL)`);
-    db.run(sql`CREATE TABLE IF NOT EXISTS course_rows (
-      id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, name TEXT NOT NULL)`);
-
-    return new SchoolStore(db);
+  static open(databasePath: string): SchoolStore {
+    return openSchoolStore(databasePath);
   }
 
-  /** insertStudentRow Writes a new Student and Returns it Numbered; the unique Index Proves the Rut. */
-  async insertStudentRow(student: Student): Promise<Student> {
-    const { id: _unnumbered, ...row } = encodeStudentRow(student);
+  close(): void {
+    this.closeHandle?.();
+  }
+
+  async selectStudents(page: Page): Promise<Student[]> {
+    const ordered = this.db
+      .select()
+      .from(studentRows)
+      .orderBy(asc(studentRows.name), asc(studentRows.id));
+
+    if (!page.windowed) {
+      return ordered.all().map(decodeStudentRow);
+    }
+    const sqlWindow = computeSqlWindow(page);
+    if (!sqlWindow) {
+      return [];
+    }
+    return ordered.limit(sqlWindow.limit).offset(sqlWindow.offset).all().map(decodeStudentRow);
+  }
+
+  async selectStudent(id: StudentId): Promise<Student | undefined> {
+    if (!isSqliteIdInRange(id)) {
+      return undefined;
+    }
+    const row = this.db.select().from(studentRows).where(eq(studentRows.id, id)).get();
+    return row ? decodeStudentRow(row) : undefined;
+  }
+
+  async insertStudent(student: Student): Promise<Student> {
     try {
-      const [kept] = this.#db.insert(studentRows).values(row).returning().all();
-
-      return decodeStudentRow(kept as StudentRow);
-    } catch (failure) {
-      throw translateStoreError(failure);
+      const inserted = this.db
+        .insert(studentRows)
+        .values(encodeStudentRow(student))
+        .returning()
+        .get();
+      return decodeStudentRow(inserted);
+    } catch (error: unknown) {
+      if (isUniqueConstraintError(error)) {
+        throw errRutTaken;
+      }
+      throw error;
     }
   }
 
-  /** selectStudentRow Finds one Student, or Nothing. */
-  async selectStudentRow(id: StudentId): Promise<Student | undefined> {
-    const row = this.#db.select().from(studentRows).where(eq(studentRows.id, id)).get();
-
-    return row === undefined ? undefined : decodeStudentRow(row);
-  }
-
-  /** updateStudentRow Rewrites the Student its Id Names; false when nobody Holds it. */
-  async updateStudentRow(student: Student): Promise<boolean> {
-    const { id, ...row } = encodeStudentRow(student);
+  async updateStudent(student: Student): Promise<Student | undefined> {
+    if (!isSqliteIdInRange(student.id)) {
+      return undefined;
+    }
     try {
-      return this.#db.update(studentRows).set(row).where(eq(studentRows.id, id)).run().changes > 0;
-    } catch (failure) {
-      throw translateStoreError(failure);
+      const updated = this.db
+        .update(studentRows)
+        .set(encodeStudentRow(student))
+        .where(eq(studentRows.id, student.id))
+        .returning()
+        .get();
+      return updated ? decodeStudentRow(updated) : undefined;
+    } catch (error: unknown) {
+      if (isUniqueConstraintError(error)) {
+        throw errRutTaken;
+      }
+      throw error;
     }
   }
 
-  /** deleteStudentRow Removes one Student; false when nobody Holds it. */
-  async deleteStudentRow(id: StudentId): Promise<boolean> {
-    return this.#db.delete(studentRows).where(eq(studentRows.id, id)).run().changes > 0;
+  async deleteStudent(id: StudentId): Promise<boolean> {
+    if (!isSqliteIdInRange(id)) {
+      return false;
+    }
+    const deleted = this.db
+      .delete(studentRows)
+      .where(eq(studentRows.id, id))
+      .returning({ id: studentRows.id })
+      .get();
+    return deleted !== undefined;
   }
 
-  /** selectStudentPage Reads one Page, Ordered by Name in binary Order, Ties by Id. */
-  async selectStudentPage(page: Page): Promise<Student[]> {
-    const rows = this.#db.select().from(studentRows).orderBy(asc(studentRows.name), asc(studentRows.id))
-      .limit(sql`${page.size}` as unknown as number).offset(sql`${pageOffset(page)}` as unknown as number).all();
+  async selectCourses(page: Page): Promise<Course[]> {
+    const ordered = this.db
+      .select()
+      .from(courseRows)
+      .orderBy(asc(courseRows.code), asc(courseRows.id));
 
-    return rows.map(decodeStudentRow);
+    if (!page.windowed) {
+      return ordered.all().map(decodeCourseRow);
+    }
+    const sqlWindow = computeSqlWindow(page);
+    if (!sqlWindow) {
+      return [];
+    }
+    return ordered.limit(sqlWindow.limit).offset(sqlWindow.offset).all().map(decodeCourseRow);
   }
 
-  /** insertCourseRow Writes a new Course and Returns it Numbered. */
-  async insertCourseRow(course: Course): Promise<Course> {
-    const [kept] = this.#db.insert(courseRows).values({ code: course.code, name: course.name }).returning().all();
-
-    return decodeCourseRow(kept as CourseRow);
+  async selectCourse(id: CourseId): Promise<Course | undefined> {
+    if (!isSqliteIdInRange(id)) {
+      return undefined;
+    }
+    const row = this.db.select().from(courseRows).where(eq(courseRows.id, id)).get();
+    return row ? decodeCourseRow(row) : undefined;
   }
 
-  /** selectCourseRow Finds one Course, or Nothing. */
-  async selectCourseRow(id: CourseId): Promise<Course | undefined> {
-    const row = this.#db.select().from(courseRows).where(eq(courseRows.id, id)).get();
-
-    return row === undefined ? undefined : decodeCourseRow(row);
-  }
-
-  /** selectCoursePage Reads one Page of Courses, Ordered by Code in binary Order, Ties by Id. */
-  async selectCoursePage(page: Page): Promise<Course[]> {
-    const rows = this.#db.select().from(courseRows).orderBy(asc(courseRows.code), asc(courseRows.id))
-      .limit(sql`${page.size}` as unknown as number).offset(sql`${pageOffset(page)}` as unknown as number).all();
-
-    return rows.map(decodeCourseRow);
+  async insertCourse(course: Course): Promise<Course> {
+    const inserted = this.db
+      .insert(courseRows)
+      .values(encodeCourseRow(course))
+      .returning()
+      .get();
+    return decodeCourseRow(inserted);
   }
 }
 
-/** translateStoreError Turns a driver Error into a Business Fault when it Means one; anything else Stays Ours. */
-function translateStoreError(failure: unknown): unknown {
-  const message = failure instanceof Error ? `${failure.message} ${String((failure as { cause?: unknown }).cause ?? '')}` : '';
-
-  return message.includes(UNIQUE_RUT_VIOLATION) ? RUT_TAKEN : failure;
-}
-
-function encodeStudentRow(student: Student): StudentRow {
-  return { id: student.id, rut: student.rut, name: student.name, age: student.age, courseId: student.course };
-}
-
-function decodeStudentRow(row: StudentRow): Student {
-  return { id: row.id as StudentId, rut: row.rut as Rut, name: row.name, age: row.age, course: row.courseId as CourseId };
-}
-
-function decodeCourseRow(row: CourseRow): Course {
-  return { id: row.id as CourseId, code: row.code, name: row.name };
+// Opens a Local SQLite Database, Ensures Tables Exist, and Injects Drizzle into SchoolStore.
+export function openSchoolStore(databasePath: string): SchoolStore {
+  const connection = new Database(databasePath);
+  connection.defaultSafeIntegers(true);
+  connection.exec(CREATE_COURSES_SQL);
+  connection.exec(CREATE_STUDENTS_SQL);
+  const db = drizzle(connection, { schema: SCHEMA });
+  return new SchoolStore(db, () => connection.close());
 }

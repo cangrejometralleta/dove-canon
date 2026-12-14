@@ -1,74 +1,136 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+// HMAC-SHA256 Bearer Token Adapter using Node Standard Library Crypto only.
 
-import type { TokenIssuer } from '../app/ports.ts';
-import { readJsonText, writeJsonText } from '../codec/json.ts';
-import { refuseUnprovenCaller } from '../faults/faults.ts';
+import { createHmac, timingSafeEqual } from "node:crypto";
+import type { TokenIssuer } from "../app/ports.ts";
+import { encodeJsonBytes, isInt64, isJsonObject, parseJsonValue } from "../codec/json.ts";
+import { errTokenInvalid } from "../faults/faults.ts";
 
-/** TOKEN_IS_INVALID Answers every Token the Guard cannot Trust; a Caller Learns only that. */
-export const TOKEN_IS_INVALID = refuseUnprovenCaller('token is Invalid or Expired');
-
+const BASE64URL_PATTERN = /^[A-Za-z0-9_-]+$/;
 const MILLISECONDS_PER_SECOND = 1000;
+const BASE64_QUANTUM = 4;
 
-/** Clock Tells Now, in Milliseconds since the Epoch. */
 export type Clock = () => number;
 
-/**
- * AccessTokens Mints and Reads Bearer Tokens signed with HMAC-SHA256, node:crypto only.
- * A Token is two base64url Parts without padding: the Claims, then the Signature over them.
- * Reference: https://www.rfc-editor.org/rfc/rfc2104
- */
+const systemClock: Clock = () => Date.now();
+
+function encodeBase64Url(bytes: Uint8Array): string {
+  return Buffer.from(bytes).toString("base64url");
+}
+
+function decodeBase64Url(segment: string): Uint8Array | undefined {
+  if (segment.length === 0 || !BASE64URL_PATTERN.test(segment)) {
+    return undefined;
+  }
+  if (segment.length % BASE64_QUANTUM === 1) {
+    return undefined;
+  }
+  return new Uint8Array(Buffer.from(segment, "base64url"));
+}
+
+function signSegment(secret: string, segment: string): Uint8Array {
+  return new Uint8Array(
+    createHmac("sha256", Buffer.from(secret, "utf8"))
+      .update(segment, "ascii")
+      .digest(),
+  );
+}
+
 export class AccessTokens implements TokenIssuer {
-  readonly #secret: Buffer;
-  readonly #lifeSeconds: bigint;
-  readonly #clock: Clock;
+  private readonly secret: string;
+  private readonly lifeSeconds: bigint;
+  private readonly now: Clock;
 
-  constructor(secret: string, lifeSeconds: bigint, clock: Clock = Date.now) {
-    this.#secret = Buffer.from(secret, 'utf8');
-    this.#lifeSeconds = lifeSeconds;
-    this.#clock = clock;
+  constructor(secret: string, lifeSeconds: number, now: Clock = systemClock) {
+    this.secret = secret;
+    this.lifeSeconds = BigInt(lifeSeconds);
+    this.now = now;
   }
 
-  /** issueAccessToken Mints a Token for one Subject. An empty Secret Signs nothing. */
-  issueAccessToken(subject: string): string {
-    if (this.#secret.length === 0 || subject === '') {
-      throw TOKEN_IS_INVALID;
+  // Mints a Compact Base64url Claims.Signature Token expiring after lifeSeconds.
+  async issueToken(subject: string): Promise<string> {
+    if (this.secret.length === 0) {
+      throw new Error("token secret is empty");
+    }
+    if (subject.length === 0) {
+      throw new Error("token subject is empty");
     }
 
-    const claims = writeJsonText({ sub: subject, exp: this.#readNowSeconds() + this.#lifeSeconds });
-    const encoded = Buffer.from(claims, 'utf8').toString('base64url');
-
-    return `${encoded}.${this.#sign(encoded)}`;
+    const nowSeconds = BigInt(Math.floor(this.now() / MILLISECONDS_PER_SECOND));
+    const claimsBytes = encodeJsonBytes({ sub: subject, exp: nowSeconds + this.lifeSeconds });
+    const claimsPart = encodeBase64Url(claimsBytes);
+    const signaturePart = encodeBase64Url(signSegment(this.secret, claimsPart));
+    return `${claimsPart}.${signaturePart}`;
   }
 
-  /** readCaller Names the Subject a Token Proves. The Comparison Reads forward: a Token is Dead when now is after its Deadline. */
-  readCaller(token: string): string {
-    const parts = token.split('.');
-    const [encoded = '', signature = ''] = parts;
-    const expected = Buffer.from(this.#secret.length === 0 ? '' : this.#sign(encoded), 'ascii');
-    const given = Buffer.from(signature, 'ascii');
-    if (this.#secret.length === 0 || parts.length !== 2 || given.length !== expected.length || !timingSafeEqual(given, expected)) {
-      throw TOKEN_IS_INVALID;
+  // Verifies Signature and Deadline; a Token Dies strictly after its exp Second.
+  async verifyToken(token: string): Promise<string> {
+    if (this.secret.length === 0) {
+      throw errTokenInvalid;
     }
 
-    const claims = readJsonText(Buffer.from(encoded, 'base64url'));
-    const subject = claims instanceof Map ? claims.get('sub') : undefined;
-    const deadline = claims instanceof Map ? claims.get('exp') : undefined;
-    if (typeof subject !== 'string' || subject === '' || typeof deadline !== 'bigint') {
-      throw TOKEN_IS_INVALID;
-    }
-    if (this.#readNowSeconds() > deadline) {
-      throw TOKEN_IS_INVALID;
+    const parts = splitTokenParts(token);
+    if (!parts) {
+      throw errTokenInvalid;
     }
 
-    return subject;
+    const expectedSig = signSegment(this.secret, parts.claimsPart);
+    if (parts.signatureBytes.byteLength !== expectedSig.byteLength) {
+      throw errTokenInvalid;
+    }
+    if (!timingSafeEqual(parts.signatureBytes, expectedSig)) {
+      throw errTokenInvalid;
+    }
+
+    const claims = readTokenClaims(parts.claimsBytes);
+    const nowSeconds = BigInt(Math.floor(this.now() / MILLISECONDS_PER_SECOND));
+    if (nowSeconds > claims.exp) {
+      throw errTokenInvalid;
+    }
+    return claims.sub;
+  }
+}
+
+interface ParsedTokenParts {
+  readonly claimsPart: string;
+  readonly claimsBytes: Uint8Array;
+  readonly signatureBytes: Uint8Array;
+}
+
+function splitTokenParts(token: string): ParsedTokenParts | undefined {
+  const dot = token.indexOf(".");
+  if (dot <= 0 || token.indexOf(".", dot + 1) !== -1) {
+    return undefined;
+  }
+  const claimsPart = token.slice(0, dot);
+  const signaturePart = token.slice(dot + 1);
+  const claimsBytes = decodeBase64Url(claimsPart);
+  const signatureBytes = decodeBase64Url(signaturePart);
+  if (!claimsBytes || !signatureBytes) {
+    return undefined;
+  }
+  return { claimsPart, claimsBytes, signatureBytes };
+}
+
+interface TokenClaims {
+  readonly sub: string;
+  readonly exp: bigint;
+}
+
+function readTokenClaims(claimsBytes: Uint8Array): TokenClaims {
+  let parsed;
+  try {
+    parsed = parseJsonValue(claimsBytes);
+  } catch {
+    throw errTokenInvalid;
+  }
+  if (!isJsonObject(parsed)) {
+    throw errTokenInvalid;
   }
 
-  /** readNowSeconds Truncates Now to whole unix Seconds. */
-  #readNowSeconds(): bigint {
-    return BigInt(Math.floor(this.#clock() / MILLISECONDS_PER_SECOND));
+  const sub = parsed["sub"];
+  const exp = parsed["exp"];
+  if (typeof sub !== "string" || sub.length === 0 || !isInt64(exp)) {
+    throw errTokenInvalid;
   }
-
-  #sign(encoded: string): string {
-    return createHmac('sha256', this.#secret).update(encoded, 'ascii').digest('base64url');
-  }
+  return { sub, exp };
 }

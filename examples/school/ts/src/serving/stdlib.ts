@@ -1,31 +1,42 @@
-import { createServer, type Server as NodeServer } from 'node:http';
-import type { AddressInfo } from 'node:net';
+// Node Standard Library HTTP Server Adapter.
 
-import type { Libretto, Running, Server } from '../transport/transport.ts';
-import { serveLibretto } from './reading.ts';
+import { createServer } from "node:http";
+import type { Libretto, Running, Server } from "../transport/transport.ts";
+import { dispatchRequest } from "./dispatch.ts";
+import {
+  formatBoundAddress,
+  parseListenAddress,
+  readNodeRequest,
+  writeNodeResponse,
+} from "./reading.ts";
 
-/**
- * StdlibServer Serves a Libretto with node:http alone.
- * Reference: https://nodejs.org/api/http.html#httpcreateserveroptions-requestlistener
- */
 export class StdlibServer implements Server {
-  serveRoutes(libretto: Libretto, port: number): Promise<Running> {
-    return listen(createServer((incoming, outgoing) => void serveLibretto(libretto, incoming, outgoing)), port);
-  }
-}
+  async start(address: string, routes: Libretto): Promise<Running> {
+    const target = parseListenAddress(address);
+    const server = createServer((req, res) => {
+      void readNodeRequest(req)
+        .then((transportRequest) => dispatchRequest(routes, transportRequest))
+        .then((response) => writeNodeResponse(res, response));
+    });
 
-/** listen Starts a Node Server and Hands back the Port it Bound. */
-export function listen(server: NodeServer, port: number): Promise<Running> {
-  return new Promise((resolve, reject) => {
-    server.once('error', reject);
-    server.listen(port, () => {
-      resolve({
-        port: (server.address() as AddressInfo).port,
-        close: () => new Promise((done) => {
-          server.closeAllConnections();
-          server.close(() => done());
-        }),
+    await new Promise<void>((resolveListen, rejectListen) => {
+      server.once("error", rejectListen);
+      server.listen(target.port, target.host, () => {
+        server.off("error", rejectListen);
+        resolveListen();
       });
     });
-  });
+
+    return {
+      address: formatBoundAddress(server.address()),
+      close: () =>
+        new Promise<void>((resolveClose, rejectClose) => {
+          server.close((error) => {
+            if (error) rejectClose(error);
+            else resolveClose();
+          });
+          server.closeAllConnections();
+        }),
+    };
+  }
 }

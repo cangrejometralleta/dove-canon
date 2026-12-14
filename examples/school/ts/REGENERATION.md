@@ -1,17 +1,30 @@
-# Implementation Choices
+# School TypeScript — Regeneration Notes
 
-What the Spec Leaves to a Runtime, and how this one Answers.
+This directory was Regenerated from zero by Deleting `src/` and `main.ts`
+and Generating every Source and Test file strictly from the frozen Contract
+and Shape:
 
-- **Whole Numbers are `bigint`.** A `number` Rounds past 2^53, and the Spec Says 64 bit.
-  The Wire, the Core and the Store Carry `bigint`; the JSON Writer Prints its Digits.
-- **JSON is Read by `src/codec`.** `JSON.parse` Keeps the last of a repeated Key, Rounds large
-  Numbers and cannot Tell `20` from `20.0`. The Reader is standard Library only.
-- **The Store is Drizzle over better-sqlite3.** Drizzle Maps the Rows; the Tables are Created at
-  Startup, the Way GORM's AutoMigrate Does. `better-sqlite3` Builds a native Binding, and
-  `package.json` Allows that one install Script.
-- **The Adapters are `stdlib` and `express`.** Both Hand the whole Node Request to `serving/reading.ts`,
-  so Express Decides nothing and Answers what node:http Answers.
-- **The Announcement is `student <id> is enrolled`**, on standard output.
-- **`databasePath` is used as Given**; SQLite Appends nothing.
+- [openapi.yaml](../../specs/school/openapi.yaml)
+- [SPEC.md](../../specs/school/SPEC.md)
+- [SHAPE.md](../../specs/school/SHAPE.md)
+- [like-to-move-it](../../../.agents/skills/like-to-move-it/SKILL.md)
 
-Go, Java and TypeScript Answer the same fifty edge Requests with the same Status, Content-Type and Body.
+## Design Choices Held by this Regeneration
+
+- **64-bit Whole Numbers**: JSON Body Integers, Path Identities, Pagination
+  Values and SQLite `INTEGER` Columns travel as exact `bigint` values
+  (`better-sqlite3` `defaultSafeIntegers(true)` + Drizzle `customType`),
+  preserving full signed 64-bit precision without IEEE-754 rounding.
+- **Explicit Dependency Injection**: `src/compose.ts` wires every Async Port
+  into a single nine-route `Libretto` without importing `node:*`, SQLite,
+  Drizzle, Express or any Cloud SDK. The same `Libretto` runs through Node
+  `http`, Express 5, Web Standard Fetch and AWS Lambda HTTP API v2.
+- **Strict Vendor Homes**: `src/boundaries.test.ts` checks every production
+  file's imports with cross-platform POSIX path normalization so `express`
+  stays in `src/serving/express/express-server.ts`, `drizzle-orm` and
+  `better-sqlite3` stay in `src/store/`, `node:crypto` stays in `src/tokens/`,
+  and core/portable modules stay free of runtime and vendor imports.
+- **Native TypeScript Execution**: All code respects `erasableSyntaxOnly`,
+  `verbatimModuleSyntax`, `noUncheckedIndexedAccess`, and
+  `exactOptionalPropertyTypes`, running directly under Node 24+ and
+  passing `tsc --project tsconfig.json` with zero errors.

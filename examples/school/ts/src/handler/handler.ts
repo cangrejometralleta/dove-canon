@@ -1,119 +1,95 @@
-import { answerWith, requireProvenCaller, type Telling } from '../app/answers.ts';
-import type { TokenIssuer } from '../app/ports.ts';
-import type { SchoolService } from '../app/service.ts';
-import { readJsonBody, readPageRequest, readPathNumber, ROUTE_UNKNOWN } from '../app/validation.ts';
-import { UNNUMBERED_STUDENT, type CourseId, type StudentId } from '../school/school.ts';
-import type { Handler, Libretto, Request } from '../transport/transport.ts';
-import type { CourseView, StudentView, TokenView } from '../wire/wire.ts';
+// The Door: Nine Routes and Three-Beat Handlers speaking Business Language only.
+
+import { guardedRoute, openRoute } from "../app/answers.ts";
+import type { TokenIssuer } from "../app/ports.ts";
+import type { SchoolService } from "../app/service.ts";
+import { HTTP_CREATED, HTTP_NO_CONTENT, HTTP_OK } from "../app/statuses.ts";
+import { readCourseBody, readPageRequest, readPathNumber, readStudentBody } from "../app/validation.ts";
+import { asCourseId, asStudentId } from "../school/school.ts";
+import type { Libretto, Request } from "../transport/transport.ts";
+import type { CourseView, StudentView, TokenView } from "../wire/wire.ts";
 import {
-  buildCourseRecord, buildStudentRecord, COURSE_FIELDS, renderCourseView, renderStudentView, STUDENT_FIELDS,
-} from './crossings.ts';
+  buildCourseDraft,
+  buildNewStudentDraft,
+  buildStudentDraft,
+  renderCourseView,
+  renderStudentView,
+  renderTokenView,
+} from "./crossings.ts";
 
-/** CALLER_SUBJECT is the one Subject a Minted Token Names. */
-export const CALLER_SUBJECT = 'student-registry';
-
-const HTTP_OK = 200;
-const HTTP_CREATED = 201;
-const HTTP_NO_CONTENT = 204;
-
-/**
- * SchoolHandler is the Door: it Orchestrates. It Decodes, Calls one Service method
- * and Answers with a Value or Fails. It Reaches no Provider and no Vendor.
- */
 export class SchoolHandler {
-  readonly #school: SchoolService;
-  readonly #tokens: TokenIssuer;
+  private readonly service: SchoolService;
 
-  constructor(school: SchoolService, tokens: TokenIssuer) {
-    this.#school = school;
-    this.#tokens = tokens;
+  constructor(service: SchoolService) {
+    this.service = service;
   }
 
-  /** declareSchoolRoutes is the Libretto: every Door, its happy Status and its Guard. */
-  declareSchoolRoutes(): Libretto {
-    return {
-      routes: [
-        { method: 'POST', pattern: '/token', handle: answerWith(HTTP_CREATED, (request) => this.mintAccessToken(request)) },
-
-        { method: 'GET', pattern: '/students', handle: this.guarded(HTTP_OK, (request) => this.listStudentRecords(request)) },
-        { method: 'POST', pattern: '/students', handle: this.guarded(HTTP_CREATED, (request) => this.addStudentRecord(request)) },
-        { method: 'GET', pattern: '/students/{id}', handle: this.guarded(HTTP_OK, (request) => this.showStudentRecord(request)) },
-        { method: 'PUT', pattern: '/students/{id}', handle: this.guarded(HTTP_OK, (request) => this.saveStudentRecord(request)) },
-        { method: 'DELETE', pattern: '/students/{id}', handle: this.guarded(HTTP_NO_CONTENT, (request) => this.dropStudentRecord(request)) },
-
-        { method: 'GET', pattern: '/courses', handle: this.guarded(HTTP_OK, (request) => this.listCourseRecords(request)) },
-        { method: 'POST', pattern: '/courses', handle: this.guarded(HTTP_CREATED, (request) => this.addCourseRecord(request)) },
-        { method: 'GET', pattern: '/courses/{id}', handle: this.guarded(HTTP_OK, (request) => this.showCourseRecord(request)) },
-      ],
-      unknown: answerWith(HTTP_OK, async () => this.refuseUnknownRoute()),
-    };
+  async issueAccessToken(_request: Request): Promise<TokenView> {
+    const token = await this.service.issueToken();
+    return renderTokenView(token);
   }
 
-  /** guarded Names the Caller before the Script runs, then Crosses to a Handler. */
-  guarded(status: number, tell: Telling): Handler {
-    return answerWith(status, requireProvenCaller(this.#tokens, tell));
-  }
-
-  /** mintAccessToken Hands out a Token. */
-  async mintAccessToken(_request: Request): Promise<TokenView> {
-    return { token: this.#tokens.issueAccessToken(CALLER_SUBJECT) };
-  }
-
-  /** listStudentRecords Tells one Page of the Roll. */
   async listStudentRecords(request: Request): Promise<StudentView[]> {
-    const students = await this.#school.listStudents(readPageRequest(request));
-
+    const page = readPageRequest(request);
+    const students = await this.service.listStudents(page);
     return students.map(renderStudentView);
   }
 
-  /** addStudentRecord Enrols a new Student. */
-  async addStudentRecord(request: Request): Promise<StudentView> {
-    const body = readJsonBody(request, STUDENT_FIELDS);
-
-    return renderStudentView(await this.#school.enrollStudent(buildStudentRecord(body, UNNUMBERED_STUDENT)));
+  async admitStudentRecord(request: Request): Promise<StudentView> {
+    const body = readStudentBody(request);
+    const created = await this.service.enrollStudent(buildNewStudentDraft(body));
+    return renderStudentView(created);
   }
 
-  /** showStudentRecord Tells the Story of one Student. */
   async showStudentRecord(request: Request): Promise<StudentView> {
-    const id = readPathNumber(request) as StudentId;
-
-    return renderStudentView(await this.#school.readStudent(id));
+    const id = asStudentId(readPathNumber(request));
+    const student = await this.service.readStudent(id);
+    return renderStudentView(student);
   }
 
-  /** saveStudentRecord Rewrites the Student the Path Names. */
-  async saveStudentRecord(request: Request): Promise<StudentView> {
-    const id = readPathNumber(request) as StudentId;
-    const body = readJsonBody(request, STUDENT_FIELDS);
-
-    return renderStudentView(await this.#school.saveStudent(buildStudentRecord(body, id)));
+  async rewriteStudentRecord(request: Request): Promise<StudentView> {
+    const id = asStudentId(readPathNumber(request));
+    const body = readStudentBody(request);
+    const updated = await this.service.rewriteStudent(buildStudentDraft(id, body));
+    return renderStudentView(updated);
   }
 
-  /** dropStudentRecord Ends an Enrolment. It Answers no Body. */
-  async dropStudentRecord(request: Request): Promise<undefined> {
-    await this.#school.deleteStudent(readPathNumber(request) as StudentId);
-
-    return undefined;
+  async dropStudentRecord(request: Request): Promise<void> {
+    const id = asStudentId(readPathNumber(request));
+    await this.service.dropStudent(id);
   }
 
-  /** listCourseRecords Tells one Page of the Catalogue. */
   async listCourseRecords(request: Request): Promise<CourseView[]> {
-    const courses = await this.#school.listCourses(readPageRequest(request));
-
+    const page = readPageRequest(request);
+    const courses = await this.service.listCourses(page);
     return courses.map(renderCourseView);
   }
 
-  /** addCourseRecord Opens a new Course. */
-  async addCourseRecord(request: Request): Promise<CourseView> {
-    return renderCourseView(await this.#school.createCourse(buildCourseRecord(readJsonBody(request, COURSE_FIELDS))));
+  async openCourseRecord(request: Request): Promise<CourseView> {
+    const body = readCourseBody(request);
+    const created = await this.service.openCourse(buildCourseDraft(body));
+    return renderCourseView(created);
   }
 
-  /** showCourseRecord Tells the Story of one Course. */
   async showCourseRecord(request: Request): Promise<CourseView> {
-    return renderCourseView(await this.#school.readCourse(readPathNumber(request) as CourseId));
+    const id = asCourseId(readPathNumber(request));
+    const course = await this.service.readCourse(id);
+    return renderCourseView(course);
   }
+}
 
-  /** refuseUnknownRoute Answers a Door the Libretto does not Hold, before any Guard. */
-  refuseUnknownRoute(): never {
-    throw ROUTE_UNKNOWN;
-  }
+// Declares the Nine School Routes with their Happy Statuses and Auth Guard.
+export function buildSchoolLibretto(service: SchoolService, tokens: TokenIssuer): Libretto {
+  const api = new SchoolHandler(service);
+  return [
+    { method: "POST", pattern: "/token", handle: openRoute(HTTP_CREATED, (req) => api.issueAccessToken(req)) },
+    { method: "GET", pattern: "/students", handle: guardedRoute(tokens, HTTP_OK, (req) => api.listStudentRecords(req)) },
+    { method: "POST", pattern: "/students", handle: guardedRoute(tokens, HTTP_CREATED, (req) => api.admitStudentRecord(req)) },
+    { method: "GET", pattern: "/students/{id}", handle: guardedRoute(tokens, HTTP_OK, (req) => api.showStudentRecord(req)) },
+    { method: "PUT", pattern: "/students/{id}", handle: guardedRoute(tokens, HTTP_OK, (req) => api.rewriteStudentRecord(req)) },
+    { method: "DELETE", pattern: "/students/{id}", handle: guardedRoute(tokens, HTTP_NO_CONTENT, (req) => api.dropStudentRecord(req)) },
+    { method: "GET", pattern: "/courses", handle: guardedRoute(tokens, HTTP_OK, (req) => api.listCourseRecords(req)) },
+    { method: "POST", pattern: "/courses", handle: guardedRoute(tokens, HTTP_CREATED, (req) => api.openCourseRecord(req)) },
+    { method: "GET", pattern: "/courses/{id}", handle: guardedRoute(tokens, HTTP_OK, (req) => api.showCourseRecord(req)) },
+  ];
 }

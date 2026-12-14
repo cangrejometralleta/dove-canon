@@ -1,128 +1,98 @@
-import type { IncomingMessage, ServerResponse } from 'node:http';
+// Node HTTP Stream Reading and Response Writing shared by Socket Adapters.
 
-import { writeJsonText } from '../codec/json.ts';
-import { buildRequest, MAX_BODY_BYTES, type Libretto, type Request, type Response } from '../transport/transport.ts';
-
-/** MAX_SWALLOW_BYTES Bounds what is Read and Dropped past the Body, so a Client can Read the Answer. */
-const MAX_SWALLOW_BYTES = 2 << 20;
+import type { IncomingMessage, ServerResponse } from "node:http";
+import type { AddressInfo } from "node:net";
+import { MAX_BODY_BYTES, buildRequest } from "../transport/transport.ts";
+import type { Request, Response } from "../transport/transport.ts";
+import { encodeResponse, splitRequestTarget } from "./dispatch.ts";
 
 const HTTP_NO_CONTENT = 204;
 
-/**
- * serveLibretto Joins the three Beats every Adapter Shares: read, answer, write.
- * Every Framework Hands it the whole Node Request, so none of them Decides.
- */
-export async function serveLibretto(libretto: Libretto, incoming: IncomingMessage, outgoing: ServerResponse): Promise<void> {
-  const body = await readBoundedBody(incoming);
+export interface ListenTarget {
+  readonly host: string;
+  readonly port: number;
+}
+
+function readNodeHeaders(req: IncomingMessage): Record<string, string> {
   const headers: Record<string, string> = {};
-  for (let position = 0; position < incoming.rawHeaders.length; position += 2) {
-    const name = (incoming.rawHeaders[position] ?? '').toLowerCase();
-    headers[name] ??= incoming.rawHeaders[position + 1] ?? '';
-  }
-
-  const target = incoming.url ?? '/';
-  const question = target.indexOf('?');
-  const rawPath = question < 0 ? target : target.slice(0, question);
-  const rawQuery = question < 0 ? '' : target.slice(question + 1);
-  const request = buildRequest({ query: readQueryValues(rawQuery), headers, body });
-
-  writeResponse(outgoing, await answerRequest(libretto, incoming.method ?? '', rawPath, request));
-}
-
-/** answerRequest Finds the Route a Method and a raw Path Name, or Answers the Unknown. */
-export function answerRequest(libretto: Libretto, method: string, rawPath: string, request: Request): Promise<Response> {
-  for (const route of libretto.routes) {
-    const names = matchRoutePattern(route.pattern, rawPath);
-    if (names !== undefined && route.method === method) {
-      return route.handle({ ...request, path: names });
+  for (const [key, value] of Object.entries(req.headers)) {
+    if (typeof value === "string") {
+      headers[key.toLowerCase()] = value;
+    } else if (Array.isArray(value)) {
+      headers[key.toLowerCase()] = value.join(", ");
     }
   }
-
-  return libretto.unknown(request);
+  return headers;
 }
 
-/** matchRoutePattern Reads the Names a Pattern Declares: /students/{id} Holds id. /students/ is not /students. */
-export function matchRoutePattern(pattern: string, rawPath: string): Record<string, string> | undefined {
-  const wanted = pattern.split('/');
-  const given = rawPath.split('/');
-  if (wanted.length !== given.length) {
-    return undefined;
-  }
-
-  const names: Record<string, string> = {};
-  for (const [position, part] of wanted.entries()) {
-    const segment = given[position] ?? '';
-    if (part.startsWith('{') && part.endsWith('}')) {
-      if (segment === '') {
-        return undefined;
-      }
-      try {
-        names[part.slice(1, -1)] = decodeURIComponent(segment);
-      } catch {
-        return undefined;
-      }
-    } else if (part !== segment) {
-      return undefined;
-    }
-  }
-
-  return names;
-}
-
-/** readQueryValues Takes the first Value of a repeated Key, keeping an undecodable Part raw. */
-export function readQueryValues(rawQuery: string): Record<string, string> {
-  const values: Record<string, string> = {};
-  if (rawQuery === '') {
-    return values;
-  }
-
-  for (const pair of rawQuery.split('&')) {
-    const equals = pair.indexOf('=');
-    const rawName = equals < 0 ? pair : pair.slice(0, equals);
-    const rawValue = equals < 0 ? '' : pair.slice(equals + 1);
-    const name = decodeQueryPart(rawName);
-    values[name] ??= decodeQueryPart(rawValue);
-  }
-
-  return values;
-}
-
-function decodeQueryPart(raw: string): string {
-  try {
-    return decodeURIComponent(raw.replaceAll('+', ' '));
-  } catch {
-    return raw;
-  }
-}
-
-/** readBoundedBody Reads at most one Byte past the Bound, and Drops a little more so the Socket stays Polite. */
-async function readBoundedBody(incoming: IncomingMessage): Promise<Uint8Array> {
+// Reads a Node IncomingMessage into a Transport Request while Enforcing MAX_BODY_BYTES.
+export async function readNodeRequest(
+  req: IncomingMessage,
+  rawTargetOverride?: string,
+): Promise<Request> {
+  const target = splitRequestTarget(rawTargetOverride ?? req.url ?? "/");
   const chunks: Buffer[] = [];
-  let kept = 0;
-  let seen = 0;
-  for await (const chunk of incoming as AsyncIterable<Buffer>) {
-    seen += chunk.length;
-    if (kept <= MAX_BODY_BYTES) {
-      const room = MAX_BODY_BYTES + 1 - kept;
-      chunks.push(chunk.subarray(0, room));
-      kept += Math.min(room, chunk.length);
+  let total = 0;
+  let bodyTooLarge = false;
+
+  for await (const rawChunk of req) {
+    const chunk = typeof rawChunk === "string" ? Buffer.from(rawChunk) : (rawChunk as Buffer);
+    total += chunk.byteLength;
+    if (total > MAX_BODY_BYTES) {
+      bodyTooLarge = true;
+      continue;
     }
-    if (seen > MAX_BODY_BYTES + MAX_SWALLOW_BYTES) {
-      break;
-    }
+    chunks.push(chunk);
   }
 
-  return new Uint8Array(Buffer.concat(chunks));
+  const body = bodyTooLarge ? new Uint8Array(0) : new Uint8Array(Buffer.concat(chunks, total));
+  return buildRequest({
+    method: req.method ?? "GET",
+    path: target.path,
+    rawQuery: target.rawQuery,
+    headers: readNodeHeaders(req),
+    body,
+    bodyTooLarge,
+  });
 }
 
-/** writeResponse Renders the Script's Response: JSON, and no Body for a 204. */
-export function writeResponse(outgoing: ServerResponse, response: Response): void {
-  if (response.status === HTTP_NO_CONTENT || response.body === undefined) {
-    outgoing.writeHead(response.status).end();
-
+// Writes a Transport Response to a Node ServerResponse, omitting Body on 204.
+export function writeNodeResponse(res: ServerResponse, response: Response): void {
+  const encoded = encodeResponse(response);
+  res.statusCode = encoded.status;
+  for (const [key, value] of Object.entries(encoded.headers)) {
+    res.setHeader(key, value);
+  }
+  if (encoded.status === HTTP_NO_CONTENT) {
+    res.end();
     return;
   }
+  res.setHeader("content-length", String(encoded.body.byteLength));
+  res.end(encoded.body);
+}
 
-  const json = Buffer.from(writeJsonText(response.body), 'utf8');
-  outgoing.writeHead(response.status, { 'Content-Type': 'application/json', 'Content-Length': json.length }).end(json);
+// Parses a "host:port" or ":port" Listen Address into Host and Numeric Port.
+export function parseListenAddress(address: string): ListenTarget {
+  const lastColon = address.lastIndexOf(":");
+  if (lastColon === -1) {
+    throw new Error(`listen address must include a port: "${address}"`);
+  }
+  const rawHost = address.slice(0, lastColon).replace(/^\[/, "").replace(/\]$/, "");
+  const rawPort = address.slice(lastColon + 1);
+  const port = Number.parseInt(rawPort, 10);
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    throw new Error(`invalid listen port in address: "${address}"`);
+  }
+  return {
+    host: rawHost.length === 0 ? "0.0.0.0" : rawHost,
+    port,
+  };
+}
+
+export function formatBoundAddress(address: string | AddressInfo | null): string {
+  if (!address || typeof address === "string") {
+    return address ?? "";
+  }
+  const host = address.family === "IPv6" ? `[${address.address}]` : address.address;
+  return `${host}:${address.port}`;
 }

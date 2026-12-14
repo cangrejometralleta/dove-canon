@@ -1,61 +1,131 @@
-import assert from 'node:assert/strict';
-import { test } from 'node:test';
-
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { FaultKinds, isFault } from "../faults/faults.ts";
 import {
-  ageIsTooLow, buildPage, checkCourseRecord, checkStudentRecord, CODE_IS_EMPTY, LARGEST_WHOLE, NAME_IS_EMPTY,
-  PAGE_IS_INVALID, pageOffset, readRut, RUT_IS_INVALID, rutLooksValid, UNNUMBERED_COURSE, UNNUMBERED_STUDENT,
-  type CourseId, type Student,
-} from './school.ts';
+  MAX_INT64,
+  asCourseId,
+  asRut,
+  asStudentId,
+  checkCourseRecord,
+  checkStudentRecord,
+  compareTextBinary,
+  errCodeEmpty,
+  errNameEmpty,
+  errRutInvalid,
+  isPageBeyondRange,
+  isRutValid,
+  normalizeRut,
+  windowItems,
+} from "./school.ts";
+import type { Course, SchoolRules, Student } from "./school.ts";
 
-const rules = { minimumAgeYears: 18n };
-const studentOf = (rut: string, name: string, age: bigint): Student =>
-  ({ id: UNNUMBERED_STUDENT, rut: readRut(rut), name, age, course: 1n as CourseId });
+const DEFAULT_RULES: SchoolRules = { minimumAgeYears: 18 };
 
-test('rutLooksValidAcceptsRealNumbers', () => {
-  for (const rut of ['12345678-5', '11111111-1', '22222222-2', '10000013-k', '10000013-K', '10000004-0', '123456789012345678901234567890-1']) {
-    assert.ok(rutLooksValid(rut), rut);
-  }
-});
+function buildStudent(overrides: Partial<Student> = {}): Student {
+  return {
+    id: asStudentId(1n),
+    rut: asRut("11111111-1"),
+    name: "Ana",
+    age: 20n,
+    courseId: asCourseId(1n),
+    ...overrides,
+  };
+}
 
-test('rutLooksValidRefusesBadDigits', () => {
-  for (const rut of ['12345678-9', '12345678', 'abc-1', '-5', '12345678-55', '', ' 12345678-5']) {
-    assert.ok(!rutLooksValid(rut), rut);
-  }
-});
+describe("School domain rules", () => {
+  it("rutLooksValidAcceptsEveryRemainderClassAndRejectsBadInputs", () => {
+    // Numeric remainders (1..9), remainder 10 -> k/K, remainder 11 -> 0.
+    assert.equal(isRutValid("11111111-1"), true);
+    assert.equal(isRutValid("12345678-5"), true);
+    assert.equal(isRutValid("22222222-2"), true);
+    assert.equal(isRutValid("6-k"), true);
+    assert.equal(isRutValid("6-K"), true);
+    assert.equal(isRutValid("37-K"), true);
+    assert.equal(isRutValid("76-0"), true);
+    assert.equal(isRutValid("011111111-1"), true);
 
-test('aRutEntersInLowerCaseAndKeepsItsLeadingZeros', () => {
-  assert.equal(readRut('10000013-K'), '10000013-k');
-  assert.notEqual(readRut('012345678-5'), readRut('12345678-5'));
-});
+    assert.equal(isRutValid("11111111-2"), false);
+    assert.equal(isRutValid("12345678-k"), false);
+    assert.equal(isRutValid("11.111.111-1"), false);
+    assert.equal(isRutValid("111111111"), false);
+    assert.equal(isRutValid(" 11111111-1"), false);
+    assert.equal(isRutValid("11111111-1 "), false);
+    assert.equal(isRutValid("-1"), false);
+    assert.equal(isRutValid("abc-1"), false);
+  });
 
-test('checkStudentRecordGuardsEachRule', () => {
-  checkStudentRecord(studentOf('12345678-5', 'Ada', 20n), rules);
-  checkStudentRecord(studentOf('12345678-5', 'Ada', 18n), rules);
-  assert.throws(() => checkStudentRecord(studentOf('bad', '', 1n), rules), (failure) => NAME_IS_EMPTY.sameAs(failure));
-  assert.throws(() => checkStudentRecord(studentOf('12345678-5', ' \t', 20n), rules), (failure) => NAME_IS_EMPTY.sameAs(failure));
-  assert.throws(() => checkStudentRecord(studentOf('12345678-9', 'Ada', 1n), rules), (failure) => RUT_IS_INVALID.sameAs(failure));
-  assert.throws(() => checkStudentRecord(studentOf('12345678-5', 'Ada', 17n), rules), (failure) => ageIsTooLow(rules).sameAs(failure));
-});
+  it("normalizeRutLowercasesDigitAndPreservesLeadingZeros", () => {
+    assert.equal(normalizeRut("6-K"), "6-k");
+    assert.equal(normalizeRut("011111111-1"), "011111111-1");
+    assert.notEqual(normalizeRut("011111111-1"), normalizeRut("11111111-1"));
+    assert.throws(() => normalizeRut("6-9"), errRutInvalid);
+  });
 
-test('theAgeReasonSpellsTheFloorFromTheConstant', () => {
-  assert.equal(ageIsTooLow(rules).reason, 'age Must be 18 or more');
-  assert.equal(ageIsTooLow({ minimumAgeYears: 21n }).reason, 'age Must be 21 or more');
-});
+  it("checkStudentRecordGuardsEachRuleInSpecOrder", () => {
+    // All broken at once -> Name fails first.
+    assert.throws(
+      () => checkStudentRecord(buildStudent({ name: "   \t ", rut: asRut("bad"), age: 10n }), DEFAULT_RULES),
+      errNameEmpty,
+    );
 
-test('checkCourseRecordGuardsEachRule', () => {
-  checkCourseRecord({ id: UNNUMBERED_COURSE, code: 'MAT-101', name: 'Algebra' });
-  assert.throws(() => checkCourseRecord({ id: UNNUMBERED_COURSE, code: '', name: 'Algebra' }), (failure) => CODE_IS_EMPTY.sameAs(failure));
-  assert.throws(() => checkCourseRecord({ id: UNNUMBERED_COURSE, code: 'MAT-101', name: ' ' }), (failure) => NAME_IS_EMPTY.sameAs(failure));
-  assert.throws(() => checkCourseRecord({ id: UNNUMBERED_COURSE, code: '', name: '' }), (failure) => CODE_IS_EMPTY.sameAs(failure));
-});
+    // Valid name, bad RUT and low age -> RUT fails before Age.
+    assert.throws(
+      () => checkStudentRecord(buildStudent({ name: "Ana", rut: asRut("11111111-9"), age: 10n }), DEFAULT_RULES),
+      errRutInvalid,
+    );
 
-test('aPageRefusesWhatTheStoreCannotServe', () => {
-  buildPage(0n, 1n);
-  assert.throws(() => buildPage(-1n, 10n), (failure) => PAGE_IS_INVALID.sameAs(failure));
-  assert.throws(() => buildPage(0n, 0n), (failure) => PAGE_IS_INVALID.sameAs(failure));
-});
+    // Valid name and RUT, age below floor -> Age fails spelling the constant.
+    assert.throws(
+      () => checkStudentRecord(buildStudent({ age: 17n }), DEFAULT_RULES),
+      (error: unknown) => {
+        assert.ok(isFault(error));
+        assert.equal(error.kind, FaultKinds.Invalid);
+        assert.equal(error.message, "age Must be 18 or more");
+        return true;
+      },
+    );
 
-test('aPageBeyondSixtyFourBitsWindowsAsFarAsItCan', () => {
-  assert.equal(pageOffset({ number: 2n, size: 10n }), 20n);
-  assert.equal(pageOffset({ number: LARGEST_WHOLE, size: 10n }), LARGEST_WHOLE);
+    // Custom floor spells the custom constant.
+    assert.throws(
+      () => checkStudentRecord(buildStudent({ age: 20n }), { minimumAgeYears: 21 }),
+      (error: unknown) => {
+        assert.ok(isFault(error));
+        assert.equal(error.message, "age Must be 21 or more");
+        return true;
+      },
+    );
+
+    // Valid student keeps untrimmed name and lowercases RUT.
+    const checked = checkStudentRecord(
+      buildStudent({ name: "  Ana Maria  ", rut: asRut("6-K"), age: 18n }),
+      DEFAULT_RULES,
+    );
+    assert.equal(checked.name, "  Ana Maria  ");
+    assert.equal(checked.rut, "6-k");
+  });
+
+  it("checkCourseRecordGuardsEachRuleInSpecOrder", () => {
+    const emptyBoth: Course = { id: asCourseId(0n), code: "  ", name: "  " };
+    assert.throws(() => checkCourseRecord(emptyBoth), errCodeEmpty);
+
+    const emptyName: Course = { id: asCourseId(0n), code: "CS101", name: "\t\n" };
+    assert.throws(() => checkCourseRecord(emptyName), errNameEmpty);
+
+    const valid: Course = { id: asCourseId(1n), code: " CS101 ", name: " Intro " };
+    const checked = checkCourseRecord(valid);
+    assert.equal(checked.code, " CS101 ");
+    assert.equal(checked.name, " Intro ");
+  });
+
+  it("compareTextBinaryAndWindowItemsFollowSpecOrderingAndBounds", () => {
+    assert.ok(compareTextBinary("B", "a") < 0);
+    assert.equal(compareTextBinary("Ana", "Ana"), 0);
+
+    const items = ["a", "b", "c", "d", "e"];
+    assert.deepEqual(windowItems(items, { windowed: false, page: 0n, size: 0n }), items);
+    assert.deepEqual(windowItems(items, { windowed: true, page: 1n, size: 2n }), ["c", "d"]);
+    assert.deepEqual(windowItems(items, { windowed: true, page: MAX_INT64 + 1n, size: 1n }), []);
+    assert.deepEqual(windowItems(items, { windowed: true, page: 0n, size: MAX_INT64 + 1n }), []);
+    assert.equal(isPageBeyondRange({ windowed: true, page: MAX_INT64, size: 2n }), true);
+  });
 });

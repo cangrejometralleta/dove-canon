@@ -1,29 +1,55 @@
-import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import {
+  JsonSyntaxError,
+  MAX_INT64,
+  MIN_INT64,
+  encodeJsonBytes,
+  isInt64,
+  isJsonObject,
+  parseJsonValue,
+  stringifyJson,
+} from "./json.ts";
 
-import { readJsonText, writeJsonText } from './json.ts';
+describe("Strict JSON codec", () => {
+  it("parsesExact64BitBigintsStringsArraysAndNestedObjects", () => {
+    const parsed = parseJsonValue(
+      `{"id":9223372036854775807,"neg":-9223372036854775808,"ok":true,"none":null,"arr":["a\\n\\u0041"]}`,
+    );
+    assert.ok(isJsonObject(parsed));
+    assert.equal(parsed["id"], MAX_INT64);
+    assert.equal(parsed["neg"], MIN_INT64);
+    assert.equal(isInt64(parsed["id"]), true);
+    assert.equal(isInt64(parsed["neg"]), true);
+    assert.equal(parsed["ok"], true);
+    assert.equal(parsed["none"], null);
+    assert.deepEqual(parsed["arr"], ["a\nA"]);
+  });
 
-const bytesOf = (text: string): Uint8Array => new TextEncoder().encode(text);
+  it("rejectsInvalidUtf8DuplicateKeysAndTrailingValues", () => {
+    const badUtf8 = new Uint8Array([0x7b, 0xff, 0x7d]);
+    assert.throws(() => parseJsonValue(badUtf8), JsonSyntaxError);
 
-test('aWholeNumberReadsAsABigintThatNeverRounds', () => {
-  const read = readJsonText(bytesOf('{"a":9223372036854775807,"b":20.0,"c":-1,"d":"x\\u00e1","e":[true,null]}'));
+    assert.throws(() => parseJsonValue(`{"a":1,"a":2}`), JsonSyntaxError);
+    assert.throws(() => parseJsonValue(`{"a":1} {"b":2}`), JsonSyntaxError);
+    assert.throws(() => parseJsonValue(`{"a":01}`), JsonSyntaxError);
+    assert.throws(() => parseJsonValue(`{"a":"\n"}`), JsonSyntaxError);
+    assert.throws(() => parseJsonValue(``), JsonSyntaxError);
+  });
 
-  assert.ok(read instanceof Map);
-  assert.equal(read.get('a'), 9223372036854775807n);
-  assert.equal(read.get('b'), 20);
-  assert.equal(read.get('c'), -1n);
-  assert.equal(read.get('d'), 'xá');
-  assert.deepEqual(read.get('e'), [true, null]);
-});
+  it("distinguishesWhole64BitIntegersFromFloatsAndOverflow", () => {
+    const obj = parseJsonValue(`{"whole":18,"float":18.0,"exp":1e2,"tooBig":9223372036854775808,"tooSmall":-9223372036854775809}`);
+    assert.ok(isJsonObject(obj));
+    assert.equal(isInt64(obj["whole"]), true);
+    assert.equal(isInt64(obj["float"]), false);
+    assert.equal(isInt64(obj["exp"]), false);
+    assert.equal(isInt64(obj["tooBig"]), false);
+    assert.equal(isInt64(obj["tooSmall"]), false);
+  });
 
-test('anythingButOneWholeValueReadsAsNothing', () => {
-  for (const text of ['', ' ', '{', '{"a":1} {}', '{"a":1,"a":2}', '{"a":01}', "{'a':1}", '{"a":1,}', '﻿{}', '[1 2]', 'nul']) {
-    assert.equal(readJsonText(bytesOf(text)), undefined, JSON.stringify(text));
-  }
-  assert.equal(readJsonText(new Uint8Array([0x22, 0xe1, 0x22])), undefined, 'latin-1 is not UTF-8');
-});
-
-test('writingKeepsBigintsWholeAndDropsUndefinedFields', () => {
-  assert.equal(writeJsonText({ id: 9223372036854775807n, name: 'Ada', gone: undefined, list: [1n] }),
-    '{"id":9223372036854775807,"name":"Ada","list":[1]}');
+  it("encodesCompactJsonWithBigintsAsPlainNumbers", () => {
+    const text = stringifyJson({ sub: "student-registry", exp: 4102444800n });
+    assert.equal(text, `{"sub":"student-registry","exp":4102444800}`);
+    assert.deepEqual(encodeJsonBytes([1n, 2n]), new TextEncoder().encode("[1,2]"));
+  });
 });

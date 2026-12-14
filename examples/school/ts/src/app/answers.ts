@@ -1,27 +1,104 @@
-import { readFaultReason } from '../faults/faults.ts';
-import type { Handler, Request } from '../transport/transport.ts';
-import type { FailureView } from '../wire/wire.ts';
-import type { CallerReader } from './ports.ts';
-import { readFaultStatus } from './statuses.ts';
-import { readBearerToken } from './validation.ts';
+// Route Wrappers, Caller Guard and Response Encoding for the Door.
 
-/** Telling is a Script: it Answers with a Value or Fails, and builds no Reply. */
-export type Telling = (request: Request) => Promise<unknown>;
+import { encodeJsonBytes } from "../codec/json.ts";
+import type { JsonValue } from "../codec/json.ts";
+import { errTokenInvalid } from "../faults/faults.ts";
+import type { Handler, Request, Response } from "../transport/transport.ts";
+import type { FailureView } from "../wire/wire.ts";
+import type { TokenIssuer } from "./ports.ts";
+import { HTTP_NO_CONTENT, readFailureReason, readFaultStatus } from "./statuses.ts";
 
-/** answerWith is the one Crossing from a Telling to a Handler. The Route Declares the happy Status; a Fault Declares its own. */
-export function answerWith(status: number, tell: Telling): Handler {
-  return async (request) => {
+export const JSON_CONTENT_TYPE = "application/json";
+
+const EMPTY_BODY = new Uint8Array(0);
+const BEARER_SCHEME = "bearer";
+const WHITESPACE_PATTERN = /\s/;
+
+export type Action = (request: Request) => Promise<unknown>;
+
+function readAuthorizationHeader(headers: Readonly<Record<string, string>>): string | undefined {
+  if (headers["authorization"] !== undefined) {
+    return headers["authorization"];
+  }
+  for (const [key, value] of Object.entries(headers)) {
+    if (key.toLowerCase() === "authorization") {
+      return value;
+    }
+  }
+  return undefined;
+}
+
+// Extracts and Verifies the Bearer Caller before a Guarded Action Runs.
+export async function authenticateCaller(request: Request, tokens: TokenIssuer): Promise<Request> {
+  const header = readAuthorizationHeader(request.headers);
+  if (header === undefined) {
+    throw errTokenInvalid;
+  }
+
+  const space = header.indexOf(" ");
+  const scheme = space > 0 ? header.slice(0, space).toLowerCase() : "";
+  const rawToken = space > 0 ? header.slice(space + 1) : "";
+  if (scheme !== BEARER_SCHEME || rawToken.length === 0 || WHITESPACE_PATTERN.test(rawToken)) {
+    throw errTokenInvalid;
+  }
+
+  const subject = await tokens.verifyToken(rawToken);
+  if (subject.length === 0) {
+    throw errTokenInvalid;
+  }
+
+  return {
+    ...request,
+    caller: subject,
+  };
+}
+
+export function answerValue(status: number, value: unknown): Response {
+  if (status === HTTP_NO_CONTENT || value === undefined) {
+    return {
+      status,
+      contentType: "",
+      body: EMPTY_BODY,
+    };
+  }
+  return {
+    status,
+    contentType: JSON_CONTENT_TYPE,
+    body: encodeJsonBytes(value as JsonValue),
+  };
+}
+
+export function answerFailure(error: unknown): Response {
+  const status = readFaultStatus(error);
+  const view: FailureView = { error: readFailureReason(error) };
+  return {
+    status,
+    contentType: JSON_CONTENT_TYPE,
+    body: encodeJsonBytes(view as unknown as JsonValue),
+  };
+}
+
+// Runs an Unauthenticated Action and Translates its Return or Fault into a Response.
+export function openRoute(status: number, action: Action): Handler {
+  return async (request: Request): Promise<Response> => {
     try {
-      return { status, body: await tell(request) };
-    } catch (failure) {
-      const view: FailureView = { error: readFaultReason(failure) };
-
-      return { status: readFaultStatus(failure), body: view };
+      const value = await action(request);
+      return answerValue(status, value);
+    } catch (error: unknown) {
+      return answerFailure(error);
     }
   };
 }
 
-/** requireProvenCaller Names the Caller before the Story starts. A Script behind it Reads the Caller and Trusts it. */
-export function requireProvenCaller(reader: CallerReader, tell: Telling): Telling {
-  return async (request) => tell({ ...request, caller: reader.readCaller(readBearerToken(request)) });
+// Guards an Action with Bearer Verification before Letting it Read the Request.
+export function guardedRoute(tokens: TokenIssuer, status: number, action: Action): Handler {
+  return async (request: Request): Promise<Response> => {
+    try {
+      const authed = await authenticateCaller(request, tokens);
+      const value = await action(authed);
+      return answerValue(status, value);
+    } catch (error: unknown) {
+      return answerFailure(error);
+    }
+  };
 }

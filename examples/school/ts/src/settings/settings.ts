@@ -1,170 +1,143 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { dirname, isAbsolute, join, resolve } from 'node:path';
+// Generic Strict JSON File and Environment Variable Reading for Startup Validation.
 
-import { readJsonText, type JsonValue } from '../codec/json.ts';
+import { readFileSync, statSync } from "node:fs";
+import { isInt64, isJsonObject, parseJsonValue } from "../codec/json.ts";
+import type { JsonObject, JsonValue } from "../codec/json.ts";
 
-/** SettingsRefused Stops Startup and Says what Broke. */
-export class SettingsRefused extends Error {}
+const DIGITS_ONLY = /^[0-9]+$/;
 
-/** ValueRule Validates one declared Configuration Key, or Throws what it Wanted. */
-export type ValueRule = (value: JsonValue) => void;
+export type EnvMap = Readonly<Record<string, string | undefined>>;
 
-/** checkIntegerRange Keeps JSON Numbers whole and Bounded. */
-export const checkIntegerRange = (minimum: bigint, maximum: bigint): ValueRule => (value) => {
-  if (typeof value !== 'bigint') {
-    throw new SettingsRefused('Must be an Integer');
-  }
-  if (value < minimum || value > maximum) {
-    throw new SettingsRefused(`Must be between ${minimum} and ${maximum}`);
-  }
-};
-
-/** checkTextValue Requires a nonempty String. */
-export const checkTextValue: ValueRule = (value) => {
-  if (typeof value !== 'string') {
-    throw new SettingsRefused('Must be a String');
-  }
-  if (value.trim() === '') {
-    throw new SettingsRefused('Must not be Empty');
-  }
-};
-
-/** checkOneOf Accepts only the Names it is Given. */
-export const checkOneOf = (names: readonly string[]): ValueRule => (value) => {
-  if (typeof value !== 'string' || !names.includes(value)) {
-    throw new SettingsRefused(`Must be one of ${names.join(', ')}`);
-  }
-};
-
-function checkValue(rule: ValueRule, value: JsonValue, where: string): void {
+// Reads one Strict JSON Object File, Rejecting Missing Files, Unknown Keys and Nulls.
+export function readStrictJsonObject(filePath: string, allowedKeys: ReadonlySet<string>): JsonObject {
+  let bytes: Buffer;
   try {
-    rule(value);
-  } catch (refused) {
-    throw new SettingsRefused(`${where} ${(refused as Error).message}`);
+    bytes = readFileSync(filePath);
+  } catch (error: unknown) {
+    throw new Error(`missing required JSON file ${filePath}: ${String(error)}`);
+  }
+
+  let parsed: JsonValue;
+  try {
+    parsed = parseJsonValue(bytes);
+  } catch (error: unknown) {
+    throw new Error(`invalid JSON in ${filePath}: ${String(error)}`);
+  }
+
+  if (!isJsonObject(parsed)) {
+    throw new Error(`expected JSON object in ${filePath}`);
+  }
+
+  for (const [key, value] of Object.entries(parsed)) {
+    if (!allowedKeys.has(key)) {
+      throw new Error(`unknown key "${key}" in ${filePath}`);
+    }
+    if (value === null) {
+      throw new Error(`null value for "${key}" in ${filePath}`);
+    }
+  }
+  return parsed;
+}
+
+export function readIntegerField(
+  obj: JsonObject,
+  key: string,
+  filePath: string,
+  min: number,
+  max: number,
+): number | undefined {
+  if (!Object.prototype.hasOwnProperty.call(obj, key)) {
+    return undefined;
+  }
+  const value = obj[key]!;
+  if (!isInt64(value)) {
+    throw new Error(`"${key}" in ${filePath} must be an integer`);
+  }
+  if (value < BigInt(min) || value > BigInt(max)) {
+    throw new Error(`"${key}" in ${filePath} must be between ${min} and ${max}`);
+  }
+  return Number(value);
+}
+
+export function readStringField(
+  obj: JsonObject,
+  key: string,
+  filePath: string,
+): string | undefined {
+  if (!Object.prototype.hasOwnProperty.call(obj, key)) {
+    return undefined;
+  }
+  const value = obj[key]!;
+  if (typeof value !== "string" || value.trim().length === 0) {
+    throw new Error(`"${key}" in ${filePath} must be a non-empty string`);
+  }
+  return value;
+}
+
+export function hasEnvVar(env: EnvMap, name: string): boolean {
+  return Object.prototype.hasOwnProperty.call(env, name) && env[name] !== undefined;
+}
+
+// Rejects any Undeclared Variable inside the Program's Prefix Namespace.
+export function rejectUndeclaredEnvPrefix(
+  env: EnvMap,
+  prefix: string,
+  declared: ReadonlySet<string>,
+): void {
+  for (const [name, value] of Object.entries(env)) {
+    if (value !== undefined && name.startsWith(prefix) && !declared.has(name)) {
+      throw new Error(`undeclared environment variable ${name}`);
+    }
   }
 }
 
-/** readDataFile Rejects Unknown Keys and Invalid Values before Merging. */
-export function readDataFile(path: string, rules: Readonly<Record<string, ValueRule>>): Map<string, JsonValue> {
-  let data: Buffer;
+export function readOptionalEnvString(env: EnvMap, name: string): string | undefined {
+  if (!hasEnvVar(env, name)) {
+    return undefined;
+  }
+  const value = env[name]!;
+  if (value.trim().length === 0) {
+    throw new Error(`environment variable ${name} must not be empty`);
+  }
+  return value;
+}
+
+export function readRequiredEnvString(env: EnvMap, name: string): string {
+  const value = readOptionalEnvString(env, name);
+  if (value === undefined) {
+    throw new Error(`missing required environment variable ${name}`);
+  }
+  return value;
+}
+
+export function readOptionalEnvInteger(
+  env: EnvMap,
+  name: string,
+  min: number,
+  max: number,
+): number | undefined {
+  if (!hasEnvVar(env, name)) {
+    return undefined;
+  }
+  const raw = env[name]!;
+  if (!DIGITS_ONLY.test(raw)) {
+    throw new Error(`environment variable ${name} must be digits only`);
+  }
+  const parsed = BigInt(raw);
+  if (parsed < BigInt(min) || parsed > BigInt(max)) {
+    throw new Error(`environment variable ${name} must be between ${min} and ${max}`);
+  }
+  return Number(parsed);
+}
+
+export function assertExistingFile(filePath: string, label: string): void {
+  let stats;
   try {
-    data = readFileSync(path);
+    stats = statSync(filePath);
   } catch {
-    throw new SettingsRefused(`${path} cannot be Read`);
+    throw new Error(`${label} file does not exist: ${filePath}`);
   }
-
-  const values = readJsonText(data);
-  if (!(values instanceof Map)) {
-    throw new SettingsRefused(`${path} Must Hold one Object`);
+  if (!stats.isFile()) {
+    throw new Error(`${label} path is not a regular file: ${filePath}`);
   }
-
-  for (const [key, value] of values) {
-    const rule = rules[key];
-    if (rule === undefined) {
-      throw new SettingsRefused(`${path}: Unknown Key ${key}`);
-    }
-    checkValue(rule, value, `${path}: ${key}`);
-  }
-
-  return values;
-}
-
-/** requireEveryKey Refuses a Set of Values that Lacks a declared Key. */
-export function requireEveryKey(values: ReadonlyMap<string, JsonValue>, rules: Readonly<Record<string, ValueRule>>): void {
-  for (const key of Object.keys(rules)) {
-    if (!values.has(key)) {
-      throw new SettingsRefused(`${key} is Missing`);
-    }
-  }
-}
-
-/** GlobalConstants Holds the Values no Deployment can Override, Read from constants/. */
-export interface GlobalConstants {
-  readonly minimumAgeYears: bigint;
-}
-
-/** readGlobalConstants Loads Constants without an Override Path; no Variable Reaches them. */
-export function readGlobalConstants(root: string): GlobalConstants {
-  const rules = { minimumAgeYears: checkIntegerRange(1n, 200n) };
-  const values = readDataFile(join(root, 'constants', 'school.json'), rules);
-  requireEveryKey(values, rules);
-
-  return { minimumAgeYears: values.get('minimumAgeYears') as bigint };
-}
-
-/** readEnvironmentFiles Applies the Defaults, then the selected Environment. Both Files must Exist. */
-export function readEnvironmentFiles(root: string, concern: string, environment: string | undefined,
-  rules: Readonly<Record<string, ValueRule>>): Map<string, JsonValue> {
-  if (environment !== 'development' && environment !== 'production') {
-    throw new SettingsRefused('APP_ENV Must be development or production');
-  }
-
-  const values = readDataFile(join(root, 'config', `${concern}.defaults.json`), rules);
-  for (const [key, value] of readDataFile(join(root, 'config', `${concern}.${environment}.json`), rules)) {
-    values.set(key, value);
-  }
-
-  return values;
-}
-
-/** checkEnvironmentKeys Refuses undeclared Variables in this Service's Namespace. */
-export function checkEnvironmentKeys(environment: Readonly<Record<string, string | undefined>>, prefix: string,
-  names: Readonly<Record<string, string>>): void {
-  for (const name of Object.keys(environment)) {
-    if (name.startsWith(prefix) && !(name in names)) {
-      throw new SettingsRefused(`Unknown Variable ${name}; Global Constants Cannot be Overridden`);
-    }
-  }
-}
-
-const DIGITS = /^[0-9]+$/;
-
-/** applyEnvironmentValues Validates declared Variables before Replacing Values. Set and Empty is Set. */
-export function applyEnvironmentValues(values: Map<string, JsonValue>, environment: Readonly<Record<string, string | undefined>>,
-  names: Readonly<Record<string, string>>, rules: Readonly<Record<string, ValueRule>>): void {
-  for (const [name, key] of Object.entries(names)) {
-    const text = environment[name];
-    const rule = rules[key];
-    if (text === undefined || rule === undefined) {
-      continue;
-    }
-
-    try {
-      rule(text);
-      values.set(key, text);
-    } catch (notText) {
-      if (!DIGITS.test(text)) {
-        throw new SettingsRefused(`${name}: ${(notText as Error).message}`);
-      }
-      checkValue(rule, BigInt(text), name);
-      values.set(key, BigInt(text));
-    }
-  }
-}
-
-/** DATA_ROOT_SEARCH_LEVELS Bounds the Walk up from the working Directory. */
-const DATA_ROOT_SEARCH_LEVELS = 5;
-
-/** findSchoolDataRoot Walks up from a Directory until constants/ Appears. */
-export function findSchoolDataRoot(start: string): string {
-  let root = resolve(start);
-  for (let level = 0; level < DATA_ROOT_SEARCH_LEVELS; level++) {
-    const constants = join(root, 'constants', 'school.json');
-    if (existsSync(constants) && statSync(constants).isFile()) {
-      return root;
-    }
-    root = dirname(root);
-  }
-
-  throw new SettingsRefused(`school Data Directories not Found above ${resolve(start)}`);
-}
-
-/** findRegistryFile Resolves a relative Path from the Data Root, and Refuses a File that does not Exist. */
-export function findRegistryFile(root: string, path: string): string {
-  const resolved = isAbsolute(path) ? path : join(root, path);
-  if (!existsSync(resolved) || !statSync(resolved).isFile()) {
-    throw new SettingsRefused(`registryPath ${resolved} Must be a File that Exists`);
-  }
-
-  return resolved;
 }

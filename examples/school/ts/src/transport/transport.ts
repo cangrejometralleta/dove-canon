@@ -1,61 +1,80 @@
-/** MAX_BODY_BYTES Bounds what a Client may Send: one mebibyte. */
-export const MAX_BODY_BYTES = 1 << 20;
+// Transport Shapes shared by the Door and every Server Adapter.
 
-/**
- * Request is what the Door Hands the Script: no Framework Type Crosses it.
- * Header Names Arrive in lower case; the Body is at most one Byte past the Bound.
- */
+export const MAX_BODY_BYTES = 1024 * 1024;
+
 export interface Request {
-  readonly path: Readonly<Record<string, string>>;
-  readonly query: Readonly<Record<string, string>>;
+  readonly method: string;
+  readonly path: string;
+  readonly rawQuery: string;
   readonly headers: Readonly<Record<string, string>>;
   readonly body: Uint8Array;
+  readonly bodyTooLarge: boolean;
+  readonly params: Readonly<Record<string, string>>;
   readonly caller: string;
 }
 
-/** Response is what the Script Hands back: a Status, and a Body to Render or undefined. */
-export interface Response {
-  readonly status: number;
-  readonly body: unknown;
+export interface RequestInput {
+  readonly method: string;
+  readonly path: string;
+  readonly rawQuery?: string | undefined;
+  readonly headers?: Readonly<Record<string, string>> | undefined;
+  readonly body?: Uint8Array | undefined;
+  readonly bodyTooLarge?: boolean | undefined;
+  readonly params?: Readonly<Record<string, string>> | undefined;
+  readonly caller?: string | undefined;
 }
 
-/** Handler Answers one Request. */
+export interface Response {
+  readonly status: number;
+  readonly contentType: string;
+  readonly body: Uint8Array;
+}
+
 export type Handler = (request: Request) => Promise<Response>;
 
-/** Route Declares one Door: Method, Pattern and the Handler behind it. */
 export interface Route {
   readonly method: string;
   readonly pattern: string;
   readonly handle: Handler;
 }
 
-/**
- * Libretto is every Route a Service Declares, and the one Answer for a Door it does not Hold.
- * The Unknown Answers before any Guard, because there is no Route to Guard.
- */
-export interface Libretto {
-  readonly routes: readonly Route[];
-  readonly unknown: Handler;
-}
+export type Libretto = readonly Route[];
 
-/** Running is a Server that Listens until it is Closed. */
 export interface Running {
-  readonly port: number;
+  readonly address: string;
   close(): Promise<void>;
 }
 
-/** Server Serves a Libretto on a Port; each Framework Fills it in its own Module. */
 export interface Server {
-  serveRoutes(libretto: Libretto, port: number): Promise<Running>;
+  start(address: string, routes: Libretto): Promise<Running>;
 }
 
-/** buildRequest Fills the Fields a Test or an Adapter Leaves out. */
-export function buildRequest(parts: Partial<Request> = {}): Request {
+const EMPTY_BODY = new Uint8Array(0);
+
+// Normalizes Header names to Lowercase so every Adapter Reads them one Way.
+function normalizeHeaders(headers?: Readonly<Record<string, string>>): Readonly<Record<string, string>> {
+  if (!headers) {
+    return {};
+  }
+  const normalized: Record<string, string> = {};
+  for (const [name, value] of Object.entries(headers)) {
+    normalized[name.toLowerCase()] = value;
+  }
+  return normalized;
+}
+
+// Builds a Transport Request with Normalized Headers and Explicit Defaults.
+export function buildRequest(input: RequestInput): Request {
+  const body = input.body ?? EMPTY_BODY;
+  const bodyTooLarge = input.bodyTooLarge === true || body.byteLength > MAX_BODY_BYTES;
   return {
-    path: parts.path ?? {},
-    query: parts.query ?? {},
-    headers: parts.headers ?? {},
-    body: parts.body ?? new Uint8Array(),
-    caller: parts.caller ?? '',
+    method: input.method.toUpperCase(),
+    path: input.path,
+    rawQuery: input.rawQuery ?? "",
+    headers: normalizeHeaders(input.headers),
+    body,
+    bodyTooLarge,
+    params: input.params ?? {},
+    caller: input.caller ?? "",
   };
 }

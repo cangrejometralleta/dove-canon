@@ -1,58 +1,90 @@
-import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { test } from 'node:test';
+import assert from "node:assert/strict";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { describe, it } from "node:test";
+import { asCourseId, asRut, asStudentId } from "../school/school.ts";
+import { openCampusOffice } from "./office.ts";
 
-import type { EnrollmentNotifier, RutRegistry } from '../app/ports.ts';
-import { readRut, type CourseId, type StudentId } from '../school/school.ts';
-import { Office } from './office.ts';
+const SHIPPED_REGISTRY = resolve(import.meta.dirname, "..", "..", "..", "config", "registry.json");
 
-const folder = mkdtempSync(join(tmpdir(), 'office-'));
-const writeRegistry = (name: string, content: string): string => {
-  const path = join(folder, `${name.replaceAll(' ', '-')}.json`);
-  writeFileSync(path, content);
-
-  return path;
-};
-
-test('oneOfficeFillsBothPorts', async () => {
-  const office: RutRegistry & EnrollmentNotifier = await Office.openOffice(writeRegistry('both', '[]'), () => {});
-
-  assert.ok(office);
-});
-
-test('confirmRutKnowsOnlyWhatTheFileHoldsInLowerCase', async () => {
-  const office = await Office.openOffice(writeRegistry('known', '["11111111-1","10000013-K","11111111-1"]'), () => {});
-
-  assert.equal(await office.confirmRut(readRut('11111111-1')), true);
-  assert.equal(await office.confirmRut(readRut('10000013-k')), true);
-  assert.equal(await office.confirmRut(readRut('22222222-2')), false);
-});
-
-test('openOfficeStopsOnWhatItCannotTrust', async () => {
-  const broken = {
-    empty: '', 'broken json': '["11111111-1"', 'not an array': '{"ruts": []}', null: 'null', 'a second value': '[] []',
-    'a bad check': '["11111111-9"]', 'a non rut text': '["hello"]', 'not a text': '[11111111]',
-  };
-
-  for (const [name, content] of Object.entries(broken)) {
-    await assert.rejects(Office.openOffice(writeRegistry(name, content), () => {}), name);
+function withTempDir(run: (dir: string) => void): void {
+  const dir = mkdtempSync(join(tmpdir(), "school-campus-"));
+  try {
+    run(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
-  await assert.rejects(Office.openOffice(join(folder, 'absent.json'), () => {}));
-});
+}
 
-test('theShippedRegistryHoldsOnlyRealRuts', async () => {
-  const office = await Office.openOffice(join('..', 'config', 'registry.json'), () => {});
+describe("Campus office adapter", () => {
+  it("opensTheShippedRegistryAndConfirmsRutsInLowercaseWithoutMergingLeadingZeros", async () => {
+    const lines: string[] = [];
+    const office = openCampusOffice(SHIPPED_REGISTRY, (line) => lines.push(line));
 
-  assert.equal(await office.confirmRut(readRut('12345678-5')), true);
-});
+    assert.equal(await office.confirmRut(asRut("11111111-1")), true);
+    assert.equal(await office.confirmRut(asRut("12345678-5")), true);
+    assert.equal(await office.confirmRut(asRut("22222222-2")), true);
+    assert.equal(await office.confirmRut(asRut("011111111-1")), false);
+    assert.equal(await office.confirmRut(asRut("6-k")), false);
 
-test('anAnnouncementNamesTheStudentByIdOnly', async () => {
-  const lines: string[] = [];
-  const office = await Office.openOffice(writeRegistry('quiet', '[]'), (line) => lines.push(line));
+    await office.announceEnrollment({
+      id: asStudentId(42n),
+      rut: asRut("11111111-1"),
+      name: "Secret Student Name",
+      age: 20n,
+      courseId: asCourseId(1n),
+    });
 
-  await office.announceEnrollment({ id: 7n as StudentId, rut: readRut('11111111-1'), name: 'Ana', age: 20n, course: 1n as CourseId });
+    assert.deepEqual(lines, ["student 42 is enrolled"]);
+    assert.equal(lines[0]!.includes("11111111-1"), false);
+    assert.equal(lines[0]!.includes("Secret"), false);
+  });
 
-  assert.deepEqual(lines, ['student 7 is enrolled']);
+  it("allowsAnEmptyArrayDuplicatesAndUppercaseK", async () => {
+    await new Promise<void>((resolveTest, rejectTest) => {
+      withTempDir((dir) => {
+        const emptyPath = join(dir, "empty.json");
+        writeFileSync(emptyPath, "[]");
+        const emptyOffice = openCampusOffice(emptyPath);
+
+        const dupPath = join(dir, "dups.json");
+        writeFileSync(dupPath, `["6-K","6-k","11111111-1"]`);
+        const dupOffice = openCampusOffice(dupPath);
+
+        Promise.all([
+          emptyOffice.confirmRut(asRut("11111111-1")),
+          dupOffice.confirmRut(asRut("6-k")),
+          dupOffice.confirmRut(asRut("6-K")),
+        ])
+          .then(([inEmpty, lowerK, upperK]) => {
+            assert.equal(inEmpty, false);
+            assert.equal(lowerK, true);
+            assert.equal(upperK, true);
+            resolveTest();
+          })
+          .catch(rejectTest);
+      });
+    });
+  });
+
+  it("openOfficeStopsOnWhatItCannotTrust", () => {
+    withTempDir((dir) => {
+      assert.throws(() => openCampusOffice(join(dir, "missing.json")));
+
+      const cases: ReadonlyArray<readonly [string, string]> = [
+        ["empty.json", ""],
+        ["object.json", `{}`],
+        ["trailing.json", `["11111111-1"] []`],
+        ["bad-rut.json", `["11111111-9"]`],
+        ["non-string.json", `[123]`],
+      ];
+
+      for (const [name, content] of cases) {
+        const filePath = join(dir, name);
+        writeFileSync(filePath, content);
+        assert.throws(() => openCampusOffice(filePath), `expected ${name} to fail startup`);
+      }
+    });
+  });
 });

@@ -1,50 +1,77 @@
-import { readFile } from 'node:fs/promises';
+// One Office fulfilling both the RUT Registry and the Enrollment Notifier Ports.
 
-import type { EnrollmentNotifier, Logger, RutRegistry } from '../app/ports.ts';
-import { readJsonText } from '../codec/json.ts';
-import { readRut, rutLooksValid, type Rut, type Student } from '../school/school.ts';
+import { readFileSync } from "node:fs";
+import type { EnrollmentNotifier, RutRegistry } from "../app/ports.ts";
+import { parseJsonValue } from "../codec/json.ts";
+import { asRut, isRutValid } from "../school/school.ts";
+import type { Rut, Student } from "../school/school.ts";
 
-/**
- * Office Answers the Registry and Announces Enrolments: one Adapter, two Ports.
- * The Registry is a JSON File of the Ruts that are Real; the Notice goes to the Log.
- */
-export class Office implements RutRegistry, EnrollmentNotifier {
-  readonly #registered: ReadonlySet<Rut>;
-  readonly #log: Logger;
+export type AnnouncementLogger = (line: string) => void;
 
-  private constructor(registered: ReadonlySet<Rut>, log: Logger) {
-    this.#registered = registered;
-    this.#log = log;
+const defaultLogger: AnnouncementLogger = (line) => {
+  console.log(line);
+};
+
+export class CampusOffice implements RutRegistry, EnrollmentNotifier {
+  private readonly registered: ReadonlySet<Rut>;
+  private readonly logLine: AnnouncementLogger;
+
+  constructor(registered: ReadonlySet<Rut>, logLine: AnnouncementLogger = defaultLogger) {
+    this.registered = registered;
+    this.logLine = logLine;
   }
 
-  /**
-   * openOffice Reads the Registry File once, at Startup. A File that is Missing, Empty, not an Array,
-   * Holds a second Value or a Text that is not a valid Rut Stops Startup.
-   */
-  static async openOffice(path: string, log: Logger): Promise<Office> {
-    const read = readJsonText(await readFile(path));
-    if (!Array.isArray(read)) {
-      throw new Error(`registry file ${path} Must Hold one Array of Texts`);
-    }
-
-    const registered = new Set<Rut>();
-    for (const item of read) {
-      if (typeof item !== 'string' || !rutLooksValid(item)) {
-        throw new Error(`registry file ${path}: ${String(item)} is not a valid RUT`);
-      }
-      registered.add(readRut(item));
-    }
-
-    return new Office(registered, log);
-  }
-
-  /** confirmRut Answers whether the Registry Knows a Rut. This one never Fails to Answer. */
   async confirmRut(rut: Rut): Promise<boolean> {
-    return this.#registered.has(rut);
+    return this.registered.has(asRut(rut.toLowerCase()));
   }
 
-  /** announceEnrollment Logs the Notice, Naming the Student by Id and never by Rut or Name. */
+  // Announces only the Student Id, never the RUT or the Name.
   async announceEnrollment(student: Student): Promise<void> {
-    this.#log(`student ${student.id} is enrolled`);
+    this.logLine(`student ${student.id} is enrolled`);
   }
+}
+
+// Reads and Validates the JSON Array of Real RUTs once at Startup.
+export function openCampusOffice(
+  registryPath: string,
+  logLine: AnnouncementLogger = defaultLogger,
+): CampusOffice {
+  const bytes = readRegistryBytes(registryPath);
+  const entries = parseRegistryEntries(bytes, registryPath);
+  return new CampusOffice(entries, logLine);
+}
+
+function readRegistryBytes(registryPath: string): Uint8Array {
+  let bytes: Buffer;
+  try {
+    bytes = readFileSync(registryPath);
+  } catch (error: unknown) {
+    throw new Error(`cannot read registry file ${registryPath}: ${String(error)}`);
+  }
+  if (bytes.byteLength === 0) {
+    throw new Error(`registry file ${registryPath} is empty`);
+  }
+  return bytes;
+}
+
+function parseRegistryEntries(bytes: Uint8Array, registryPath: string): Set<Rut> {
+  let parsed;
+  try {
+    parsed = parseJsonValue(bytes);
+  } catch (error: unknown) {
+    throw new Error(`registry file ${registryPath} is not valid JSON: ${String(error)}`);
+  }
+  if (!Array.isArray(parsed)) {
+    throw new Error(`registry file ${registryPath} must hold a JSON array`);
+  }
+
+  const ruts = new Set<Rut>();
+  for (let index = 0; index < parsed.length; index += 1) {
+    const entry = parsed[index];
+    if (typeof entry !== "string" || !isRutValid(entry)) {
+      throw new Error(`registry file ${registryPath} holds an invalid RUT at index ${index}`);
+    }
+    ruts.add(asRut(entry.toLowerCase()));
+  }
+  return ruts;
 }

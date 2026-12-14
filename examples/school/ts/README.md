@@ -1,41 +1,51 @@
 # School — TypeScript
 
-The same [Contract](../../specs/school/openapi.yaml) and [Specification](../../specs/school/SPEC.md) as Go and Java,
-Generated from them and [the Shape](../../specs/school/SHAPE.md).
+The School Service in TypeScript, Regenerated from zero against
+[the Contract](../../specs/school/openapi.yaml),
+[the Specification](../../specs/school/SPEC.md) and
+[the Shape](../../specs/school/SHAPE.md).
 
-```bash
-cp ../.env.example .env          # once
-./build.sh                       # Toolchain, Packages, Types and Tests
-./run.sh [stdlib|express]        # the Service
+It Runs directly on Node 24+ (native Type Stripping, `erasableSyntaxOnly: true`),
+with zero Build Step for Runtime execution.
+
+## Layout
+
+| Path | Responsibility |
+| --- | --- |
+| `main.ts` | Composition Root for Container and Socket Runtimes (`stdlib`, `express`) |
+| `src/compose.ts` | Pure Explicit Dependency Injection (`composeSchool`) with zero Node or Vendor Imports |
+| `src/transport/` | Shared Request, Response, Route and Server Shapes; imports nothing |
+| `src/wire/` | Wire DTOs (`StudentBody`, `StudentView`, `CourseBody`, `CourseView`, `TokenView`, `FailureView`); imports nothing |
+| `src/faults/` | Controlled Failures carrying a `Kind` and Reason; imports nothing |
+| `src/codec/` | Strict UTF-8, 64-bit `bigint`, no-duplicate-key JSON Reader and Compact Writer; imports nothing |
+| `src/school/` | Core Business Models, Branded Types, RUT Modulo-11 Check and Business Faults; imports only `faults` |
+| `src/app/` | Consumer-Declared Async Ports, Service Orchestration, Single Status Table, Validation and Caller Guard |
+| `src/handler/` | Nine-Route `Libretto`, Three-Beat Handlers and explicit Wire <-> Business Crossings |
+| `src/campus/` | One Office fulfilling both `RutRegistry` and `EnrollmentNotifier` |
+| `src/tokens/` | Standard-Library HMAC-SHA256 Bearer Tokens (`node:crypto` only) |
+| `src/store/` | Drizzle ORM Storage Models (`models.ts`) isolated from Repository Queries (`school-store.ts`) |
+| `src/serving/` | Pure `dispatch.ts` plus Adapters for Node `stdlib`, Express 5, Web Standard Fetch and AWS Lambda HTTP API v2 |
+| `src/settings/` | Strict Startup Constants and Configuration Loader; names no Concrete Adapter |
+
+## Verify and Run
+
+Check Types and run the full Test Suite:
+
+```sh
+./build.sh
 ```
 
-Node 24 or newer: it Strips the Types and Ships the Test Runner, so nothing Compiles to `dist/`.
-Drizzle over SQLite, HMAC from `node:crypto`.
+Or run each Gate directly:
 
-## The Shape
-
-```text
-main.ts               Casts the Players; the only File that Knows every Module
-src/transport/        Request, Response, Route, Libretto, Server; Imports nothing
-src/wire/             the Contract: every Shape a Client Sends or Receives
-src/faults/           the controlled Failures, each Carrying its Kind
-src/codec/            the strict JSON Reader: 64 bit Numbers, no repeated Key
-src/school/           the Core: domain, Rut, Rules and Errors. No HTTP, no ORM
-src/app/              the Service, its Ports, the Crossing, Validation and the Status Table
-src/handler/          the Door: the Libretto and its Scripts
-src/campus/           the Registry and the Notifier, one Office Filling both Ports
-src/tokens/           the Token Adapter, node:crypto only
-src/store/            THE ONLY MODULE THAT IMPORTS DRIZZLE OR THE DRIVER
-src/serving/          Reading, Shared by every Framework, and node:http
-src/serving/express/  THE ONLY MODULE THAT IMPORTS EXPRESS
-src/settings/         the strict JSON Loader and the validated SchoolConfig
+```sh
+./node_modules/.bin/tsc --project tsconfig.json
+node --test 'src/**/*.test.ts'
 ```
 
-The Tests Live beside what they Prove. [boundaries.test.ts](src/boundaries.test.ts) Reads every Import
-and Says which Vendor may Live where.
+Start the Service locally (`stdlib` is the default Adapter; pass `express` to switch):
 
-## Three Shapes, one Record
-
-`StudentBody` is the Wire, `Student` the Business and `studentRows` the Storage.
-Drizzle Knows only the third. The Crossings in [handler](src/handler/crossings.ts) and the
-[store](src/store/school-store.ts) are the only places one Shape Becomes another.
+```sh
+cp ../.env.example .env
+./run.sh
+./run.sh express
+```

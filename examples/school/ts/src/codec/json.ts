@@ -1,194 +1,354 @@
-/**
- * The strict JSON Reader and Writer, standard Library only. JSON.parse Rounds a 64 bit Number,
- * Keeps the last of a repeated Key and Hides whether 20 was Written 20.0, so this Module Reads
- * one Value Token by Token and Hands back Plain Values: a Map, an Array, a string, a bigint for a
- * whole Number, a number for any other, a boolean or null.
- * Reference: https://www.rfc-editor.org/rfc/rfc8259
- */
+// Strict UTF-8, 64-bit Integer, No-Duplicate-Key JSON Reader and Compact Writer.
 
-/** JsonValue is every Plain Value a Read can Hand back. */
-export type JsonValue = null | boolean | bigint | number | string | JsonValue[] | Map<string, JsonValue>;
+export type JsonPrimitive = null | boolean | number | bigint | string;
+export type JsonValue = JsonPrimitive | readonly JsonValue[] | JsonObject;
+export interface JsonObject {
+  readonly [key: string]: JsonValue;
+}
 
-const STRICT_UTF8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
-const WHITESPACE = new Set([' ', '\t', '\n', '\r']);
-const WHOLE_NUMBER = /^-?(0|[1-9][0-9]*)$/;
-const ANY_NUMBER = /^-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?/;
-const ESCAPES: Readonly<Record<string, string>> = { '"': '"', '\\': '\\', '/': '/', b: '\b', f: '\f', n: '\n', r: '\r', t: '\t' };
+export const MIN_INT64 = -9223372036854775808n;
+export const MAX_INT64 = 9223372036854775807n;
 
-class Broken extends Error {}
+const MAX_NESTING_DEPTH = 128;
+const CODE_SPACE = 0x20;
+const CODE_TAB = 0x09;
+const CODE_LF = 0x0a;
+const CODE_CR = 0x0d;
+const CODE_ZERO = 0x30;
+const CODE_NINE = 0x39;
+const HEX_LENGTH = 4;
+const HEX_RADIX = 16;
 
-/** Cursor Walks one Text once. */
-class Cursor {
-  position = 0;
-  readonly text: string;
+const UTF8_DECODER = new TextDecoder("utf-8", { fatal: true });
+const UTF8_ENCODER = new TextEncoder();
+
+export class JsonSyntaxError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "JsonSyntaxError";
+  }
+}
+
+export function decodeUtf8Strict(bytes: Uint8Array): string {
+  try {
+    return UTF8_DECODER.decode(bytes);
+  } catch {
+    throw new JsonSyntaxError("input is not valid UTF-8");
+  }
+}
+
+export function isJsonObject(value: unknown): value is JsonObject {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+export function isInt64(value: unknown): value is bigint {
+  return typeof value === "bigint" && value >= MIN_INT64 && value <= MAX_INT64;
+}
+
+class JsonReader {
+  private readonly text: string;
+  private position: number;
 
   constructor(text: string) {
     this.text = text;
+    this.position = 0;
   }
 
-  skipWhitespace(): void {
-    while (this.position < this.text.length && WHITESPACE.has(this.text[this.position] ?? '')) {
-      this.position++;
+  readDocument(): JsonValue {
+    this.skipWhitespace();
+    const value = this.readValue(0);
+    this.skipWhitespace();
+    if (this.position !== this.text.length) {
+      throw new JsonSyntaxError("unexpected trailing content");
+    }
+    return value;
+  }
+
+  private skipWhitespace(): void {
+    while (this.position < this.text.length) {
+      const code = this.text.charCodeAt(this.position);
+      if (code === CODE_SPACE || code === CODE_TAB || code === CODE_LF || code === CODE_CR) {
+        this.position += 1;
+      } else {
+        break;
+      }
     }
   }
 
-  peek(): string {
-    return this.text[this.position] ?? '';
-  }
-
-  expect(word: string): void {
-    if (!this.text.startsWith(word, this.position)) {
-      throw new Broken();
+  private readValue(depth: number): JsonValue {
+    if (depth > MAX_NESTING_DEPTH) {
+      throw new JsonSyntaxError("nesting depth exceeded");
     }
-    this.position += word.length;
+    if (this.position >= this.text.length) {
+      throw new JsonSyntaxError("unexpected end of input");
+    }
+    const ch = this.text[this.position];
+    if (ch === "{") return this.readObject(depth + 1);
+    if (ch === "[") return this.readArray(depth + 1);
+    if (ch === '"') return this.readString();
+    if (ch === "t") return this.readLiteral("true", true);
+    if (ch === "f") return this.readLiteral("false", false);
+    if (ch === "n") return this.readLiteral("null", null);
+    if (ch === "-" || isDigitCode(this.text.charCodeAt(this.position))) {
+      return this.readNumber();
+    }
+    throw new JsonSyntaxError(`unexpected token at position ${this.position}`);
   }
-}
 
-/** readJsonText Reads one whole JSON Value from strict UTF-8, or undefined. */
-export function readJsonText(data: Uint8Array): JsonValue | undefined {
-  try {
-    const cursor = new Cursor(STRICT_UTF8.decode(data));
-    const value = readValue(cursor);
-    cursor.skipWhitespace();
+  private readObject(depth: number): JsonObject {
+    this.position += 1;
+    this.skipWhitespace();
+    const result: Record<string, JsonValue> = {};
+    if (this.text[this.position] === "}") {
+      this.position += 1;
+      return result;
+    }
 
-    return cursor.position === cursor.text.length ? value : undefined;
-  } catch {
-    return undefined;
-  }
-}
+    const seenKeys = new Set<string>();
+    while (true) {
+      this.skipWhitespace();
+      if (this.text[this.position] !== '"') {
+        throw new JsonSyntaxError("expected object key");
+      }
+      const key = this.readString();
+      if (seenKeys.has(key)) {
+        throw new JsonSyntaxError(`duplicate key: ${key}`);
+      }
+      seenKeys.add(key);
 
-function readValue(cursor: Cursor): JsonValue {
-  cursor.skipWhitespace();
-  const next = cursor.peek();
-  if (next === '{') {
-    return readObject(cursor);
-  }
-  if (next === '[') {
-    return readArray(cursor);
-  }
-  if (next === '"') {
-    return readString(cursor);
-  }
-  for (const [word, value] of [['true', true], ['false', false], ['null', null]] as const) {
-    if (cursor.text.startsWith(word, cursor.position)) {
-      cursor.expect(word);
+      this.skipWhitespace();
+      this.expectChar(":");
+      this.skipWhitespace();
+      Object.defineProperty(result, key, {
+        value: this.readValue(depth),
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
 
-      return value;
+      this.skipWhitespace();
+      const next = this.text[this.position];
+      if (next === "}") {
+        this.position += 1;
+        return result;
+      }
+      if (next !== ",") {
+        throw new JsonSyntaxError("expected comma or closing brace");
+      }
+      this.position += 1;
     }
   }
 
-  return readNumber(cursor);
-}
-
-function readObject(cursor: Cursor): Map<string, JsonValue> {
-  const fields = new Map<string, JsonValue>();
-  cursor.expect('{');
-  cursor.skipWhitespace();
-  if (cursor.peek() === '}') {
-    cursor.expect('}');
-
-    return fields;
-  }
-
-  for (;;) {
-    cursor.skipWhitespace();
-    const key = readString(cursor);
-    if (fields.has(key)) {
-      throw new Broken();
-    }
-    cursor.skipWhitespace();
-    cursor.expect(':');
-    fields.set(key, readValue(cursor));
-    cursor.skipWhitespace();
-    if (cursor.peek() === '}') {
-      cursor.expect('}');
-
-      return fields;
-    }
-    cursor.expect(',');
-  }
-}
-
-function readArray(cursor: Cursor): JsonValue[] {
-  const items: JsonValue[] = [];
-  cursor.expect('[');
-  cursor.skipWhitespace();
-  if (cursor.peek() === ']') {
-    cursor.expect(']');
-
-    return items;
-  }
-
-  for (;;) {
-    items.push(readValue(cursor));
-    cursor.skipWhitespace();
-    if (cursor.peek() === ']') {
-      cursor.expect(']');
-
+  private readArray(depth: number): readonly JsonValue[] {
+    this.position += 1;
+    this.skipWhitespace();
+    const items: JsonValue[] = [];
+    if (this.text[this.position] === "]") {
+      this.position += 1;
       return items;
     }
-    cursor.expect(',');
-  }
-}
 
-function readString(cursor: Cursor): string {
-  cursor.expect('"');
-  let text = '';
-  for (;;) {
-    const character = cursor.text[cursor.position++];
-    if (character === undefined || character < ' ') {
-      throw new Broken();
-    }
-    if (character === '"') {
-      return text;
-    }
-    if (character !== '\\') {
-      text += character;
-      continue;
-    }
-
-    const escape = cursor.text[cursor.position++] ?? '';
-    if (escape === 'u') {
-      const hex = cursor.text.slice(cursor.position, cursor.position + 4);
-      if (!/^[0-9a-fA-F]{4}$/.test(hex)) {
-        throw new Broken();
+    while (true) {
+      this.skipWhitespace();
+      items.push(this.readValue(depth));
+      this.skipWhitespace();
+      const next = this.text[this.position];
+      if (next === "]") {
+        this.position += 1;
+        return items;
       }
-      text += String.fromCharCode(Number.parseInt(hex, 16));
-      cursor.position += 4;
-    } else if (escape in ESCAPES) {
-      text += ESCAPES[escape];
-    } else {
-      throw new Broken();
+      if (next !== ",") {
+        throw new JsonSyntaxError("expected comma or closing bracket");
+      }
+      this.position += 1;
     }
   }
+
+  private readString(): string {
+    this.expectChar('"');
+    let output = "";
+    while (this.position < this.text.length) {
+      const code = this.text.charCodeAt(this.position);
+      if (code === 0x22) {
+        this.position += 1;
+        return output;
+      }
+      if (code < CODE_SPACE) {
+        throw new JsonSyntaxError("unescaped control character in string");
+      }
+      if (code === 0x5c) {
+        this.position += 1;
+        output += this.readEscape();
+        continue;
+      }
+      output += this.text[this.position]!;
+      this.position += 1;
+    }
+    throw new JsonSyntaxError("unterminated string");
+  }
+
+  private readEscape(): string {
+    if (this.position >= this.text.length) {
+      throw new JsonSyntaxError("unterminated escape sequence");
+    }
+    const ch = this.text[this.position]!;
+    this.position += 1;
+    switch (ch) {
+      case '"':
+        return '"';
+      case "\\":
+        return "\\";
+      case "/":
+        return "/";
+      case "b":
+        return "\b";
+      case "f":
+        return "\f";
+      case "n":
+        return "\n";
+      case "r":
+        return "\r";
+      case "t":
+        return "\t";
+      case "u":
+        return this.readUnicodeEscape();
+      default:
+        throw new JsonSyntaxError(`invalid escape sequence: \\${ch}`);
+    }
+  }
+
+  private readUnicodeEscape(): string {
+    const hex = this.text.slice(this.position, this.position + HEX_LENGTH);
+    if (hex.length !== HEX_LENGTH || !/^[0-9a-fA-F]{4}$/.test(hex)) {
+      throw new JsonSyntaxError("invalid unicode escape");
+    }
+    this.position += HEX_LENGTH;
+    return String.fromCharCode(Number.parseInt(hex, HEX_RADIX));
+  }
+
+  private readNumber(): bigint | number {
+    const start = this.position;
+    if (this.text[this.position] === "-") {
+      this.position += 1;
+    }
+    this.readIntegerDigits();
+
+    let isFloat = false;
+    if (this.text[this.position] === ".") {
+      isFloat = true;
+      this.position += 1;
+      this.readFractionDigits();
+    }
+    if (this.text[this.position] === "e" || this.text[this.position] === "E") {
+      isFloat = true;
+      this.position += 1;
+      this.readExponentDigits();
+    }
+
+    const token = this.text.slice(start, this.position);
+    if (!isFloat) {
+      return BigInt(token);
+    }
+    const parsed = Number(token);
+    if (!Number.isFinite(parsed)) {
+      throw new JsonSyntaxError("number is not finite");
+    }
+    return parsed;
+  }
+
+  private readIntegerDigits(): void {
+    if (this.position >= this.text.length) {
+      throw new JsonSyntaxError("expected digit in number");
+    }
+    const first = this.text.charCodeAt(this.position);
+    if (first === CODE_ZERO) {
+      this.position += 1;
+      if (this.position < this.text.length && isDigitCode(this.text.charCodeAt(this.position))) {
+        throw new JsonSyntaxError("leading zero in number");
+      }
+      return;
+    }
+    if (!isDigitCode(first)) {
+      throw new JsonSyntaxError("expected digit in number");
+    }
+    while (this.position < this.text.length && isDigitCode(this.text.charCodeAt(this.position))) {
+      this.position += 1;
+    }
+  }
+
+  private readFractionDigits(): void {
+    if (this.position >= this.text.length || !isDigitCode(this.text.charCodeAt(this.position))) {
+      throw new JsonSyntaxError("expected digit after decimal point");
+    }
+    while (this.position < this.text.length && isDigitCode(this.text.charCodeAt(this.position))) {
+      this.position += 1;
+    }
+  }
+
+  private readExponentDigits(): void {
+    const sign = this.text[this.position];
+    if (sign === "+" || sign === "-") {
+      this.position += 1;
+    }
+    if (this.position >= this.text.length || !isDigitCode(this.text.charCodeAt(this.position))) {
+      throw new JsonSyntaxError("expected digit in exponent");
+    }
+    while (this.position < this.text.length && isDigitCode(this.text.charCodeAt(this.position))) {
+      this.position += 1;
+    }
+  }
+
+  private readLiteral<T extends boolean | null>(word: string, value: T): T {
+    if (!this.text.startsWith(word, this.position)) {
+      throw new JsonSyntaxError(`expected ${word}`);
+    }
+    this.position += word.length;
+    return value;
+  }
+
+  private expectChar(expected: string): void {
+    if (this.text[this.position] !== expected) {
+      throw new JsonSyntaxError(`expected '${expected}'`);
+    }
+    this.position += 1;
+  }
 }
 
-function readNumber(cursor: Cursor): bigint | number {
-  const found = ANY_NUMBER.exec(cursor.text.slice(cursor.position));
-  if (found === null) {
-    throw new Broken();
-  }
-  cursor.position += found[0].length;
-
-  return WHOLE_NUMBER.test(found[0]) ? BigInt(found[0]) : Number(found[0]);
+function isDigitCode(code: number): boolean {
+  return code >= CODE_ZERO && code <= CODE_NINE;
 }
 
-/** writeJsonText Renders a Plain Value or a Record as compact JSON; a bigint Writes its Digits. */
-export function writeJsonText(value: unknown): string {
-  if (typeof value === 'bigint') {
-    return value.toString();
+// Parses one strict UTF-8 JSON document without duplicate keys or trailing tokens.
+export function parseJsonValue(source: string | Uint8Array): JsonValue {
+  const text = typeof source === "string" ? source : decodeUtf8Strict(source);
+  return new JsonReader(text).readDocument();
+}
+
+// Serializes a JSON value in compact form, rendering bigints as exact whole numbers.
+export function stringifyJson(value: JsonValue): string {
+  if (value === null) return "null";
+  if (typeof value === "boolean") return value ? "true" : "false";
+  if (typeof value === "bigint") return value.toString();
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) {
+      throw new JsonSyntaxError("cannot encode non-finite number");
+    }
+    return String(value);
   }
-  if (value instanceof Map) {
-    return writeJsonText(Object.fromEntries(value));
-  }
+  if (typeof value === "string") return JSON.stringify(value);
   if (Array.isArray(value)) {
-    return `[${value.map(writeJsonText).join(',')}]`;
-  }
-  if (value !== null && typeof value === 'object') {
-    const fields = Object.entries(value).filter(([, item]) => item !== undefined);
-
-    return `{${fields.map(([key, item]) => `${JSON.stringify(key)}:${writeJsonText(item)}`).join(',')}}`;
+    return `[${value.map((item) => stringifyJson(item)).join(",")}]`;
   }
 
-  return JSON.stringify(value);
+  const parts: string[] = [];
+  for (const [key, entry] of Object.entries(value)) {
+    if (entry !== undefined) {
+      parts.push(`${JSON.stringify(key)}:${stringifyJson(entry)}`);
+    }
+  }
+  return `{${parts.join(",")}}`;
+}
+
+export function encodeJsonBytes(value: JsonValue): Uint8Array {
+  return UTF8_ENCODER.encode(stringifyJson(value));
 }

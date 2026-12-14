@@ -1,121 +1,135 @@
-import {
-  checkCourseRecord, checkStudentRecord, COURSE_UNKNOWN, REGISTRY_UNAVAILABLE, RUT_UNREGISTERED, STUDENT_UNKNOWN,
-  type Course, type CourseId, type Page, type Rut, type SchoolRules, type Student, type StudentId,
-} from '../school/school.ts';
-import type { CourseStore, EnrollmentNotifier, Logger, RutRegistry, StudentStore } from './ports.ts';
+// The Application Service: joins Ports in Spec Order without Naming a Vendor.
 
-/** SchoolProviders is what the Composition Hands the Service. */
-export interface SchoolProviders {
-  readonly rules: SchoolRules;
+import {
+  checkCourseRecord,
+  checkStudentRecord,
+  errCourseUnknown,
+  errRutUnregistered,
+  errStudentUnknown,
+} from "../school/school.ts";
+import type { Course, CourseId, Page, Rut, SchoolRules, Student, StudentId } from "../school/school.ts";
+import type { CourseStore, EnrollmentNotifier, RutRegistry, StudentStore, TokenIssuer } from "./ports.ts";
+
+export const TOKEN_SUBJECT = "student-registry";
+
+export type ErrorLogger = (message: string, error: unknown) => void;
+
+export interface SchoolServiceDeps {
   readonly students: StudentStore;
   readonly courses: CourseStore;
-  readonly registry: RutRegistry | undefined;
-  readonly notices: EnrollmentNotifier | undefined;
-  readonly log: Logger;
+  readonly tokens: TokenIssuer;
+  readonly registry: RutRegistry;
+  readonly notifier: EnrollmentNotifier;
+  readonly rules: SchoolRules;
+  readonly logError?: ErrorLogger | undefined;
 }
 
-/** SchoolService Joins the Providers behind each School Use Case. It never Learns that two Questions may have one Answerer. */
+const defaultErrorLogger: ErrorLogger = (message, error) => {
+  console.error(message, error);
+};
+
 export class SchoolService {
-  readonly #providers: SchoolProviders;
+  private readonly students: StudentStore;
+  private readonly courses: CourseStore;
+  private readonly tokens: TokenIssuer;
+  private readonly registry: RutRegistry;
+  private readonly notifier: EnrollmentNotifier;
+  private readonly rules: SchoolRules;
+  private readonly logError: ErrorLogger;
 
-  constructor(providers: SchoolProviders) {
-    this.#providers = providers;
+  constructor(deps: SchoolServiceDeps) {
+    this.students = deps.students;
+    this.courses = deps.courses;
+    this.tokens = deps.tokens;
+    this.registry = deps.registry;
+    this.notifier = deps.notifier;
+    this.rules = deps.rules;
+    this.logError = deps.logError ?? defaultErrorLogger;
   }
 
-  /** listStudents Reads one Page of the Roll. */
-  listStudents(page: Page): Promise<Student[]> {
-    return this.#providers.students.selectStudentPage(page);
+  async issueToken(): Promise<string> {
+    return this.tokens.issueToken(TOKEN_SUBJECT);
   }
 
-  /** readStudent Finds one Enrolment, or it is Unknown. */
+  async listStudents(page: Page): Promise<Student[]> {
+    return this.students.selectStudents(page);
+  }
+
   async readStudent(id: StudentId): Promise<Student> {
-    const student = await this.#providers.students.selectStudentRow(id);
-    if (student === undefined) {
-      throw STUDENT_UNKNOWN;
+    const found = await this.students.selectStudent(id);
+    if (!found) {
+      throw errStudentUnknown;
     }
-
-    return student;
+    return found;
   }
 
-  /** enrollStudent Validates and Keeps one Enrolment, then Announces it. An Announcement that Fails never Fails the Enrolment. */
-  async enrollStudent(student: Student): Promise<Student> {
-    await this.#checkStudent(student);
-    const kept = await this.#providers.students.insertStudentRow(student);
-    await this.#announceEnrollment(kept);
+  // Enrolls a Student in Spec Order: Form, Course, Registry, Store, then Announce.
+  async enrollStudent(draft: Student): Promise<Student> {
+    const checked = checkStudentRecord(draft, this.rules);
+    await this.requireCourseExists(checked.courseId);
+    await this.requireRutRegistered(checked.rut);
 
-    return kept;
+    const saved = await this.students.insertStudent(checked);
+    await this.announceSafely(saved);
+    return saved;
   }
 
-  /** saveStudent Validates and Rewrites one Enrolment. It Announces nothing. */
-  async saveStudent(student: Student): Promise<Student> {
-    await this.#checkStudent(student);
-    if (!(await this.#providers.students.updateStudentRow(student))) {
-      throw STUDENT_UNKNOWN;
+  // Rewrites a Student in Spec Order: Form, Course, Registry, Store; announces nothing.
+  async rewriteStudent(draft: Student): Promise<Student> {
+    const checked = checkStudentRecord(draft, this.rules);
+    await this.requireCourseExists(checked.courseId);
+    await this.requireRutRegistered(checked.rut);
+
+    const saved = await this.students.updateStudent(checked);
+    if (!saved) {
+      throw errStudentUnknown;
     }
-
-    return student;
+    return saved;
   }
 
-  /** deleteStudent Ends one Enrolment, once. */
-  async deleteStudent(id: StudentId): Promise<void> {
-    if (!(await this.#providers.students.deleteStudentRow(id))) {
-      throw STUDENT_UNKNOWN;
+  async dropStudent(id: StudentId): Promise<void> {
+    const removed = await this.students.deleteStudent(id);
+    if (!removed) {
+      throw errStudentUnknown;
     }
   }
 
-  /** listCourses Reads one Page of the Catalogue. */
-  listCourses(page: Page): Promise<Course[]> {
-    return this.#providers.courses.selectCoursePage(page);
+  async listCourses(page: Page): Promise<Course[]> {
+    return this.courses.selectCourses(page);
   }
 
-  /** readCourse Finds one Course, or it is Unknown. */
   async readCourse(id: CourseId): Promise<Course> {
-    const course = await this.#providers.courses.selectCourseRow(id);
-    if (course === undefined) {
-      throw COURSE_UNKNOWN;
+    const found = await this.courses.selectCourse(id);
+    if (!found) {
+      throw errCourseUnknown;
     }
-
-    return course;
+    return found;
   }
 
-  /** createCourse Validates and Keeps one Course. */
-  async createCourse(course: Course): Promise<Course> {
-    checkCourseRecord(course);
-
-    return this.#providers.courses.insertCourseRow(course);
+  async openCourse(draft: Course): Promise<Course> {
+    const checked = checkCourseRecord(draft);
+    return this.courses.insertCourse(checked);
   }
 
-  /** checkStudent Asks in the Order the Spec Names: Form, Course, Registry. */
-  async #checkStudent(student: Student): Promise<void> {
-    checkStudentRecord(student, this.#providers.rules);
-    await this.readCourse(student.course);
-    await this.#confirmRut(student.rut);
-  }
-
-  /** confirmRut Asks the Registry. An Unknown is never a Yes. */
-  async #confirmRut(rut: Rut): Promise<void> {
-    const registry = this.#providers.registry;
-    if (registry === undefined) {
-      throw REGISTRY_UNAVAILABLE;
+  private async requireCourseExists(courseId: CourseId): Promise<void> {
+    const course = await this.courses.selectCourse(courseId);
+    if (!course) {
+      throw errCourseUnknown;
     }
+  }
 
-    let registered: boolean;
+  private async requireRutRegistered(rut: Rut): Promise<void> {
+    const known = await this.registry.confirmRut(rut);
+    if (!known) {
+      throw errRutUnregistered;
+    }
+  }
+
+  private async announceSafely(student: Student): Promise<void> {
     try {
-      registered = await registry.confirmRut(rut);
-    } catch {
-      throw REGISTRY_UNAVAILABLE;
-    }
-    if (!registered) {
-      throw RUT_UNREGISTERED;
-    }
-  }
-
-  /** announceEnrollment Keeps a Notice Failure inside the Answer: the Caller cannot Act on a Notice that did not Leave. */
-  async #announceEnrollment(student: Student): Promise<void> {
-    try {
-      await this.#providers.notices?.announceEnrollment(student);
-    } catch {
-      this.#providers.log(`enrollment announcement failed for student ${student.id}`);
+      await this.notifier.announceEnrollment(student);
+    } catch (error: unknown) {
+      this.logError(`enrollment announcement failed for student ${student.id}`, error);
     }
   }
 }

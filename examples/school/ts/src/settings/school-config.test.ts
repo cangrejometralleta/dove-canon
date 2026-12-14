@@ -1,126 +1,120 @@
-import assert from 'node:assert/strict';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
-import { test } from 'node:test';
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { describe, it } from "node:test";
+import { loadSchoolSettings } from "./school-config.ts";
 
-import { loadSchoolConfig } from './school-config.ts';
-import { findSchoolDataRoot, readGlobalConstants, SettingsRefused } from './settings.ts';
+const SHIPPED_DATA_ROOT = resolve(import.meta.dirname, "..", "..", "..");
+const ADAPTERS = ["stdlib", "express"] as const;
 
-const ADAPTERS = ['express', 'stdlib'];
-const SHIPPED = '..';
-
-/** buildConfigFixture Keeps broken Files away from the checked-in Examples. */
-function buildConfigFixture(): string {
-  const root = mkdtempSync(join(tmpdir(), 'config-'));
-  mkdirSync(join(root, 'config'));
-  mkdirSync(join(root, 'constants'));
-  for (const name of ['config/school.defaults.json', 'config/school.development.json', 'config/school.production.json',
-    'config/registry.json', 'constants/school.json']) {
-    copyFileSync(join(SHIPPED, name), join(root, name));
+function withTempRoot(run: (root: string) => void): void {
+  const dir = mkdtempSync(join(tmpdir(), "school-settings-"));
+  mkdirSync(join(dir, "constants"), { recursive: true });
+  mkdirSync(join(dir, "config"), { recursive: true });
+  writeFileSync(join(dir, "constants", "school.json"), `{"minimumAgeYears":18}`);
+  writeFileSync(
+    join(dir, "config", "school.defaults.json"),
+    `{"port":8080,"registryPath":"config/registry.json","tokenLifeSeconds":600,"serverAdapter":"stdlib"}`,
+  );
+  writeFileSync(join(dir, "config", "school.development.json"), `{"databasePath":"school.db"}`);
+  writeFileSync(join(dir, "config", "school.production.json"), `{"databasePath":"school.production.db"}`);
+  writeFileSync(join(dir, "config", "registry.json"), `["11111111-1"]`);
+  try {
+    run(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
-
-  return root;
 }
 
-const readyEnvironment = (): Record<string, string> => ({ APP_ENV: 'production', TOKEN_SECRET: 'test-secret' });
-const refused = (failure: unknown) => failure instanceof SettingsRefused;
+describe("School startup settings loader", () => {
+  it("loadsShippedConstantsAndEnvironmentFilesWithEnvOverrides", () => {
+    const workingDir = resolve(SHIPPED_DATA_ROOT, "ts");
 
-test('theShippedFilesLoadForBothEnvironments', () => {
-  const root = buildConfigFixture();
-  assert.equal(loadSchoolConfig(root, readyEnvironment(), ADAPTERS).databasePath, 'school.production.db');
+    const dev = loadSchoolSettings({
+      dataRoot: SHIPPED_DATA_ROOT,
+      workingDir,
+      env: {
+        APP_ENV: "development",
+        TOKEN_SECRET: "dev-secret",
+        UNRELATED_ENV: "ignored",
+      },
+      allowedAdapters: ADAPTERS,
+    });
+    assert.equal(dev.port, 8080);
+    assert.equal(dev.tokenLifeSeconds, 600);
+    assert.equal(dev.serverAdapter, "stdlib");
+    assert.equal(dev.rules.minimumAgeYears, 18);
+    assert.equal(dev.databasePath, resolve(workingDir, "school.db"));
+    assert.equal(dev.registryPath, resolve(SHIPPED_DATA_ROOT, "config/registry.json"));
 
-  const development = loadSchoolConfig(root, { ...readyEnvironment(), APP_ENV: 'development' }, ADAPTERS);
-  assert.deepEqual([development.databasePath, development.port, development.tokenLifeSeconds, development.serverAdapter],
-    ['school.db', 8080, 600n, 'stdlib']);
-});
+    const prod = loadSchoolSettings({
+      dataRoot: SHIPPED_DATA_ROOT,
+      workingDir,
+      env: {
+        APP_ENV: "production",
+        TOKEN_SECRET: "prod-secret",
+        SCHOOL_PORT: "9090",
+        SCHOOL_TOKEN_LIFE_SECONDS: "120",
+        SERVER: "express",
+      },
+      allowedAdapters: ADAPTERS,
+    });
+    assert.equal(prod.port, 9090);
+    assert.equal(prod.tokenLifeSeconds, 120);
+    assert.equal(prod.serverAdapter, "express");
+    assert.equal(prod.databasePath, resolve(workingDir, "school.production.db"));
+  });
 
-test('defaultsThenTheEnvironmentFileThenTheVariables', () => {
-  const root = buildConfigFixture();
-  writeFileSync(join(root, 'config', 'school.production.json'), '{"databasePath":"production.db","port":9000}');
+  it("configRejectsInvalidInputsUndeclaredSchoolVarsAndBrokenFiles", () => {
+    withTempRoot((root) => {
+      const baseEnv = { APP_ENV: "development", TOKEN_SECRET: "secret" };
 
-  const fromFile = loadSchoolConfig(root, readyEnvironment(), ADAPTERS);
-  assert.deepEqual([fromFile.port, fromFile.databasePath], [9000, 'production.db']);
+      const badEnvs: ReadonlyArray<readonly [string, Record<string, string | undefined>]> = [
+        ["missing APP_ENV", { TOKEN_SECRET: "secret" }],
+        ["unknown APP_ENV", { ...baseEnv, APP_ENV: "staging" }],
+        ["empty APP_ENV", { ...baseEnv, APP_ENV: "" }],
+        ["missing TOKEN_SECRET", { APP_ENV: "development" }],
+        ["empty TOKEN_SECRET", { ...baseEnv, TOKEN_SECRET: "" }],
+        ["set-and-empty SCHOOL_PORT", { ...baseEnv, SCHOOL_PORT: "" }],
+        ["set-and-empty SCHOOL_DATABASE_PATH", { ...baseEnv, SCHOOL_DATABASE_PATH: "" }],
+        ["set-and-empty SERVER", { ...baseEnv, SERVER: "" }],
+        ["plus sign port", { ...baseEnv, SCHOOL_PORT: "+80" }],
+        ["leading space port", { ...baseEnv, SCHOOL_PORT: " 80" }],
+        ["float port", { ...baseEnv, SCHOOL_PORT: "80.0" }],
+        ["zero port", { ...baseEnv, SCHOOL_PORT: "0" }],
+        ["port over 65535", { ...baseEnv, SCHOOL_PORT: "65536" }],
+        ["token life over 86400", { ...baseEnv, SCHOOL_TOKEN_LIFE_SECONDS: "86401" }],
+        ["undeclared SCHOOL_ variable", { ...baseEnv, SCHOOL_MINIMUM_AGE: "21" }],
+        ["unsupported adapter", { ...baseEnv, SERVER: "fastify" }],
+        ["missing registry path", { ...baseEnv, SCHOOL_REGISTRY_PATH: "config/nope.json" }],
+      ];
 
-  const fromVariables = loadSchoolConfig(root, { ...readyEnvironment(), SCHOOL_PORT: '9100', SERVER: 'express' }, ADAPTERS);
-  assert.deepEqual([fromVariables.port, fromVariables.serverAdapter], [9100, 'express']);
-});
+      for (const [label, env] of badEnvs) {
+        assert.throws(
+          () => loadSchoolSettings({ dataRoot: root, workingDir: root, env, allowedAdapters: ADAPTERS }),
+          `expected failure for ${label}`,
+        );
+      }
 
-test('theRegistryResolvesFromTheDataRootAndMustExist', () => {
-  const root = buildConfigFixture();
-  assert.equal(loadSchoolConfig(root, readyEnvironment(), ADAPTERS).registryPath, join(root, 'config', 'registry.json'));
+      // Unknown key (such as tokenSecret) in a config file stops startup.
+      writeFileSync(
+        join(root, "config", "school.development.json"),
+        `{"databasePath":"school.db","tokenSecret":"nope"}`,
+      );
+      assert.throws(() =>
+        loadSchoolSettings({ dataRoot: root, workingDir: root, env: baseEnv, allowedAdapters: ADAPTERS }),
+      );
 
-  assert.throws(() => loadSchoolConfig(root, { ...readyEnvironment(), SCHOOL_REGISTRY_PATH: join(root, 'absent.json') }, ADAPTERS), refused);
-  assert.throws(() => loadSchoolConfig(root, { ...readyEnvironment(), SCHOOL_REGISTRY_PATH: 'config' }, ADAPTERS), refused);
-});
-
-test('configRejectsInvalidInputs', () => {
-  const cases: Record<string, Record<string, string>> = {
-    'missing environment': { APP_ENV: '' }, 'unknown environment': { APP_ENV: 'staging' },
-    'path traversal': { APP_ENV: '../production' }, 'empty override': { SCHOOL_PORT: '' },
-    'signed port': { SCHOOL_PORT: '+80' }, 'spaced port': { SCHOOL_PORT: ' 80' }, 'fractional port': { SCHOOL_PORT: '80.0' },
-    'port too high': { SCHOOL_PORT: '65536' }, 'port zero': { SCHOOL_PORT: '0' }, 'empty path': { SCHOOL_DATABASE_PATH: ' ' },
-    'empty registry path': { SCHOOL_REGISTRY_PATH: '' }, 'global variable': { SCHOOL_MINIMUM_AGE_YEARS: '1' },
-    'unknown variable': { SCHOOL_TYPO: '1' }, 'missing secret': { TOKEN_SECRET: '' }, 'unknown adapter': { SERVER: 'gin' },
-    'empty adapter': { SERVER: '' }, 'lifetime zero': { SCHOOL_TOKEN_LIFE_SECONDS: '0' },
-    'lifetime beyond a day': { SCHOOL_TOKEN_LIFE_SECONDS: '86401' },
-  };
-
-  for (const [name, overrides] of Object.entries(cases)) {
-    assert.throws(() => loadSchoolConfig(buildConfigFixture(), { ...readyEnvironment(), ...overrides }, ADAPTERS), refused, name);
-  }
-  assert.throws(() => loadSchoolConfig(buildConfigFixture(), { APP_ENV: 'production' }, ADAPTERS), refused);
-});
-
-test('configRejectsInvalidFiles', () => {
-  const cases: Record<string, string> = {
-    'global file key': '{"databasePath":"test.db","minimumAgeYears":1}', 'unknown file key': '{"databasePath":"test.db","typo":1}',
-    'null key': '{"databasePath":null}', 'invalid type': '{"databasePath":"test.db","port":"9000"}',
-    fractional: '{"databasePath":"test.db","port":9000.5}', 'invalid file range': '{"databasePath":"test.db","port":0}',
-    'invalid json': '{', 'null document': 'null', 'array document': '[]', 'empty file': '', 'second value': '{} {}',
-    'secret in file': '{"databasePath":"test.db","tokenSecret":"forbidden"}',
-  };
-
-  for (const [name, content] of Object.entries(cases)) {
-    const root = buildConfigFixture();
-    writeFileSync(join(root, 'config', 'school.production.json'), content);
-    assert.throws(() => loadSchoolConfig(root, readyEnvironment(), ADAPTERS), refused, name);
-  }
-
-  const root = buildConfigFixture();
-  rmSync(join(root, 'config', 'school.production.json'));
-  assert.throws(() => loadSchoolConfig(root, readyEnvironment(), ADAPTERS), refused);
-});
-
-test('aMissingKeyStopsStartup', () => {
-  const root = buildConfigFixture();
-  writeFileSync(join(root, 'config', 'school.defaults.json'), '{"port":8080}');
-  writeFileSync(join(root, 'config', 'school.production.json'), '{}');
-
-  assert.throws(() => loadSchoolConfig(root, readyEnvironment(), ADAPTERS), refused);
-});
-
-test('anOverrideNeverHidesAnInvalidDefault', () => {
-  const root = buildConfigFixture();
-  writeFileSync(join(root, 'config', 'school.defaults.json'), '{"port":null}');
-
-  assert.throws(() => loadSchoolConfig(root, { ...readyEnvironment(), SCHOOL_PORT: '9100' }, ADAPTERS), refused);
-});
-
-test('aVariableOutsideTheNamespaceIsIgnored', () => {
-  assert.equal(loadSchoolConfig(buildConfigFixture(), { ...readyEnvironment(), SCHOOLING: 'x', PATH: '/usr/bin' }, ADAPTERS).port, 8080);
-});
-
-test('theGlobalConstantsHoldTheEnrolmentAgeAndRefuseBrokenData', () => {
-  const root = buildConfigFixture();
-  assert.equal(readGlobalConstants(root).minimumAgeYears, 18n);
-
-  for (const broken of ['{"minimumAgeYears":null}', '{}', '{"minimumAgeYears":0}', '{"minimumAgeYears":18,"port":1}']) {
-    writeFileSync(join(root, 'constants', 'school.json'), broken);
-    assert.throws(() => readGlobalConstants(root), refused, broken);
-  }
-});
-
-test('theDataRootIsFoundAboveTheWorkingDirectory', () => {
-  assert.equal(findSchoolDataRoot('.'), resolve('..'));
+      // Null value in defaults stops startup.
+      writeFileSync(join(root, "config", "school.development.json"), `{"databasePath":"school.db"}`);
+      writeFileSync(
+        join(root, "config", "school.defaults.json"),
+        `{"port":null,"registryPath":"config/registry.json","tokenLifeSeconds":600,"serverAdapter":"stdlib"}`,
+      );
+      assert.throws(() =>
+        loadSchoolSettings({ dataRoot: root, workingDir: root, env: baseEnv, allowedAdapters: ADAPTERS }),
+      );
+    });
+  });
 });

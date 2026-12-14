@@ -1,106 +1,134 @@
-import { readJsonText, type JsonValue } from '../codec/json.ts';
-import { refuseInvalidInput, reportMissingRecord } from '../faults/faults.ts';
-import { buildPage, DEFAULT_PAGE_SIZE, LARGEST_WHOLE, PAGE_IS_INVALID, WHOLE_SET, type Page } from '../school/school.ts';
-import { MAX_BODY_BYTES, type Request } from '../transport/transport.ts';
+// Strict Request Reading: Path Identities, JSON Bodies and Pagination Windows.
 
-/** The Form of a Request, Checked before its Meaning: the Path, the Body, the Page. */
-export const BODY_IS_BROKEN = refuseInvalidInput('body is not valid JSON');
-export const PATH_IS_BROKEN = refuseInvalidInput('path Holds no valid Identity');
-export const ROUTE_UNKNOWN = reportMissingRecord('route not Found');
+import { isInt64, isJsonObject, parseJsonValue } from "../codec/json.ts";
+import type { JsonObject } from "../codec/json.ts";
+import { errBodyBroken, errPageInvalid, errPathBroken } from "../faults/faults.ts";
+import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from "../school/school.ts";
+import type { Page } from "../school/school.ts";
+import { MAX_BODY_BYTES } from "../transport/transport.ts";
+import type { Request } from "../transport/transport.ts";
+import type { CourseBody, StudentBody } from "../wire/wire.ts";
 
-const DIGITS = /^[0-9]+$/;
-const BEARER_SCHEME = 'bearer ';
+const DIGITS_ONLY = /^[0-9]+$/;
+const STUDENT_KEYS = ["rut", "name", "age", "courseId"] as const;
+const COURSE_KEYS = ["code", "name"] as const;
 
-/** readClampedNumber Reads Digits as far as 64 bits can Hold them. */
-function readClampedNumber(digits: string): bigint {
-  const number = BigInt(digits);
-
-  return number > LARGEST_WHOLE ? LARGEST_WHOLE : number;
+// Reads a Positive Whole Path Identity; numbers beyond 64-bit pass to the Store.
+export function readPathNumber(request: Request, name = "id"): bigint {
+  const raw = request.params[name];
+  if (raw === undefined || !DIGITS_ONLY.test(raw)) {
+    throw errPathBroken;
+  }
+  const value = BigInt(raw);
+  if (value < 1n) {
+    throw errPathBroken;
+  }
+  return value;
 }
 
-/**
- * readPathNumber Reads the positive whole Number in the Path's {id}; 012 is 12.
- * A Number beyond 64 bits Names nobody, so it Reads as the largest, which no one Holds.
- */
-export function readPathNumber(request: Request): bigint {
-  const text = request.path['id'] ?? '';
-  if (!DIGITS.test(text)) {
-    throw PATH_IS_BROKEN;
+// Parses one UTF-8 JSON Object within the Body Cap and Checks Exact Keys.
+function readExactBodyObject(request: Request, allowedKeys: readonly string[]): JsonObject {
+  if (request.bodyTooLarge || request.body.byteLength > MAX_BODY_BYTES || request.body.byteLength === 0) {
+    throw errBodyBroken;
+  }
+  let parsed;
+  try {
+    parsed = parseJsonValue(request.body);
+  } catch {
+    throw errBodyBroken;
+  }
+  if (!isJsonObject(parsed)) {
+    throw errBodyBroken;
   }
 
-  const number = readClampedNumber(text);
-  if (number === 0n) {
-    throw PATH_IS_BROKEN;
+  const keys = Object.keys(parsed);
+  if (keys.length !== allowedKeys.length) {
+    throw errBodyBroken;
   }
-
-  return number;
+  for (const key of allowedKeys) {
+    if (!Object.prototype.hasOwnProperty.call(parsed, key)) {
+      throw errBodyBroken;
+    }
+  }
+  return parsed;
 }
 
-/** FieldKinds Names each Field of a Body and whether it is Text or a whole Number. */
-export type FieldKinds = Readonly<Record<string, 'text' | 'whole'>>;
+export function readStudentBody(request: Request): StudentBody {
+  const obj = readExactBodyObject(request, STUDENT_KEYS);
+  const rut = obj["rut"];
+  const name = obj["name"];
+  const age = obj["age"];
+  const courseId = obj["courseId"];
 
-/** BodyOf Turns FieldKinds into the Shape it Reads. */
-export type BodyOf<K extends FieldKinds> = { readonly [F in keyof K]: K[F] extends 'text' ? string : bigint };
-
-/**
- * readJsonBody Reads one JSON Object, in UTF-8, whose Fields are exactly those Named, none null,
- * each a String or a whole Number of 64 bits. Anything Less, or More, is Body is Broken.
- */
-export function readJsonBody<K extends FieldKinds>(request: Request, kinds: K): BodyOf<K> {
-  if (request.body.length > MAX_BODY_BYTES) {
-    throw BODY_IS_BROKEN;
+  if (typeof rut !== "string" || typeof name !== "string" || !isInt64(age) || !isInt64(courseId)) {
+    throw errBodyBroken;
   }
-
-  const sent = readJsonText(request.body);
-  const names = Object.keys(kinds);
-  if (!(sent instanceof Map) || sent.size !== names.length) {
-    throw BODY_IS_BROKEN;
-  }
-
-  const body: Record<string, string | bigint> = {};
-  for (const name of names) {
-    body[name] = readField(sent.get(name), kinds[name]);
-  }
-
-  return body as BodyOf<K>;
+  return { rut, name, age, courseId };
 }
 
-function readField(value: JsonValue | undefined, kind: 'text' | 'whole' | undefined): string | bigint {
-  if (kind === 'text' && typeof value === 'string') {
-    return value;
-  }
-  if (kind === 'whole' && typeof value === 'bigint' && value >= -LARGEST_WHOLE - 1n && value <= LARGEST_WHOLE) {
-    return value;
-  }
+export function readCourseBody(request: Request): CourseBody {
+  const obj = readExactBodyObject(request, COURSE_KEYS);
+  const code = obj["code"];
+  const name = obj["name"];
 
-  throw BODY_IS_BROKEN;
+  if (typeof code !== "string" || typeof name !== "string") {
+    throw errBodyBroken;
+  }
+  return { code, name };
 }
 
-/** readPageRequest Reads the Window a list Route Asks for. Neither Named Asks for the whole Set; one alone Takes the other's Default. */
+function decodeQueryPart(raw: string): string {
+  try {
+    return decodeURIComponent(raw.replaceAll("+", " "));
+  } catch {
+    throw errPageInvalid;
+  }
+}
+
+// Parses a Raw Query String keeping the First Value for Repeated Keys.
+function readFirstQueryValues(rawQuery: string): Map<string, string> {
+  const values = new Map<string, string>();
+  if (rawQuery.length === 0) {
+    return values;
+  }
+
+  for (const pair of rawQuery.split("&")) {
+    if (pair.length === 0) {
+      continue;
+    }
+    const equals = pair.indexOf("=");
+    const rawKey = equals === -1 ? pair : pair.slice(0, equals);
+    const rawValue = equals === -1 ? "" : pair.slice(equals + 1);
+    const key = decodeQueryPart(rawKey);
+    const value = decodeQueryPart(rawValue);
+    if (!values.has(key)) {
+      values.set(key, value);
+    }
+  }
+  return values;
+}
+
+function parseWholeNumber(raw: string): bigint {
+  if (!DIGITS_ONLY.test(raw)) {
+    throw errPageInvalid;
+  }
+  return BigInt(raw);
+}
+
+// Reads Optional Pagination Query Parameters, defaulting the Omitted Half.
 export function readPageRequest(request: Request): Page {
-  const page = request.query['page'];
-  const size = request.query['size'];
-  if (page === undefined && size === undefined) {
-    return WHOLE_SET;
+  const query = readFirstQueryValues(request.rawQuery);
+  const rawPage = query.get("page");
+  const rawSize = query.get("size");
+
+  if (rawPage === undefined && rawSize === undefined) {
+    return { windowed: false, page: DEFAULT_PAGE, size: 0n };
   }
 
-  return buildPage(page === undefined ? 0n : readPageNumber(page), size === undefined ? DEFAULT_PAGE_SIZE : readPageNumber(size));
-}
-
-function readPageNumber(text: string): bigint {
-  if (!DIGITS.test(text)) {
-    throw PAGE_IS_INVALID;
+  const page = rawPage === undefined ? DEFAULT_PAGE : parseWholeNumber(rawPage);
+  const size = rawSize === undefined ? DEFAULT_PAGE_SIZE : parseWholeNumber(rawSize);
+  if (size < 1n) {
+    throw errPageInvalid;
   }
-
-  return readClampedNumber(text);
-}
-
-/** readBearerToken Reads the Token after a Bearer Scheme of any Case, or Nothing. */
-export function readBearerToken(request: Request): string {
-  const header = request.headers['authorization'] ?? '';
-  if (header.slice(0, BEARER_SCHEME.length).toLowerCase() !== BEARER_SCHEME) {
-    return '';
-  }
-
-  return header.slice(BEARER_SCHEME.length);
+  return { windowed: true, page, size };
 }

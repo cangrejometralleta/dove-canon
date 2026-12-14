@@ -1,43 +1,62 @@
-import { SchoolService } from './src/app/service.ts';
-import { Office } from './src/campus/office.ts';
-import { SchoolHandler } from './src/handler/handler.ts';
-import { ExpressServer } from './src/serving/express/express-server.ts';
-import { StdlibServer } from './src/serving/stdlib.ts';
-import { loadSchoolConfig } from './src/settings/school-config.ts';
-import { findSchoolDataRoot, readGlobalConstants } from './src/settings/settings.ts';
-import { SchoolStore } from './src/store/school-store.ts';
-import { AccessTokens } from './src/tokens/access-tokens.ts';
-import type { Server } from './src/transport/transport.ts';
+// Composition Root for Container and Socket Runtimes (stdlib and express).
 
-/** SERVER_ADAPTERS is every Framework this Runtime Implements; the Loader only Receives the Names. */
-const SERVER_ADAPTERS: Readonly<Record<string, () => Server>> = {
-  stdlib: () => new StdlibServer(),
-  express: () => new ExpressServer(),
-};
+import { resolve } from "node:path";
+import { openCampusOffice } from "./src/campus/office.ts";
+import { composeSchool } from "./src/compose.ts";
+import { ExpressServer } from "./src/serving/express/express-server.ts";
+import { StdlibServer } from "./src/serving/stdlib.ts";
+import { loadSchoolSettings } from "./src/settings/school-config.ts";
+import { openSchoolStore } from "./src/store/school-store.ts";
+import { AccessTokens } from "./src/tokens/access-tokens.ts";
+import type { Server } from "./src/transport/transport.ts";
 
-/** startSchool Casts the Players, then Steps off the Stage. It is the only File that Knows every Module by Name. */
-async function startSchool(): Promise<void> {
-  const root = findSchoolDataRoot(process.cwd());
-  const constants = readGlobalConstants(root);
-  const config = loadSchoolConfig(root, process.env, Object.keys(SERVER_ADAPTERS).sort());
+const SUPPORTED_ADAPTERS = ["stdlib", "express"] as const;
 
-  const store = SchoolStore.openSchoolStore(config.databasePath);
-  const office = await Office.openOffice(config.registryPath, (line) => console.log(line));
-  const service = new SchoolService({
-    rules: { minimumAgeYears: constants.minimumAgeYears },
-    students: store, courses: store, registry: office, notices: office,
-    log: (line) => console.error(line),
+function selectServerAdapter(name: string): Server {
+  if (name === "express") {
+    return new ExpressServer();
+  }
+  return new StdlibServer();
+}
+
+async function runMain(): Promise<void> {
+  const dataRoot = resolve(import.meta.dirname, "..");
+  const settings = loadSchoolSettings({
+    dataRoot,
+    workingDir: process.cwd(),
+    env: process.env,
+    allowedAdapters: SUPPORTED_ADAPTERS,
   });
-  const door = new SchoolHandler(service, new AccessTokens(config.tokenSecret, config.tokenLifeSeconds));
 
-  const server = SERVER_ADAPTERS[config.serverAdapter]?.();
-  const running = await server?.serveRoutes(door.declareSchoolRoutes(), config.port);
-  console.log(`✅ School Listening on :${running?.port} through ${config.serverAdapter}`);
+  const office = openCampusOffice(settings.registryPath);
+  const store = openSchoolStore(settings.databasePath);
+  const tokens = new AccessTokens(settings.tokenSecret, settings.tokenLifeSeconds);
+
+  const libretto = composeSchool({
+    students: store,
+    courses: store,
+    tokens,
+    registry: office,
+    notifier: office,
+    rules: settings.rules,
+  });
+
+  const server = selectServerAdapter(settings.serverAdapter);
+  const running = await server.start(`0.0.0.0:${settings.port}`, libretto);
+  console.log(`School listening on http://${running.address} (${settings.serverAdapter}, ${settings.appEnv})`);
+
+  const shutdown = (): void => {
+    void running.close().finally(() => {
+      store.close();
+      process.exit(0);
+    });
+  };
+  process.once("SIGINT", shutdown);
+  process.once("SIGTERM", shutdown);
 }
 
-try {
-  await startSchool();
-} catch (refused) {
-  console.error(`❌ School Refused to Start: ${refused instanceof Error ? refused.message : String(refused)}`);
-  process.exitCode = 1;
-}
+runMain().catch((error: unknown) => {
+  const message = error instanceof Error ? error.message : String(error);
+  console.error(`School failed to start: ${message}`);
+  process.exit(1);
+});
