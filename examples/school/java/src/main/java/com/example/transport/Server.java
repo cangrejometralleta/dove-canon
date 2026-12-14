@@ -1,14 +1,13 @@
 package com.example.transport;
 
-/** Server Serves a Libretto on a Port; each Framework Fills it in its own Package. */
-public interface Server {
-  Running serveRoutes(Libretto libretto, int port) throws Exception;
+// Server Represents any HTTP listener that mounts a Libretto.
+public interface Server extends AutoCloseable {
+    String name();
 
-  /** Running is a Server that Listens until it is Closed. */
-  interface Running extends AutoCloseable {
     int port();
+
+    void start();
 
     @Override
     void close();
-  }
 }

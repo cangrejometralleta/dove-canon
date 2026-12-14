@@ -1,10 +1,24 @@
 package com.example.serving;
 
-import java.util.Optional;
+import com.example.app.Answers;
+import com.example.app.Statuses;
+import com.example.codec.Json;
+import com.example.transport.Response;
 
-/** Reply is what an Adapter Writes back: a Status, and a JSON Body unless there is none. */
-public record Reply(int status, Optional<byte[]> json) {
+// Reply Encodes handler results and failures into HTTP responses.
+public final class Reply {
+    private Reply() {}
 
-  /** JSON_CONTENT_TYPE is the one Content-Type a Body Carries. */
-  public static final String JSON_CONTENT_TYPE = "application/json";
+    public static Response ok(int status, Object body) {
+        return Response.json(status, Json.writeBytes(body));
+    }
+
+    public static Response noContent() {
+        return Response.empty(Statuses.NO_CONTENT);
+    }
+
+    public static Response failure(Throwable error) {
+        Answers.FailureAnswer answer = Answers.answerFailure(error);
+        return Response.json(answer.status(), Json.writeBytes(answer.body()));
+    }
 }

@@ -1,120 +1,78 @@
 package com.example.campus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.example.app.EnrollmentNotifier;
-import com.example.app.RutRegistry;
-import com.example.school.CourseId;
-import com.example.school.FullName;
 import com.example.school.Rut;
-import com.example.school.Student;
 import com.example.school.StudentId;
-
 import java.io.IOException;
-import java.lang.System.Logger;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.ResourceBundle;
-import java.util.function.Supplier;
-
+import java.util.logging.Handler;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+// OfficeTest Pins registry startup validation, RUT confirmation and enrollment announcement format.
 class OfficeTest {
+    @Test
+    void openOfficeAcceptsEmptyDuplicateAndMixedCaseRutsAndAnnouncesByIdOnly(@TempDir Path dir)
+            throws IOException {
+        Path emptyFile = dir.resolve("empty.json");
+        Files.writeString(emptyFile, "[]");
+        Office emptyOffice = Office.openOffice(emptyFile, Logger.getAnonymousLogger());
+        assertFalse(emptyOffice.confirmRut(Rut.parse("11111111-1")));
 
-  @TempDir
-  Path folder;
+        Path registryFile = dir.resolve("registry.json");
+        Files.writeString(registryFile, "[\"11111111-1\", \"11111111-1\", \"6-K\"]");
 
-  /** Notebook is a Logger that Keeps every Line it is Told. */
-  static final class Notebook implements Logger {
-    final List<String> lines = new ArrayList<>();
+        List<String> messages = new ArrayList<>();
+        Logger logger = Logger.getAnonymousLogger();
+        logger.setUseParentHandlers(false);
+        logger.addHandler(new Handler() {
+            @Override
+            public void publish(LogRecord record) {
+                messages.add(record.getMessage());
+            }
 
-    @Override
-    public String getName() {
-      return "notebook";
+            @Override
+            public void flush() {}
+
+            @Override
+            public void close() {}
+        });
+
+        Office office = Office.openOffice(registryFile, logger);
+        assertTrue(office.confirmRut(Rut.parse("11111111-1")));
+        assertTrue(office.confirmRut(Rut.parse("6-k")));
+        assertFalse(office.confirmRut(Rut.parse("22222222-2")));
+
+        office.announceEnrollment(new StudentId(42));
+        assertEquals(List.of("student 42 is enrolled"), messages);
     }
 
-    @Override
-    public boolean isLoggable(Level level) {
-      return true;
+    @Test
+    void openOfficeStopsOnWhatItCannotTrust(@TempDir Path dir) throws IOException {
+        Logger logger = Logger.getAnonymousLogger();
+        assertThrows(IllegalArgumentException.class, () -> Office.openOffice(dir.resolve("missing.json"), logger));
+
+        List<String> invalidPayloads = List.of(
+                "",
+                "{}",
+                "[] []",
+                "[123]",
+                "[null]",
+                "[\"11111111-2\"]",
+                "[\"not-a-rut\"]");
+        for (int i = 0; i < invalidPayloads.size(); i++) {
+            Path file = dir.resolve("bad-" + i + ".json");
+            Files.writeString(file, invalidPayloads.get(i));
+            assertThrows(IllegalArgumentException.class, () -> Office.openOffice(file, logger), invalidPayloads.get(i));
+        }
     }
-
-    @Override
-    public void log(Level level, ResourceBundle bundle, String message, Throwable thrown) {
-      lines.add(message);
-    }
-
-    @Override
-    public void log(Level level, ResourceBundle bundle, String format, Object... params) {
-      lines.add(MessageFormat.format(format, params));
-    }
-
-    @Override
-    public void log(Level level, Supplier<String> message) {
-      lines.add(message.get());
-    }
-  }
-
-  private Path writeRegistry(String name, String content) throws IOException {
-    return Files.writeString(folder.resolve(name), content);
-  }
-
-  @Test
-  void oneOfficeFillsBothPorts() throws IOException {
-    Office office = Office.openOffice(writeRegistry("registry.json", "[]"), new Notebook());
-
-    assertTrue(office instanceof RutRegistry && office instanceof EnrollmentNotifier);
-  }
-
-  @Test
-  void confirmRutKnowsOnlyWhatTheFileHoldsInLowerCase() throws IOException {
-    Office office = Office.openOffice(writeRegistry("registry.json", "[\"11111111-1\",\"10000013-K\",\"11111111-1\"]"),
-        new Notebook());
-
-    assertTrue(office.confirmRut(new Rut("11111111-1")));
-    assertTrue(office.confirmRut(new Rut("10000013-k")));
-    assertFalse(office.confirmRut(new Rut("22222222-2")));
-  }
-
-  @Test
-  void openOfficeStopsOnWhatItCannotTrust() throws IOException {
-    Map<String, String> broken = Map.of(
-        "empty", "",
-        "broken json", "[\"11111111-1\"",
-        "not an array", "{\"ruts\": []}",
-        "a second value", "[] []",
-        "a bad check", "[\"11111111-9\"]",
-        "a non rut text", "[\"hello\"]",
-        "not a text", "[11111111]");
-
-    for (Map.Entry<String, String> file : broken.entrySet()) {
-      Path path = writeRegistry(file.getKey().replace(' ', '-') + ".json", file.getValue());
-      assertThrows(IOException.class, () -> Office.openOffice(path, new Notebook()), file.getKey());
-    }
-    assertThrows(IOException.class, () -> Office.openOffice(folder.resolve("absent.json"), new Notebook()));
-  }
-
-  @Test
-  void theShippedRegistryHoldsOnlyRealRuts() throws IOException {
-    Office office = Office.openOffice(Path.of("..", "config", "registry.json"), new Notebook());
-
-    assertTrue(office.confirmRut(new Rut("12345678-5")));
-  }
-
-  @Test
-  void anAnnouncementNamesTheStudentByIdOnly() throws IOException {
-    Notebook notebook = new Notebook();
-    Office office = Office.openOffice(writeRegistry("registry.json", "[]"), notebook);
-
-    office.announceEnrollment(new Student(new StudentId(7), new Rut("11111111-1"), new FullName("Ana"), 20,
-        new CourseId(1)));
-
-    assertTrue(notebook.lines.equals(List.of("student 7 is enrolled")), notebook.lines.toString());
-  }
 }

@@ -1,5 +1,6 @@
 package com.example.app;
 
+import com.example.faults.Fault;
 import com.example.school.Course;
 import com.example.school.CourseId;
 import com.example.school.Errors;
@@ -8,113 +9,113 @@ import com.example.school.Rut;
 import com.example.school.SchoolRules;
 import com.example.school.Student;
 import com.example.school.StudentId;
-
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
 import java.util.List;
+import java.util.Objects;
+import java.util.logging.Logger;
 
-/**
- * SchoolService Joins the Providers behind each School Use Case.
- * It never Learns that two Questions may have one Answerer.
- */
-public record SchoolService(SchoolRules rules, StudentStore students, CourseStore courses,
-    RutRegistry registry, EnrollmentNotifier notices, Logger logger) {
+// SchoolService Joins the ports to carry out every use case in spec order.
+public final class SchoolService {
+    private final SchoolRules rules;
+    private final StudentStore students;
+    private final CourseStore courses;
+    private final RutRegistry registry;
+    private final EnrollmentNotifier notices;
+    private final TokenIssuer tokens;
+    private final Logger logger;
 
-  /** listStudents Reads one Page of the Roll. */
-  public List<Student> listStudents(Page page) {
-    return students.selectStudentPage(page);
-  }
-
-  /** readStudent Finds one Enrolment, or it is Unknown. */
-  public Student readStudent(StudentId id) {
-    return students.selectStudentRow(id).orElseThrow(() -> Errors.STUDENT_UNKNOWN);
-  }
-
-  /**
-   * enrollStudent Validates and Keeps one Enrolment, then Announces it.
-   * An Announcement that Fails never Fails the Enrolment: the Student Exists.
-   */
-  public Student enrollStudent(Student student) {
-    checkStudent(student);
-    Student kept = students.insertStudentRow(student);
-    announceEnrollment(kept);
-
-    return kept;
-  }
-
-  /** saveStudent Validates and Rewrites one Enrolment. It Announces nothing. */
-  public Student saveStudent(Student student) {
-    checkStudent(student);
-    if (!students.updateStudentRow(student)) {
-      throw Errors.STUDENT_UNKNOWN;
+    public SchoolService(
+            SchoolRules rules,
+            StudentStore students,
+            CourseStore courses,
+            RutRegistry registry,
+            EnrollmentNotifier notices,
+            TokenIssuer tokens,
+            Logger logger) {
+        this.rules = Objects.requireNonNull(rules, "rules");
+        this.students = Objects.requireNonNull(students, "students");
+        this.courses = Objects.requireNonNull(courses, "courses");
+        this.registry = Objects.requireNonNull(registry, "registry");
+        this.notices = Objects.requireNonNull(notices, "notices");
+        this.tokens = Objects.requireNonNull(tokens, "tokens");
+        this.logger = logger;
     }
 
-    return student;
-  }
-
-  /** deleteStudent Ends one Enrolment, once. */
-  public void deleteStudent(StudentId id) {
-    if (!students.deleteStudentRow(id)) {
-      throw Errors.STUDENT_UNKNOWN;
-    }
-  }
-
-  /** listCourses Reads one Page of the Catalogue. */
-  public List<Course> listCourses(Page page) {
-    return courses.selectCoursePage(page);
-  }
-
-  /** readCourse Finds one Course, or it is Unknown. */
-  public Course readCourse(CourseId id) {
-    return courses.selectCourseRow(id).orElseThrow(() -> Errors.COURSE_UNKNOWN);
-  }
-
-  /** createCourse Validates and Keeps one Course. */
-  public Course createCourse(Course course) {
-    course.checkCourseRecord();
-
-    return courses.insertCourseRow(course);
-  }
-
-  /** checkStudent Asks in the Order the Spec Names: Form, Course, Registry. */
-  private void checkStudent(Student student) {
-    student.checkStudentRecord(rules);
-    readCourse(student.course());
-    confirmRut(student.rut());
-  }
-
-  /** confirmRut Asks the Registry. An Unknown is never a Yes. */
-  private void confirmRut(Rut rut) {
-    if (registry == null) {
-      throw Errors.REGISTRY_UNAVAILABLE;
-    }
-    if (!askRegistry(rut)) {
-      throw Errors.RUT_UNREGISTERED;
-    }
-  }
-
-  /** askRegistry Turns a Registry that cannot Answer into Registry Unavailable. */
-  private boolean askRegistry(Rut rut) {
-    try {
-      return registry.confirmRut(rut);
-    } catch (Exception silent) {
-      throw Errors.REGISTRY_UNAVAILABLE;
-    }
-  }
-
-  /**
-   * announceEnrollment Keeps a Notice Failure inside the Answer: the Caller
-   * cannot Act on a Notice that did not Leave, so it is Logged and no more.
-   */
-  private void announceEnrollment(Student student) {
-    if (notices == null) {
-      return;
+    public String issueToken() {
+        return tokens.issueToken();
     }
 
-    try {
-      notices.announceEnrollment(student);
-    } catch (Exception failed) {
-      logger.log(Level.WARNING, "enrollment announcement failed for student " + student.id().value());
+    public List<Student> listStudents(Page page) {
+        return students.selectStudents(page);
     }
-  }
+
+    public Student readStudent(StudentId id) {
+        return students.selectStudent(id).orElseThrow(() -> Errors.STUDENT_UNKNOWN);
+    }
+
+    // enrollStudent Checks Form, Course, Registry, Store, then announces safely.
+    public Student enrollStudent(String rawRut, String rawName, long age, CourseId courseId) {
+        Student candidate = Student.checkRecord(StudentId.UNASSIGNED, rawRut, rawName, age, courseId, rules);
+        requireCourseExists(candidate.courseId());
+        requireRegisteredRut(candidate.rut());
+
+        Student saved = students.insertStudent(candidate);
+        announceSafely(saved.id());
+        return saved;
+    }
+
+    // rewriteStudent Checks Form, Course, Registry, Store and announces nothing.
+    public Student rewriteStudent(StudentId id, String rawRut, String rawName, long age, CourseId courseId) {
+        Student candidate = Student.checkRecord(id, rawRut, rawName, age, courseId, rules);
+        requireCourseExists(candidate.courseId());
+        requireRegisteredRut(candidate.rut());
+
+        return students.updateStudent(id, candidate).orElseThrow(() -> Errors.STUDENT_UNKNOWN);
+    }
+
+    public void dropStudent(StudentId id) {
+        if (!students.deleteStudent(id)) {
+            throw Errors.STUDENT_UNKNOWN;
+        }
+    }
+
+    public List<Course> listCourses(Page page) {
+        return courses.selectCourses(page);
+    }
+
+    public Course readCourse(CourseId id) {
+        return courses.selectCourse(id).orElseThrow(() -> Errors.COURSE_UNKNOWN);
+    }
+
+    public Course openCourse(String rawCode, String rawName) {
+        Course candidate = Course.checkRecord(CourseId.UNASSIGNED, rawCode, rawName);
+        return courses.insertCourse(candidate);
+    }
+
+    private void requireCourseExists(CourseId courseId) {
+        if (courses.selectCourse(courseId).isEmpty()) {
+            throw Errors.COURSE_UNKNOWN;
+        }
+    }
+
+    private void requireRegisteredRut(Rut rut) {
+        boolean known;
+        try {
+            known = registry.confirmRut(rut);
+        } catch (Fault fault) {
+            throw fault;
+        } catch (RuntimeException ex) {
+            throw Errors.REGISTRY_UNAVAILABLE;
+        }
+        if (!known) {
+            throw Errors.RUT_UNREGISTERED;
+        }
+    }
+
+    private void announceSafely(StudentId id) {
+        try {
+            notices.announceEnrollment(id);
+        } catch (RuntimeException ex) {
+            Telling.reportNoticeFailure(logger, id, ex);
+        }
+    }
 }

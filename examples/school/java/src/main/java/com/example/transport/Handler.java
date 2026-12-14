@@ -1,7 +1,7 @@
 package com.example.transport;
 
-/** Handler Answers one Request. */
+// Handler Answers with a value to encode or throws a Fault.
 @FunctionalInterface
 public interface Handler {
-  Response handle(Request request);
+    Object handle(Request request);
 }

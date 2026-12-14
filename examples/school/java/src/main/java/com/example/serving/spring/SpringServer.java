@@ -1,84 +1,141 @@
 package com.example.serving.spring;
 
+import com.example.app.Statuses;
 import com.example.serving.Reading;
-import com.example.serving.Reply;
 import com.example.transport.Libretto;
+import com.example.transport.Response;
 import com.example.transport.Server;
-
+import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
-
-import java.util.Collections;
-import java.util.HashMap;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.util.Enumeration;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
+import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
+import org.springframework.boot.web.servlet.ServletRegistrationBean;
+import org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext;
+import org.springframework.boot.web.servlet.server.ServletWebServerFactory;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.SpringBootConfiguration;
-import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
-import org.springframework.boot.web.context.WebServerApplicationContext;
-import org.springframework.context.ConfigurableApplicationContext;
-import org.springframework.http.MediaType;
-import org.springframework.web.servlet.function.RequestPredicates;
-import org.springframework.web.servlet.function.RouterFunction;
-import org.springframework.web.servlet.function.RouterFunctions;
-import org.springframework.web.servlet.function.ServerRequest;
-import org.springframework.web.servlet.function.ServerResponse;
-
-/**
- * SpringServer Serves a Libretto through Spring Web MVC, and is the only Package that Names Spring.
- * One catch-all Route Hands every Request to Reading, so Spring Decides nothing.
- * Reference: https://docs.spring.io/spring-framework/reference/web/webmvc-functional.html
- */
+// SpringServer Is the only package importing Spring and Jakarta Servlet.
 public final class SpringServer implements Server {
+    private final int requestedPort;
+    private final Libretto libretto;
+    private AnnotationConfigServletWebServerApplicationContext context;
 
-  @Override
-  public Running serveRoutes(Libretto libretto, int port) {
-    SpringApplication application = new SpringApplication(Boot.class);
-    application.setDefaultProperties(Map.of(
-        "server.port", String.valueOf(port),
-        "spring.main.banner-mode", "off"));
-    application.addInitializers(context -> context.getBeanFactory()
-        .registerSingleton("schoolRoutes", buildRouter(libretto)));
-    ConfigurableApplicationContext context = application.run();
-
-    return new Running() {
-      @Override
-      public int port() {
-        return ((WebServerApplicationContext) context).getWebServer().getPort();
-      }
-
-      @Override
-      public void close() {
-        context.close();
-      }
-    };
-  }
-
-  private static RouterFunction<ServerResponse> buildRouter(Libretto libretto) {
-    return RouterFunctions.route(RequestPredicates.all(), request -> answerRequest(libretto, request));
-  }
-
-  private static ServerResponse answerRequest(Libretto libretto, ServerRequest request) throws Exception {
-    HttpServletRequest servlet = request.servletRequest();
-    Map<String, String> headers = new HashMap<>();
-    for (String name : Collections.list(servlet.getHeaderNames())) {
-      headers.put(name, servlet.getHeader(name));
+    public SpringServer(int port, Libretto libretto) {
+        this.requestedPort = port;
+        this.libretto = Objects.requireNonNull(libretto, "libretto");
     }
 
-    Reply reply = Reading.answerExchange(libretto, servlet.getMethod(), servlet.getRequestURI(),
-        servlet.getQueryString(), headers, servlet.getInputStream());
-
-    if (reply.json().isEmpty()) {
-      return ServerResponse.status(reply.status()).build();
+    @Override
+    public String name() {
+        return "spring";
     }
 
-    return ServerResponse.status(reply.status())
-        .contentType(MediaType.parseMediaType(Reply.JSON_CONTENT_TYPE))
-        .body(reply.json().get());
-  }
+    @Override
+    public int port() {
+        if (context == null || context.getWebServer() == null) {
+            return requestedPort;
+        }
+        return context.getWebServer().getPort();
+    }
 
-  /** Boot is the Configuration Spring Starts from; it Scans nothing. */
-  @SpringBootConfiguration
-  @EnableAutoConfiguration
-  static class Boot {
-  }
+    @Override
+    public void start() {
+        AnnotationConfigServletWebServerApplicationContext ctx =
+                new AnnotationConfigServletWebServerApplicationContext();
+        ctx.registerBean("schoolWebConfig", WebConfig.class, () -> new WebConfig(requestedPort, libretto));
+        ctx.refresh();
+        this.context = ctx;
+    }
+
+    @Override
+    public void close() {
+        if (context != null) {
+            context.close();
+            context = null;
+        }
+    }
+
+    @Configuration(proxyBeanMethods = false)
+    static class WebConfig {
+        private final int port;
+        private final Libretto libretto;
+
+        WebConfig(int port, Libretto libretto) {
+            this.port = port;
+            this.libretto = libretto;
+        }
+
+        @Bean
+        ServletWebServerFactory servletWebServerFactory() {
+            return new TomcatServletWebServerFactory(port);
+        }
+
+        @Bean
+        ServletRegistrationBean<HttpServlet> schoolDispatchServlet() {
+            ServletRegistrationBean<HttpServlet> registration =
+                    new ServletRegistrationBean<>(new DispatchServlet(libretto), "/*");
+            registration.setName("schoolDispatch");
+            registration.setLoadOnStartup(1);
+            return registration;
+        }
+    }
+
+    private static final class DispatchServlet extends HttpServlet {
+        private final Libretto libretto;
+
+        DispatchServlet(Libretto libretto) {
+            this.libretto = libretto;
+        }
+
+        @Override
+        protected void service(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+            Reading.BodySlice body = Reading.readBoundedBody(req.getInputStream());
+            Response response = Reading.dispatch(
+                    libretto,
+                    req.getMethod(),
+                    req.getRequestURI(),
+                    req.getQueryString(),
+                    extractHeaders(req),
+                    body.bytes(),
+                    body.tooLarge());
+            writeResponse(resp, response);
+        }
+
+        private static Map<String, String> extractHeaders(HttpServletRequest req) {
+            Map<String, String> headers = new LinkedHashMap<>();
+            Enumeration<String> names = req.getHeaderNames();
+            if (names == null) {
+                return headers;
+            }
+            while (names.hasMoreElements()) {
+                String name = names.nextElement();
+                String value = req.getHeader(name);
+                if (value != null) {
+                    headers.put(name, value);
+                }
+            }
+            return headers;
+        }
+
+        private static void writeResponse(HttpServletResponse resp, Response response) throws IOException {
+            if (response.status() == Statuses.NO_CONTENT) {
+                resp.setStatus(Statuses.NO_CONTENT);
+                return;
+            }
+            byte[] bytes = response.bodyBytes();
+            resp.setStatus(response.status());
+            resp.setContentType(response.contentType());
+            resp.setContentLength(bytes.length);
+            try (OutputStream out = resp.getOutputStream()) {
+                out.write(bytes);
+            }
+        }
+    }
 }

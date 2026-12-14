@@ -3,64 +3,76 @@ package com.example.campus;
 import com.example.app.EnrollmentNotifier;
 import com.example.app.RutRegistry;
 import com.example.codec.Json;
+import com.example.codec.JsonException;
+import com.example.faults.Fault;
 import com.example.school.Rut;
-import com.example.school.Student;
-
+import com.example.school.StudentId;
 import java.io.IOException;
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
+import java.util.logging.Logger;
 
-/**
- * Office Answers the Registry and Announces Enrolments: one Adapter, two Ports.
- * The Registry is a JSON File of the Ruts that are Real; the Notice goes to the Log.
- */
+// Office Fulfills both RutRegistry and EnrollmentNotifier from one campus adapter.
 public final class Office implements RutRegistry, EnrollmentNotifier {
+    private final Set<String> knownRuts;
+    private final Logger logger;
 
-  private final Set<Rut> registered;
-  private final Logger logger;
-
-  private Office(Set<Rut> registered, Logger logger) {
-    this.registered = Set.copyOf(registered);
-    this.logger = logger;
-  }
-
-  /**
-   * openOffice Reads the Registry File once, at Startup.
-   * A File that is Missing, Empty, not an Array, Holds a second Value or a Text that
-   * is not a valid Rut Stops Startup.
-   */
-  public static Office openOffice(Path path, Logger logger) throws IOException {
-    Object read = Json.readJsonText(Files.readAllBytes(path))
-        .orElseThrow(() -> new IOException("registry file " + path + " is not one JSON value"));
-    if (!(read instanceof List<?> items)) {
-      throw new IOException("registry file " + path + " Must Hold an Array");
+    public Office(Set<String> knownRuts, Logger logger) {
+        this.knownRuts = Set.copyOf(Objects.requireNonNull(knownRuts, "knownRuts"));
+        this.logger = Objects.requireNonNull(logger, "logger");
     }
 
-    Set<Rut> ruts = new HashSet<>();
-    for (Object item : items) {
-      if (!(item instanceof String text) || !new Rut(text).looksValid()) {
-        throw new IOException("registry file " + path + ": " + item + " is not a valid RUT");
-      }
-      ruts.add(new Rut(text));
+    public static Office openOffice(Path registryFile, Logger logger) {
+        Objects.requireNonNull(registryFile, "registryFile");
+        Objects.requireNonNull(logger, "logger");
+        byte[] bytes = readRegistryBytes(registryFile);
+        Set<String> ruts = parseRegistryRuts(bytes, registryFile);
+        return new Office(ruts, logger);
     }
 
-    return new Office(ruts, logger);
-  }
+    @Override
+    public boolean confirmRut(Rut rut) {
+        return knownRuts.contains(rut.value());
+    }
 
-  /** confirmRut Answers whether the Registry Knows a Rut. This one never Fails to Answer. */
-  @Override
-  public boolean confirmRut(Rut rut) {
-    return registered.contains(rut);
-  }
+    @Override
+    public void announceEnrollment(StudentId id) {
+        logger.info("student " + id.value() + " is enrolled");
+    }
 
-  /** announceEnrollment Logs the Notice, Naming the Student by Id and never by Rut or Name. */
-  @Override
-  public void announceEnrollment(Student student) {
-    logger.log(Level.INFO, "student " + student.id().value() + " is enrolled");
-  }
+    private static byte[] readRegistryBytes(Path registryFile) {
+        if (!Files.isRegularFile(registryFile)) {
+            throw new IllegalArgumentException("registry file is missing: " + registryFile);
+        }
+        try {
+            return Files.readAllBytes(registryFile);
+        } catch (IOException ex) {
+            throw new IllegalArgumentException("registry file could not be read: " + registryFile, ex);
+        }
+    }
+
+    private static Set<String> parseRegistryRuts(byte[] bytes, Path registryFile) {
+        List<Object> entries;
+        try {
+            entries = Json.readArray(bytes);
+        } catch (JsonException ex) {
+            throw new IllegalArgumentException("registry file must be one JSON array: " + registryFile, ex);
+        }
+        Set<String> ruts = new HashSet<>();
+        for (Object entry : entries) {
+            if (!(entry instanceof String raw)) {
+                throw new IllegalArgumentException("registry entry must be a RUT string");
+            }
+            try {
+                ruts.add(Rut.parse(raw).value());
+            } catch (Fault fault) {
+                throw new IllegalArgumentException("registry holds an invalid RUT: " + raw, fault);
+            }
+        }
+        return ruts;
+    }
 }

@@ -1,8 +1,7 @@
 package com.example.school;
 
-/** CourseId is the Identity the Store Gives a Course. */
+// CourseId Names one course record; non-positive values name no stored course.
 public record CourseId(long value) {
-
-  /** UNNUMBERED Stands for a Course the Store has not Numbered yet. */
-  public static final CourseId UNNUMBERED = new CourseId(0);
+    public static final CourseId UNASSIGNED = new CourseId(0L);
+    public static final CourseId UNHOLDABLE = new CourseId(-1L);
 }

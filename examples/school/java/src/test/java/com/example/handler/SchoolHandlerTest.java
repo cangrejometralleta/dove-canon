@@ -1,136 +1,255 @@
 package com.example.handler;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.example.transport.Request;
+import com.example.Compose;
+import com.example.codec.Json;
+import com.example.fakes.FrontDesk;
+import com.example.fakes.Shelf;
+import com.example.school.Errors;
+import com.example.school.SchoolRules;
+import com.example.serving.Reading;
+import com.example.tokens.AccessTokens;
+import com.example.transport.Libretto;
 import com.example.transport.Response;
-import com.example.transport.Route;
-import com.example.wire.FailureView;
-import com.example.wire.StudentView;
-
-import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
-
+import java.util.logging.Logger;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+// SchoolHandlerTest Pins all nine routes, guard precedence and all fourteen faults at the HTTP edge.
 class SchoolHandlerTest {
+    private Shelf shelf;
+    private FrontDesk frontDesk;
+    private Libretto libretto;
+    private String token;
 
-  private static final String ENROL = "{\"rut\":\"12345678-5\",\"name\":\"Ada\",\"age\":20,\"courseId\":1}";
-  private static final String REWRITE = "{\"rut\":\"12345678-5\",\"name\":\"Ada Lovelace\",\"age\":21,\"courseId\":1}";
-  private static final Map<String, String> ONE = Map.of("id", "1");
-
-  private final TestingSchool school = new TestingSchool();
-
-  private record Story(String told, String method, String pattern, Map<String, String> path, String body,
-      int status) {
-  }
-
-  @Test
-  void eachRouteAnswersWithItsDeclaredStatus() {
-    List<Story> stories = List.of(
-        new Story("a Token is Minted", "POST", "/token", Map.of(), "", 201),
-        new Story("someone Enrols", "POST", "/students", Map.of(), ENROL, 201),
-        new Story("the Roll is Read", "GET", "/students", Map.of(), "", 200),
-        new Story("one Student is Read", "GET", "/students/{id}", ONE, "", 200),
-        new Story("an Enrolment is Rewritten", "PUT", "/students/{id}", ONE, REWRITE, 200),
-        new Story("the Catalogue is Read", "GET", "/courses", Map.of(), "", 200),
-        new Story("a Course Opens", "POST", "/courses", Map.of(), "{\"code\":\"FIS-201\",\"name\":\"Physics\"}", 201),
-        new Story("one Course is Read", "GET", "/courses/{id}", ONE, "", 200),
-        new Story("an Enrolment Ends", "DELETE", "/students/{id}", ONE, "", 204));
-
-    for (Story story : stories) {
-      Response reply = school.callRoute(story.method(), story.pattern(), story.path(), story.body());
-      assertEquals(story.status(), reply.status(), story.told() + ": " + reply.body());
+    @BeforeEach
+    void setUp() {
+        shelf = new Shelf();
+        frontDesk = new FrontDesk("11111111-1", "12345678-5");
+        Clock fixed = Clock.fixed(Instant.ofEpochSecond(1_700_000_000L), ZoneOffset.UTC);
+        AccessTokens tokens = new AccessTokens("handler-secret", 600, fixed);
+        libretto = Compose.composeSchool(
+                new SchoolRules(18),
+                shelf,
+                shelf,
+                frontDesk,
+                frontDesk,
+                tokens,
+                Logger.getLogger("test.handler"));
+        Response issued = dispatch("POST", "/token", "", Map.of(), "");
+        token = (String) Json.readObject(issued.bodyBytes()).get("token");
     }
-  }
 
-  @Test
-  void theLibrettoDeclaresExactlyTheNineRoutesOfTheSpec() {
-    assertEquals(9, school.door.declareSchoolRoutes().routes().size());
-  }
-
-  @Test
-  void aRewriteChangesTheStudentAndADeleteLeavesNoBody() {
-    school.callRoute("POST", "/students", Map.of(), ENROL);
-
-    Response rewritten = school.callRoute("PUT", "/students/{id}", ONE, REWRITE);
-    assertEquals(new StudentView(1, "12345678-5", "Ada Lovelace", 21, 1), rewritten.body());
-
-    Response dropped = school.callRoute("DELETE", "/students/{id}", ONE, "");
-    assertEquals(204, dropped.status());
-    assertNull(dropped.body());
-  }
-
-  @Test
-  void theViewEchoesTheRutInLowerCase() {
-    school.callRoute("POST", "/students", Map.of(), "{\"rut\":\"10000013-K\",\"name\":\"Ada\",\"age\":20,\"courseId\":1}");
-
-    assertEquals(new StudentView(1, "10000013-k", "Ada", 20, 1),
-        school.callRoute("GET", "/students/{id}", ONE, "").body());
-    assertEquals("10000013-k", school.front.asked.get(0).text());
-  }
-
-  @Test
-  void anEmptyListAnswersAnEmptyArray() {
-    assertEquals(List.of(), school.callRoute("GET", "/students", Map.of(), "").body());
-  }
-
-  @Test
-  void aFailureReachesTheClientAsAFailureViewWithItsReason() {
-    Response reply = school.callRoute("GET", "/students/{id}", Map.of("id", "42"), "");
-
-    assertEquals(new Response(404, new FailureView("student not Found")), reply);
-  }
-
-  @Test
-  void enrolmentSurvivesAFailedAnnouncement() {
-    school.front.noticeFailure = new IOException("mail is down");
-
-    assertEquals(201, school.callRoute("POST", "/students", Map.of(), ENROL).status());
-  }
-
-  @Test
-  void everyRouteButTheTokenRefusesAnUnnamedCaller() {
-    for (Route route : school.door.declareSchoolRoutes().routes()) {
-      Response reply = route.handle().handle(new Request(ONE, Map.of(), Map.of(), new byte[0], ""));
-      if (route.pattern().equals("/token")) {
-        continue;
-      }
-      assertEquals(new Response(401, new FailureView("token is Invalid or Expired")), reply,
-          route.method() + " " + route.pattern());
+    @Test
+    void eachRouteAnswersWithItsDeclaredStatus() {
+        assertEquals(201, dispatch("POST", "/token", "", Map.of(), "").status());
+        assertEquals(200, dispatch("GET", "/courses", "", bearer(), "").status());
+        assertEquals(201, dispatch("POST", "/courses", "", bearer(), "{\"code\":\"CS101\",\"name\":\"Algorithms\"}").status());
+        assertEquals(200, dispatch("GET", "/courses/1", "", bearer(), "").status());
+        assertEquals(200, dispatch("GET", "/students", "", bearer(), "").status());
+        assertEquals(
+                201,
+                dispatch(
+                                "POST",
+                                "/students",
+                                "",
+                                bearer(),
+                                "{\"rut\":\"11111111-1\",\"name\":\"Ada\",\"age\":22,\"courseId\":1}")
+                        .status());
+        assertEquals(200, dispatch("GET", "/students/1", "", bearer(), "").status());
+        assertEquals(
+                200,
+                dispatch(
+                                "PUT",
+                                "/students/1",
+                                "",
+                                bearer(),
+                                "{\"rut\":\"12345678-5\",\"name\":\"Grace\",\"age\":30,\"courseId\":1}")
+                        .status());
+        Response deleted = dispatch("DELETE", "/students/1", "", bearer(), "");
+        assertEquals(204, deleted.status());
+        assertEquals(0, deleted.bodyBytes().length);
     }
-  }
 
-  @Test
-  void anUnknownRouteAnswersBeforeTheGuard() {
-    Response reply = school.door.declareSchoolRoutes().unknown().handle(Request.EMPTY);
+    @Test
+    void everyRouteButTheTokenRefusesAnUnnamedCaller() {
+        List<String[]> guardedRoutes = List.of(
+                new String[] {"GET", "/students"},
+                new String[] {"POST", "/students"},
+                new String[] {"GET", "/students/abc"},
+                new String[] {"PUT", "/students/abc"},
+                new String[] {"DELETE", "/students/abc"},
+                new String[] {"GET", "/courses"},
+                new String[] {"POST", "/courses"},
+                new String[] {"GET", "/courses/abc"});
 
-    assertEquals(new Response(404, new FailureView("route not Found")), reply);
-  }
+        for (String[] route : guardedRoutes) {
+            Response resp = dispatch(route[0], route[1], "page=bad", Map.of(), "not-json");
+            assertFailure(resp, 401, "token is Invalid or Expired");
+        }
 
-  @Test
-  void aGuardedHandlerReceivesTheNamedCaller() {
-    String[] seen = new String[1];
-    Response reply = school.door.guarded(200, request -> {
-      seen[0] = request.caller();
+        // Scheme name is case-insensitive.
+        Response lowerScheme = dispatch("GET", "/students", "", Map.of("Authorization", "bearer " + token), "");
+        assertEquals(200, lowerScheme.status());
+    }
 
-      return "told";
-    }).handle(new Request(Map.of(), Map.of(), Map.of("authorization",
-        "Bearer " + school.tokens.issueAccessToken(SchoolHandler.CALLER_SUBJECT)), new byte[0], ""));
+    @Test
+    void eachFaultReachesTheEdgeWhole() {
+        // Seed course 1 and student 1.
+        dispatch("POST", "/courses", "", bearer(), "{\"code\":\"CS101\",\"name\":\"Algorithms\"}");
+        dispatch(
+                "POST",
+                "/students",
+                "",
+                bearer(),
+                "{\"rut\":\"11111111-1\",\"name\":\"Ada\",\"age\":22,\"courseId\":1}");
 
-    assertEquals(200, reply.status());
-    assertEquals("student-registry", seen[0]);
-  }
+        // 1. Name is Empty (400)
+        assertFailure(
+                dispatch(
+                        "POST",
+                        "/students",
+                        "",
+                        bearer(),
+                        "{\"rut\":\"12345678-5\",\"name\":\"   \",\"age\":22,\"courseId\":1}"),
+                400,
+                "name is Empty");
+        // 2. Code is Empty (400)
+        assertFailure(
+                dispatch("POST", "/courses", "", bearer(), "{\"code\":\"  \",\"name\":\"Math\"}"),
+                400,
+                "code is Empty");
+        // 3. RUT is Invalid (400)
+        assertFailure(
+                dispatch(
+                        "POST",
+                        "/students",
+                        "",
+                        bearer(),
+                        "{\"rut\":\"11111111-9\",\"name\":\"Grace\",\"age\":22,\"courseId\":1}"),
+                400,
+                "rut Fails its Check Digit");
+        // 4. Age is too Low (400)
+        assertFailure(
+                dispatch(
+                        "POST",
+                        "/students",
+                        "",
+                        bearer(),
+                        "{\"rut\":\"12345678-5\",\"name\":\"Grace\",\"age\":17,\"courseId\":1}"),
+                400,
+                "age Must be 18 or more");
+        // 5. Page is Invalid (400)
+        assertFailure(
+                dispatch("GET", "/students", "page=+1", bearer(), ""),
+                400,
+                "page or size is not valid");
+        // 6. Body is Broken (400)
+        assertFailure(
+                dispatch("POST", "/courses", "", bearer(), "{\"code\":\"CS101\"}"),
+                400,
+                "body is not valid JSON");
+        // 7. Path is Broken (400)
+        assertFailure(
+                dispatch("GET", "/students/0", "", bearer(), ""),
+                400,
+                "path Holds no valid Identity");
+        // 8. Token is Invalid (401)
+        assertFailure(
+                dispatch("GET", "/students", "", Map.of("Authorization", "Bearer bad.token"), ""),
+                401,
+                "token is Invalid or Expired");
+        // 9. Student Unknown (404)
+        assertFailure(
+                dispatch("GET", "/students/999", "", bearer(), ""),
+                404,
+                "student not Found");
+        // 10. Course Unknown (404)
+        assertFailure(
+                dispatch("GET", "/courses/999", "", bearer(), ""),
+                404,
+                "course not Found");
+        // 11. Route Unknown (404, before guard)
+        assertFailure(
+                dispatch("GET", "/students/", "", Map.of(), ""),
+                404,
+                "route not Found");
+        // 12. RUT Taken (409)
+        assertFailure(
+                dispatch(
+                        "POST",
+                        "/students",
+                        "",
+                        bearer(),
+                        "{\"rut\":\"11111111-1\",\"name\":\"Dup\",\"age\":22,\"courseId\":1}"),
+                409,
+                "rut is already Registered");
+        // 13. RUT Unregistered (422)
+        assertFailure(
+                dispatch(
+                        "POST",
+                        "/students",
+                        "",
+                        bearer(),
+                        "{\"rut\":\"22222222-2\",\"name\":\"Ghost\",\"age\":22,\"courseId\":1}"),
+                422,
+                "rut is not in the Registry");
+        // 14. Registry Unavailable (503)
+        frontDesk.failRegistryWith(Errors.REGISTRY_UNAVAILABLE);
+        assertFailure(
+                dispatch(
+                        "POST",
+                        "/students",
+                        "",
+                        bearer(),
+                        "{\"rut\":\"12345678-5\",\"name\":\"Grace\",\"age\":22,\"courseId\":1}"),
+                503,
+                "registry cannot Answer now");
+    }
 
-  @Test
-  void anUncontrolledFailureAnswersFiveHundredAndSaysNothingOfTheDriver() {
-    Response reply = school.door.guarded(200, request -> {
-      throw new IllegalStateException("the driver Broke at /var/db");
-    }).handle(new Request(Map.of(), Map.of(), Map.of("authorization",
-        "Bearer " + school.tokens.issueAccessToken(SchoolHandler.CALLER_SUBJECT)), new byte[0], ""));
+    @Test
+    void enrolmentSurvivesAFailedAnnouncement() {
+        dispatch("POST", "/courses", "", bearer(), "{\"code\":\"CS101\",\"name\":\"Algorithms\"}");
+        frontDesk.failNoticeWith(new RuntimeException("broker down"));
 
-    assertEquals(new Response(500, new FailureView("internal error")), reply);
-  }
+        Response created = dispatch(
+                "POST",
+                "/students",
+                "",
+                bearer(),
+                "{\"rut\":\"11111111-1\",\"name\":\"Ada\",\"age\":22,\"courseId\":1}");
+        assertEquals(201, created.status());
+        assertTrue(new String(created.bodyBytes(), StandardCharsets.UTF_8).contains("\"id\":1"));
+    }
+
+    @Test
+    void uncontrolledErrorAnswers500WithoutLeakingDriverMessage() {
+        shelf.failNextWith(new IllegalStateException("org.h2.jdbc.JdbcSQLNonTransientException: secret"));
+        Response resp = dispatch("GET", "/students", "", bearer(), "");
+        assertFailure(resp, 500, "internal error");
+    }
+
+    private Map<String, String> bearer() {
+        return Map.of("Authorization", "Bearer " + token);
+    }
+
+    private Response dispatch(String method, String path, String query, Map<String, String> headers, String body) {
+        return Reading.dispatch(
+                libretto, method, path, query, headers, body.getBytes(StandardCharsets.UTF_8), false);
+    }
+
+    private static void assertFailure(Response response, int expectedStatus, String expectedReason) {
+        assertEquals(expectedStatus, response.status());
+        assertEquals("application/json", response.contentType());
+        Map<String, Object> body = Json.readObject(response.bodyBytes());
+        assertEquals(expectedReason, body.get("error"));
+    }
 }

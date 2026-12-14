@@ -27,9 +27,9 @@ you pass wins over both.
 
 | | Go | TypeScript | Java |
 | --- | --- | --- | --- |
-| Gates | gofmt, vet, 87 tests | strict types, 91 tests | toolchain, lint, 93 tests |
-| Store | GORM over SQLite | Drizzle over SQLite | JDBC over H2 |
-| Adapters | stdlib, chi, gin | stdlib, express | stdlib, spring |
+| Gates | gofmt, vet, 87 tests | strict types, 46 tests | toolchain, lint (`-Werror`), 48 tests |
+| Store (ORM) | GORM over SQLite | Drizzle over SQLite (`store/models.ts`) | Hibernate / Jakarta Persistence over H2 (`store/StudentRow`, `CourseRow`) |
+| Adapters | stdlib, chi, gin | stdlib, express, fetch, lambda | stdlib, spring, lambda |
 
 `build.sh` refuses to build what does not pass. `run.sh` refuses to start
 without a Secret. Every runtime selects its adapter at startup.
@@ -45,10 +45,13 @@ TOKEN_SECRET=s ts/run.sh            # TypeScript
 TOKEN_SECRET=s java/run.sh          # Java
 ```
 
-The TypeScript runtime needs Node.js 22.6 or newer and nothing beyond its
-standard library. Its build checks syntax and types and runs 18 behavior
-tests. A socket smoke test could not run in the sandbox; the
-[regeneration notes](ts/REGENERATION.md) say why.
+The TypeScript runtime needs Node.js 24 or newer (type stripping + built-in test runner),
+uses Drizzle ORM over SQLite with storage models separated in `src/store/models.ts`,
+and runs the same `Libretto` through `stdlib`, `express`, Web Fetch (`fetch`) and AWS Lambda (`lambda`).
+The Java runtime needs JDK 21 or newer, uses standalone Hibernate ORM over H2 (with `@Entity`
+strictly inside `store/`, zero Spring Data JPA), and runs the same `Libretto` through `stdlib`,
+`spring` and AWS Lambda (`lambda`). Both wire every Port through explicit Dependency Injection
+(`src/compose.ts` and `Compose.java`).
 
 ## Constants and Environments
 
@@ -75,7 +78,7 @@ so restart after a change.
 | `SCHOOL_DATABASE_PATH` | `databasePath` | nonempty string |
 | `SCHOOL_REGISTRY_PATH` | `registryPath` | nonempty string; the file must exist; relative paths resolve from the data root |
 | `SCHOOL_TOKEN_LIFE_SECONDS` | `tokenLifeSeconds` | 1–86400 seconds; default 600 |
-| `SERVER` | `serverAdapter` | Go: `stdlib`, `chi`, `gin`; TypeScript: `stdlib` |
+| `SERVER` | `serverAdapter` | Go: `stdlib`, `chi`, `gin`; TypeScript: `stdlib`, `express`; Java: `stdlib`, `spring` |
 | `TOKEN_SECRET` | secret injection | required in every environment; no file key |
 
 Unknown keys, nulls, invalid types and missing required values stop startup
@@ -92,7 +95,7 @@ test reads the same data. TypeScript resolves those directories relative to
 its module. Keep both directories beside the language directories when you
 package. Relative database paths resolve from the working directory.
 
-## The Shape, in both Languages
+## The Shape, across Languages
 
 ```text
 main            casts the players and picks an adapter

@@ -1,147 +1,211 @@
 package com.example.settings;
 
 import com.example.codec.Json;
-
+import com.example.codec.JsonException;
 import java.io.IOException;
-import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.regex.Pattern;
+import java.util.Objects;
+import java.util.Set;
 
-/**
- * Settings is the strict JSON Loader: Unknown Keys, nulls, wrong Types and
- * missing required Values Stop Startup before anything Opens.
- */
+// Settings Loads and validates global constants, config files, env overrides and secrets.
 public final class Settings {
+    public static final int MIN_PORT = 1;
+    public static final int MAX_PORT = 65535;
+    public static final int MIN_TOKEN_LIFE_SECONDS = 1;
+    public static final int MAX_TOKEN_LIFE_SECONDS = 86400;
 
-  /** DATA_ROOT_SEARCH_LEVELS Bounds the Walk up from the working Directory. */
-  private static final int DATA_ROOT_SEARCH_LEVELS = 5;
+    private static final Set<String> ALLOWED_ENVS = Set.of("development", "production");
+    private static final Set<String> CONSTANT_KEYS = Set.of("minimumAgeYears");
+    private static final Set<String> CONFIG_KEYS =
+            Set.of("port", "databasePath", "registryPath", "tokenLifeSeconds", "serverAdapter");
+    private static final Set<String> DECLARED_SCHOOL_VARS = Set.of(
+            "SCHOOL_PORT",
+            "SCHOOL_DATABASE_PATH",
+            "SCHOOL_REGISTRY_PATH",
+            "SCHOOL_TOKEN_LIFE_SECONDS");
 
-  private static final Pattern WHOLE_NUMBER = Pattern.compile("^[0-9]+$");
+    private Settings() {}
 
-  private Settings() {
-  }
+    public record Loaded(GlobalConstants constants, SchoolConfig config) {}
 
-  /** readDataFile Rejects Unknown Keys and Invalid Values before Merging. */
-  static Map<String, Object> readDataFile(Path path, Map<String, ValueRule> rules) throws SettingsRefused {
-    byte[] data;
-    try {
-      data = Files.readAllBytes(path);
-    } catch (IOException missing) {
-      throw new SettingsRefused(path + " cannot be Read");
+    public static Loaded load(
+            Path dataRoot, Path workDir, Map<String, String> env, Set<String> allowedAdapters) {
+        Objects.requireNonNull(dataRoot, "dataRoot");
+        Objects.requireNonNull(workDir, "workDir");
+        Objects.requireNonNull(env, "env");
+        Objects.requireNonNull(allowedAdapters, "allowedAdapters");
+
+        GlobalConstants constants = loadConstants(dataRoot.resolve("constants").resolve("school.json"));
+        SchoolConfig config = loadConfig(dataRoot, workDir, env, allowedAdapters);
+        return new Loaded(constants, config);
     }
 
-    Object read = Json.readJsonText(data).orElseThrow(() -> new SettingsRefused(path + " is not one JSON value"));
-    if (!(read instanceof Map<?, ?> values)) {
-      throw new SettingsRefused(path + " Must Hold an Object");
+    public static GlobalConstants loadConstants(Path constantsFile) {
+        Map<String, Object> fields = readJsonFile(constantsFile, CONSTANT_KEYS);
+        if (!fields.containsKey("minimumAgeYears")) {
+            throw new SettingsRefused("minimumAgeYears is required in " + constantsFile);
+        }
+        int minimumAge = ValueRule.requireJsonInt("minimumAgeYears", fields.get("minimumAgeYears"), 1, Integer.MAX_VALUE);
+        return new GlobalConstants(minimumAge);
     }
 
-    Map<String, Object> checked = new LinkedHashMap<>();
-    for (Map.Entry<?, ?> entry : values.entrySet()) {
-      String key = (String) entry.getKey();
-      ValueRule rule = rules.get(key);
-      if (rule == null) {
-        throw new SettingsRefused(path + ": Unknown Key " + key);
-      }
-      checkValue(rule, entry.getValue(), path + ": " + key);
-      checked.put(key, entry.getValue());
+    private static SchoolConfig loadConfig(
+            Path dataRoot, Path workDir, Map<String, String> env, Set<String> allowedAdapters) {
+        rejectUndeclaredSchoolVars(env);
+        String appEnv = readAppEnv(env);
+        String tokenSecret = readTokenSecret(env);
+
+        Map<String, Object> merged = new LinkedHashMap<>();
+        Path configDir = dataRoot.resolve("config");
+        merged.putAll(readJsonFile(configDir.resolve("school.defaults.json"), CONFIG_KEYS));
+        merged.putAll(readJsonFile(configDir.resolve("school." + appEnv + ".json"), CONFIG_KEYS));
+
+        int port = resolvePort(merged, env);
+        String rawDatabasePath = resolveString(merged, env, "databasePath", "SCHOOL_DATABASE_PATH");
+        String rawRegistryPath = resolveString(merged, env, "registryPath", "SCHOOL_REGISTRY_PATH");
+        int tokenLifeSeconds = resolveTokenLife(merged, env);
+        String adapter = resolveAdapter(merged, env, allowedAdapters);
+
+        Path databasePath = resolvePath(workDir, rawDatabasePath);
+        Path registryPath = resolveExistingRegistry(dataRoot, rawRegistryPath);
+        return new SchoolConfig(appEnv, port, databasePath, registryPath, tokenLifeSeconds, adapter, tokenSecret);
     }
 
-    return checked;
-  }
-
-  /** requireEveryKey Refuses a Set of Values that Lacks a declared Key. */
-  static void requireEveryKey(Map<String, Object> values, Map<String, ValueRule> rules) throws SettingsRefused {
-    for (String key : rules.keySet()) {
-      if (!values.containsKey(key)) {
-        throw new SettingsRefused(key + " is Missing");
-      }
-    }
-  }
-
-  /** readGlobalConstants Loads Constants without an Override Path; no Variable Reaches them. */
-  public static GlobalConstants readGlobalConstants(Path root) throws SettingsRefused {
-    Map<String, ValueRule> rules = Map.of("minimumAgeYears", ValueRule.checkIntegerRange(1, 200));
-    Map<String, Object> values = readDataFile(root.resolve("constants").resolve("school.json"), rules);
-    requireEveryKey(values, rules);
-
-    return new GlobalConstants(((BigInteger) values.get("minimumAgeYears")).intValueExact());
-  }
-
-  /** readEnvironmentFiles Applies the Defaults, then the selected Environment. Both Files must Exist. */
-  static Map<String, Object> readEnvironmentFiles(Path root, String concern, String environment,
-      Map<String, ValueRule> rules) throws SettingsRefused {
-    if (!"development".equals(environment) && !"production".equals(environment)) {
-      throw new SettingsRefused("APP_ENV Must be development or production");
+    private static void rejectUndeclaredSchoolVars(Map<String, String> env) {
+        for (String key : env.keySet()) {
+            if (key != null && key.startsWith("SCHOOL_") && !DECLARED_SCHOOL_VARS.contains(key)) {
+                throw new SettingsRefused("undeclared SCHOOL_ variable: " + key);
+            }
+        }
     }
 
-    Path config = root.resolve("config");
-    Map<String, Object> values = readDataFile(config.resolve(concern + ".defaults.json"), rules);
-    values.putAll(readDataFile(config.resolve(concern + "." + environment + ".json"), rules));
-
-    return values;
-  }
-
-  /** checkEnvironmentKeys Refuses undeclared Variables in this Service's Namespace. */
-  static void checkEnvironmentKeys(Map<String, String> environment, String prefix, Map<String, String> names)
-      throws SettingsRefused {
-    for (String name : environment.keySet()) {
-      if (name.startsWith(prefix) && !names.containsKey(name)) {
-        throw new SettingsRefused("Unknown Variable " + name + "; Global Constants Cannot be Overridden");
-      }
-    }
-  }
-
-  /** applyEnvironmentValues Validates declared Variables before Replacing Values. Set and Empty is Set. */
-  static void applyEnvironmentValues(Map<String, Object> values, Map<String, String> environment,
-      Map<String, String> names, Map<String, ValueRule> rules) throws SettingsRefused {
-    for (Map.Entry<String, String> declared : names.entrySet()) {
-      String text = environment.get(declared.getKey());
-      if (text != null) {
-        values.put(declared.getValue(), encodeEnvironmentValue(text, rules.get(declared.getValue()),
-            declared.getKey()));
-      }
-    }
-  }
-
-  /** encodeEnvironmentValue Accepts Text or Digits only, so +80, " 80" and 80.0 Stop Startup. */
-  private static Object encodeEnvironmentValue(String text, ValueRule rule, String name) throws SettingsRefused {
-    try {
-      rule.check(text);
-
-      return text;
-    } catch (SettingsRefused notText) {
-      if (!WHOLE_NUMBER.matcher(text).matches()) {
-        throw new SettingsRefused(name + ": " + notText.getMessage());
-      }
+    private static String readAppEnv(Map<String, String> env) {
+        if (!env.containsKey("APP_ENV")) {
+            throw new SettingsRefused("APP_ENV is required");
+        }
+        String raw = ValueRule.requireEnvString("APP_ENV", env.get("APP_ENV"));
+        return ValueRule.requireAllowed("APP_ENV", raw, ALLOWED_ENVS);
     }
 
-    BigInteger number = new BigInteger(text);
-    checkValue(rule, number, name);
-
-    return number;
-  }
-
-  private static void checkValue(ValueRule rule, Object value, String where) throws SettingsRefused {
-    try {
-      rule.check(value);
-    } catch (SettingsRefused refused) {
-      throw new SettingsRefused(where + " " + refused.getMessage());
-    }
-  }
-
-  /** findSchoolDataRoot Walks up until constants/ Appears: the Jar Runs from java/, a Test from java/ too. */
-  public static Path findSchoolDataRoot(Path start) throws SettingsRefused {
-    Path root = start.toAbsolutePath();
-    for (int level = 0; level < DATA_ROOT_SEARCH_LEVELS && root != null; level++) {
-      if (Files.isRegularFile(root.resolve("constants").resolve("school.json"))) {
-        return root;
-      }
-      root = root.getParent();
+    private static String readTokenSecret(Map<String, String> env) {
+        if (!env.containsKey("TOKEN_SECRET")) {
+            throw new SettingsRefused("TOKEN_SECRET is required");
+        }
+        String secret = env.get("TOKEN_SECRET");
+        if (secret == null || secret.isEmpty()) {
+            throw new SettingsRefused("TOKEN_SECRET must not be empty");
+        }
+        return secret;
     }
 
-    throw new SettingsRefused("school Data Directories not Found above " + start.toAbsolutePath());
-  }
+    private static Map<String, Object> readJsonFile(Path file, Set<String> allowedKeys) {
+        if (!Files.isRegularFile(file)) {
+            throw new SettingsRefused("required file is missing: " + file);
+        }
+        byte[] bytes;
+        try {
+            bytes = Files.readAllBytes(file);
+        } catch (IOException ex) {
+            throw new SettingsRefused("could not read file: " + file, ex);
+        }
+        Map<String, Object> fields;
+        try {
+            fields = Json.readObject(bytes);
+        } catch (JsonException ex) {
+            throw new SettingsRefused("invalid JSON in " + file, ex);
+        }
+        validateFileKeys(file, fields, allowedKeys);
+        return fields;
+    }
+
+    private static void validateFileKeys(Path file, Map<String, Object> fields, Set<String> allowedKeys) {
+        for (Map.Entry<String, Object> entry : fields.entrySet()) {
+            String key = entry.getKey();
+            if (!allowedKeys.contains(key)) {
+                throw new SettingsRefused("unknown key '" + key + "' in " + file);
+            }
+            Object value = entry.getValue();
+            if (value == null) {
+                throw new SettingsRefused("null value for '" + key + "' in " + file);
+            }
+            validateFileValueType(file, key, value);
+        }
+    }
+
+    private static void validateFileValueType(Path file, String key, Object value) {
+        switch (key) {
+            case "minimumAgeYears", "port", "tokenLifeSeconds" -> {
+                if (!(value instanceof Long)) {
+                    throw new SettingsRefused("wrong type for '" + key + "' in " + file);
+                }
+            }
+            case "databasePath", "registryPath", "serverAdapter" -> {
+                if (!(value instanceof String)) {
+                    throw new SettingsRefused("wrong type for '" + key + "' in " + file);
+                }
+            }
+            default -> {}
+        }
+    }
+
+    private static int resolvePort(Map<String, Object> merged, Map<String, String> env) {
+        if (env.containsKey("SCHOOL_PORT")) {
+            return ValueRule.requireEnvInt("SCHOOL_PORT", env.get("SCHOOL_PORT"), MIN_PORT, MAX_PORT);
+        }
+        if (!merged.containsKey("port")) {
+            throw new SettingsRefused("port is required");
+        }
+        return ValueRule.requireJsonInt("port", merged.get("port"), MIN_PORT, MAX_PORT);
+    }
+
+    private static int resolveTokenLife(Map<String, Object> merged, Map<String, String> env) {
+        if (env.containsKey("SCHOOL_TOKEN_LIFE_SECONDS")) {
+            return ValueRule.requireEnvInt(
+                    "SCHOOL_TOKEN_LIFE_SECONDS",
+                    env.get("SCHOOL_TOKEN_LIFE_SECONDS"),
+                    MIN_TOKEN_LIFE_SECONDS,
+                    MAX_TOKEN_LIFE_SECONDS);
+        }
+        if (!merged.containsKey("tokenLifeSeconds")) {
+            throw new SettingsRefused("tokenLifeSeconds is required");
+        }
+        return ValueRule.requireJsonInt(
+                "tokenLifeSeconds", merged.get("tokenLifeSeconds"), MIN_TOKEN_LIFE_SECONDS, MAX_TOKEN_LIFE_SECONDS);
+    }
+
+    private static String resolveString(
+            Map<String, Object> merged, Map<String, String> env, String fileKey, String envKey) {
+        if (env.containsKey(envKey)) {
+            return ValueRule.requireEnvString(envKey, env.get(envKey));
+        }
+        if (!merged.containsKey(fileKey)) {
+            throw new SettingsRefused(fileKey + " is required");
+        }
+        return ValueRule.requireJsonString(fileKey, merged.get(fileKey));
+    }
+
+    private static String resolveAdapter(
+            Map<String, Object> merged, Map<String, String> env, Set<String> allowedAdapters) {
+        String raw = resolveString(merged, env, "serverAdapter", "SERVER");
+        return ValueRule.requireAllowed("serverAdapter", raw, allowedAdapters);
+    }
+
+    private static Path resolvePath(Path baseDir, String rawPath) {
+        Path path = Path.of(rawPath);
+        if (path.isAbsolute()) {
+            return path.normalize();
+        }
+        return baseDir.resolve(path).normalize();
+    }
+
+    private static Path resolveExistingRegistry(Path dataRoot, String rawPath) {
+        Path resolved = resolvePath(dataRoot, rawPath);
+        if (!Files.isRegularFile(resolved)) {
+            throw new SettingsRefused("registry file does not exist: " + resolved);
+        }
+        return resolved;
+    }
 }

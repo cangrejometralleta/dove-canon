@@ -1,103 +1,157 @@
 package com.example.codec;
 
+import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.core.StreamReadFeature;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.json.JsonMapper;
-
+import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CharsetDecoder;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
-/**
- * Json Reads and Writes Plain Values, and is the only Type that Imports Jackson.
- * Reading Hands back a Map, a List, a String, a BigInteger for a whole Number,
- * a Double for any other, a Boolean or NULL. Nothing else Crosses.
- * Reference: https://www.rfc-editor.org/rfc/rfc8259
- */
+// Json Is the only package that imports Jackson; it reads and writes plain Java values.
 public final class Json {
+    private static final JsonFactory FACTORY = JsonFactory.builder()
+            .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
+            .build();
 
-  /** NULL Stands for a JSON null, so a Map can Tell it from an absent Key. */
-  public static final Object NULL = new Object() {
-    @Override
-    public String toString() {
-      return "null";
-    }
-  };
+    private static final ObjectMapper WRITER = new ObjectMapper(FACTORY);
 
-  private static final ObjectMapper MAPPER = JsonMapper.builder()
-      .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
-      .enable(DeserializationFeature.USE_BIG_INTEGER_FOR_INTS)
-      .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
-      .disable(JsonParser.Feature.ALLOW_COMMENTS)
-      .build();
+    private Json() {}
 
-  private Json() {
-  }
-
-  /** readJsonText Reads one whole JSON Value from strict UTF-8, or Nothing. */
-  public static Optional<Object> readJsonText(byte[] data) {
-    try {
-      String text = StandardCharsets.UTF_8.newDecoder()
-          .onMalformedInput(CodingErrorAction.REPORT)
-          .onUnmappableCharacter(CodingErrorAction.REPORT)
-          .decode(ByteBuffer.wrap(data)).toString();
-      JsonNode tree = MAPPER.readTree(text);
-
-      return tree == null || tree.isMissingNode() ? Optional.empty() : Optional.of(readPlainValue(tree));
-    } catch (CharacterCodingException | JsonProcessingException broken) {
-      return Optional.empty();
-    }
-  }
-
-  /** writeJsonText Renders a Plain Value or a Record as compact JSON. */
-  public static String writeJsonText(Object value) {
-    try {
-      return MAPPER.writeValueAsString(value);
-    } catch (JsonProcessingException broken) {
-      throw new IllegalArgumentException("value cannot be Written as JSON", broken);
-    }
-  }
-
-  private static Object readPlainValue(JsonNode node) {
-    if (node.isObject()) {
-      Map<String, Object> fields = new LinkedHashMap<>();
-      for (Iterator<Map.Entry<String, JsonNode>> it = node.fields(); it.hasNext();) {
-        Map.Entry<String, JsonNode> field = it.next();
-        fields.put(field.getKey(), readPlainValue(field.getValue()));
-      }
-
-      return fields;
-    }
-    if (node.isArray()) {
-      List<Object> items = new ArrayList<>();
-      node.forEach(item -> items.add(readPlainValue(item)));
-
-      return items;
-    }
-    if (node.isIntegralNumber()) {
-      return node.bigIntegerValue();
-    }
-    if (node.isNumber()) {
-      return node.doubleValue();
-    }
-    if (node.isTextual()) {
-      return node.textValue();
-    }
-    if (node.isBoolean()) {
-      return node.booleanValue();
+    public static Map<String, Object> readObject(byte[] bytes) {
+        Object value = readValue(bytes);
+        if (!(value instanceof Map<?, ?> raw)) {
+            throw new JsonException("expected a JSON object");
+        }
+        return castObject(raw);
     }
 
-    return NULL;
-  }
+    public static List<Object> readArray(byte[] bytes) {
+        Object value = readValue(bytes);
+        if (!(value instanceof List<?> raw)) {
+            throw new JsonException("expected a JSON array");
+        }
+        return castArray(raw);
+    }
+
+    public static Object readValue(byte[] bytes) {
+        if (bytes == null || bytes.length == 0) {
+            throw new JsonException("empty JSON input");
+        }
+        String text = decodeStrictUtf8(bytes);
+        try (JsonParser parser = FACTORY.createParser(text)) {
+            JsonToken first = parser.nextToken();
+            if (first == null) {
+                throw new JsonException("empty JSON input");
+            }
+            Object result = readToken(parser, first);
+            if (parser.nextToken() != null) {
+                throw new JsonException("trailing JSON content");
+            }
+            return result;
+        } catch (JsonException ex) {
+            throw ex;
+        } catch (IOException ex) {
+            throw new JsonException("invalid JSON", ex);
+        }
+    }
+
+    public static byte[] writeBytes(Object value) {
+        try {
+            return WRITER.writeValueAsBytes(value);
+        } catch (IOException ex) {
+            throw new JsonException("failed to encode JSON", ex);
+        }
+    }
+
+    public static String writeString(Object value) {
+        return new String(writeBytes(value), StandardCharsets.UTF_8);
+    }
+
+    private static String decodeStrictUtf8(byte[] bytes) {
+        CharsetDecoder decoder = StandardCharsets.UTF_8
+                .newDecoder()
+                .onMalformedInput(CodingErrorAction.REPORT)
+                .onUnmappableCharacter(CodingErrorAction.REPORT);
+        try {
+            return decoder.decode(ByteBuffer.wrap(bytes)).toString();
+        } catch (CharacterCodingException ex) {
+            throw new JsonException("invalid UTF-8", ex);
+        }
+    }
+
+    private static Object readToken(JsonParser parser, JsonToken token) throws IOException {
+        return switch (token) {
+            case START_OBJECT -> readObjectNode(parser);
+            case START_ARRAY -> readArrayNode(parser);
+            case VALUE_STRING -> parser.getText();
+            case VALUE_NUMBER_INT -> readInt64(parser);
+            case VALUE_NUMBER_FLOAT -> parser.getDoubleValue();
+            case VALUE_TRUE -> Boolean.TRUE;
+            case VALUE_FALSE -> Boolean.FALSE;
+            case VALUE_NULL -> null;
+            default -> throw new JsonException("unexpected token: " + token);
+        };
+    }
+
+    private static Map<String, Object> readObjectNode(JsonParser parser) throws IOException {
+        Map<String, Object> map = new LinkedHashMap<>();
+        while (true) {
+            JsonToken next = parser.nextToken();
+            if (next == JsonToken.END_OBJECT) {
+                return map;
+            }
+            if (next != JsonToken.FIELD_NAME) {
+                throw new JsonException("expected object field");
+            }
+            String key = parser.currentName();
+            JsonToken valueToken = parser.nextToken();
+            if (valueToken == null) {
+                throw new JsonException("unexpected end of object");
+            }
+            map.put(key, readToken(parser, valueToken));
+        }
+    }
+
+    private static List<Object> readArrayNode(JsonParser parser) throws IOException {
+        List<Object> list = new ArrayList<>();
+        while (true) {
+            JsonToken next = parser.nextToken();
+            if (next == JsonToken.END_ARRAY) {
+                return list;
+            }
+            if (next == null) {
+                throw new JsonException("unexpected end of array");
+            }
+            list.add(readToken(parser, next));
+        }
+    }
+
+    private static Long readInt64(JsonParser parser) throws IOException {
+        JsonParser.NumberType type = parser.getNumberType();
+        if (type == JsonParser.NumberType.INT || type == JsonParser.NumberType.LONG) {
+            return parser.getLongValue();
+        }
+        throw new JsonException("integer outside 64-bit signed range");
+    }
+
+    private static Map<String, Object> castObject(Map<?, ?> raw) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        for (Map.Entry<?, ?> entry : raw.entrySet()) {
+            result.put((String) entry.getKey(), entry.getValue());
+        }
+        return result;
+    }
+
+    private static List<Object> castArray(List<?> raw) {
+        return new ArrayList<>(raw);
+    }
 }

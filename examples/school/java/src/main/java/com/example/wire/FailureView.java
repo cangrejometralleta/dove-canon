@@ -1,5 +1,4 @@
 package com.example.wire;
 
-/** FailureView is the one Shape every Failure Answers with. */
-public record FailureView(String error) {
-}
+// FailureView Carries the declared reason of a failure over the wire.
+public record FailureView(String error) {}

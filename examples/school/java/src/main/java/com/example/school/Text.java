@@ -1,12 +1,10 @@
 package com.example.school;
 
-/** Text Holds the one Reading of whitespace the Business Shares. */
-final class Text {
+// Text Holds plain text rules shared across business records.
+public final class Text {
+    private Text() {}
 
-  private Text() {
-  }
-
-  static boolean holdsOnlyWhitespace(String text) {
-    return text.codePoints().allMatch(point -> Character.isWhitespace(point) || Character.isSpaceChar(point));
-  }
+    public static boolean isBlank(String value) {
+        return value == null || value.isBlank();
+    }
 }

@@ -2,10 +2,7 @@ package com.example.app;
 
 import com.example.school.Rut;
 
-/**
- * RutRegistry Confirms whether a Rut Belongs to someone Real.
- * A Rut it Denies Answers false; a Registry that cannot Answer Throws.
- */
+// RutRegistry Confirms whether a syntactically valid RUT belongs to a real person.
 public interface RutRegistry {
-  boolean confirmRut(Rut rut) throws Exception;
+    boolean confirmRut(Rut rut);
 }

@@ -1,6 +1,8 @@
 package com.example.app;
 
-/** TokenIssuer Mints a Bearer Token and Reads one for the Guard. */
-public interface TokenIssuer extends CallerReader {
-  String issueAccessToken(String subject);
+// TokenIssuer Mints and verifies bearer tokens for the service.
+public interface TokenIssuer {
+    String issueToken();
+
+    String verifyToken(String rawToken);
 }

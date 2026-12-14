@@ -1,125 +1,153 @@
 package com.example.app;
 
 import com.example.codec.Json;
-import com.example.faults.Fault;
+import com.example.codec.JsonException;
 import com.example.school.Errors;
 import com.example.school.Page;
 import com.example.transport.Request;
-
-import java.math.BigInteger;
-import java.util.Locale;
+import com.example.wire.CourseBody;
+import com.example.wire.StudentBody;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.regex.Pattern;
 
-/** Validation Reads the Form of a Request, before its Meaning: the Path, the Body, the Page. */
+// Validation Reads untrusted path, query and JSON body values into typed shapes.
 public final class Validation {
+    private static final long UNHOLDABLE_ID = -1L;
+    private static final Set<String> STUDENT_KEYS = Set.of("rut", "name", "age", "courseId");
+    private static final Set<String> COURSE_KEYS = Set.of("code", "name");
 
-  public static final Fault BODY_IS_BROKEN = Fault.refuseInvalidInput("body is not valid JSON");
-  public static final Fault PATH_IS_BROKEN = Fault.refuseInvalidInput("path Holds no valid Identity");
-  public static final Fault ROUTE_UNKNOWN = Fault.reportMissingRecord("route not Found");
+    private Validation() {}
 
-  private static final Pattern DIGITS = Pattern.compile("^[0-9]+$");
-  private static final BigInteger LARGEST_WHOLE = BigInteger.valueOf(Long.MAX_VALUE);
-  private static final String BEARER_SCHEME = "bearer ";
-
-  private Validation() {
-  }
-
-  /**
-   * readPathNumber Reads the positive whole Number in the Path's {id}; 012 is 12.
-   * A Number beyond 64 bits Names nobody, so it Reads as the largest, which no one Holds.
-   */
-  public static long readPathNumber(Request request) {
-    String text = request.path().getOrDefault("id", "");
-    if (!DIGITS.matcher(text).matches()) {
-      throw PATH_IS_BROKEN;
+    public static long readPathNumber(Request request, String paramName) {
+        String raw = request.pathParam(paramName);
+        if (!isAsciiDigits(raw)) {
+            throw Errors.PATH_IS_BROKEN;
+        }
+        String trimmed = stripLeadingZeros(raw);
+        if (trimmed.isEmpty()) {
+            throw Errors.PATH_IS_BROKEN;
+        }
+        try {
+            return Long.parseLong(trimmed);
+        } catch (NumberFormatException ex) {
+            return UNHOLDABLE_ID;
+        }
     }
 
-    long number = readClampedNumber(text);
-    if (number == 0) {
-      throw PATH_IS_BROKEN;
+    public static Page readPageRequest(Request request) {
+        if (request.queryBroken()) {
+            throw Errors.PAGE_IS_INVALID;
+        }
+        Optional<String> rawPage = request.firstQuery("page");
+        Optional<String> rawSize = request.firstQuery("size");
+        if (rawPage.isEmpty() && rawSize.isEmpty()) {
+            return Page.all();
+        }
+        ParsedCount page = parsePageCount(rawPage, Page.DEFAULT_NUMBER, 0L);
+        ParsedCount size = parsePageCount(rawSize, Page.DEFAULT_SIZE, 1L);
+        if (page.beyondRange() || size.beyondRange()) {
+            return Page.emptyWindow();
+        }
+        return Page.of(page.value(), size.value());
     }
 
-    return number;
-  }
-
-  /**
-   * readJsonObject Reads one JSON Object whose Fields are exactly those Named, none null.
-   * Anything Less, or More, is Body is Broken.
-   */
-  public static Map<String, Object> readJsonObject(Request request, Set<String> fields) {
-    byte[] body = request.body();
-    if (body.length > Request.MAX_BODY_BYTES) {
-      throw BODY_IS_BROKEN;
+    public static StudentBody readStudentBody(Request request) {
+        Map<String, Object> fields = readJsonObject(request);
+        if (!fields.keySet().equals(STUDENT_KEYS)) {
+            throw Errors.BODY_IS_BROKEN;
+        }
+        String rut = requireString(fields, "rut");
+        String name = requireString(fields, "name");
+        long age = requireInt64(fields, "age");
+        long courseId = requireInt64(fields, "courseId");
+        return new StudentBody(rut, name, age, courseId);
     }
 
-    Optional<Object> value = Json.readJsonText(body);
-    if (value.isEmpty() || !(value.get() instanceof Map<?, ?> sent) || !sent.keySet().equals(fields)
-        || sent.containsValue(Json.NULL)) {
-      throw BODY_IS_BROKEN;
+    public static CourseBody readCourseBody(Request request) {
+        Map<String, Object> fields = readJsonObject(request);
+        if (!fields.keySet().equals(COURSE_KEYS)) {
+            throw Errors.BODY_IS_BROKEN;
+        }
+        String code = requireString(fields, "code");
+        String name = requireString(fields, "name");
+        return new CourseBody(code, name);
     }
 
-    @SuppressWarnings("unchecked")
-    Map<String, Object> object = (Map<String, Object>) sent;
-
-    return object;
-  }
-
-  /** readTextField Reads a Field that Must be a String. */
-  public static String readTextField(Map<String, Object> object, String name) {
-    if (object.get(name) instanceof String text) {
-      return text;
+    public static Map<String, Object> readJsonObject(Request request) {
+        byte[] bytes = request.body();
+        if (request.bodyTooLarge() || bytes.length > Request.MAX_BODY_BYTES) {
+            throw Errors.BODY_IS_BROKEN;
+        }
+        try {
+            return Json.readObject(bytes);
+        } catch (JsonException ex) {
+            throw Errors.BODY_IS_BROKEN;
+        }
     }
 
-    throw BODY_IS_BROKEN;
-  }
+    private record ParsedCount(long value, boolean beyondRange) {}
 
-  /** readWholeField Reads a Field that Must be a whole Number of 64 bits. */
-  public static long readWholeField(Map<String, Object> object, String name) {
-    if (object.get(name) instanceof BigInteger whole && whole.bitLength() < Long.SIZE) {
-      return whole.longValueExact();
+    private static ParsedCount parsePageCount(Optional<String> rawOpt, long fallback, long minValue) {
+        if (rawOpt.isEmpty()) {
+            return new ParsedCount(fallback, false);
+        }
+        String raw = rawOpt.get();
+        if (!isAsciiDigits(raw)) {
+            throw Errors.PAGE_IS_INVALID;
+        }
+        String trimmed = stripLeadingZeros(raw);
+        if (trimmed.isEmpty()) {
+            if (0L < minValue) {
+                throw Errors.PAGE_IS_INVALID;
+            }
+            return new ParsedCount(0L, false);
+        }
+        try {
+            long value = Long.parseLong(trimmed);
+            if (value < minValue) {
+                throw Errors.PAGE_IS_INVALID;
+            }
+            return new ParsedCount(value, false);
+        } catch (NumberFormatException ex) {
+            return new ParsedCount(0L, true);
+        }
     }
 
-    throw BODY_IS_BROKEN;
-  }
-
-  /**
-   * readPageRequest Reads the Window a list Route Asks for.
-   * Neither Named Asks for the whole Set; one alone Takes the other's Default.
-   */
-  public static Page readPageRequest(Request request) {
-    String page = request.query().get("page");
-    String size = request.query().get("size");
-    if (page == null && size == null) {
-      return Page.WHOLE_SET;
+    private static String requireString(Map<String, Object> fields, String key) {
+        Object value = fields.get(key);
+        if (!(value instanceof String text)) {
+            throw Errors.BODY_IS_BROKEN;
+        }
+        return text;
     }
 
-    return new Page(page == null ? 0 : readPageNumber(page),
-        size == null ? Page.DEFAULT_PAGE_SIZE : readPageNumber(size));
-  }
-
-  /** readBearerToken Reads the Token after a Bearer Scheme of any Case, or Nothing. */
-  public static String readBearerToken(Request request) {
-    String header = request.headers().getOrDefault("authorization", "");
-    if (header.length() < BEARER_SCHEME.length()
-        || !header.substring(0, BEARER_SCHEME.length()).toLowerCase(Locale.ROOT).equals(BEARER_SCHEME)) {
-      return "";
+    private static long requireInt64(Map<String, Object> fields, String key) {
+        Object value = fields.get(key);
+        if (!(value instanceof Long number)) {
+            throw Errors.BODY_IS_BROKEN;
+        }
+        return number;
     }
 
-    return header.substring(BEARER_SCHEME.length());
-  }
-
-  private static long readPageNumber(String text) {
-    if (!DIGITS.matcher(text).matches()) {
-      throw Errors.PAGE_IS_INVALID;
+    private static boolean isAsciiDigits(String text) {
+        if (text == null || text.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < text.length(); i++) {
+            char ch = text.charAt(i);
+            if (ch < '0' || ch > '9') {
+                return false;
+            }
+        }
+        return true;
     }
 
-    return readClampedNumber(text);
-  }
-
-  private static long readClampedNumber(String digits) {
-    return new BigInteger(digits).min(LARGEST_WHOLE).longValueExact();
-  }
+    private static String stripLeadingZeros(String digits) {
+        int index = 0;
+        while (index < digits.length() && digits.charAt(index) == '0') {
+            index++;
+        }
+        return digits.substring(index);
+    }
 }

@@ -1,23 +1,27 @@
 package com.example.school;
 
-/** Student is the Business Truth about one Enrolment. */
-public record Student(StudentId id, Rut rut, FullName name, long age, CourseId course) {
+import java.util.Objects;
 
-  /** withId Numbers the Student the Store Kept, or the Path Named. */
-  public Student withId(StudentId numbered) {
-    return new Student(numbered, rut, name, age, course);
-  }
+// Student Holds a validated student record in the business core.
+public record Student(StudentId id, Rut rut, FullName name, long age, CourseId courseId) {
 
-  /** checkStudentRecord Refuses a Student the Business cannot Use: Name, then Rut, then Age. */
-  public void checkStudentRecord(SchoolRules rules) {
-    if (name.isEmpty()) {
-      throw Errors.NAME_IS_EMPTY;
+    public Student {
+        Objects.requireNonNull(id, "id");
+        Objects.requireNonNull(rut, "rut");
+        Objects.requireNonNull(name, "name");
+        Objects.requireNonNull(courseId, "courseId");
     }
-    if (!rut.looksValid()) {
-      throw Errors.RUT_IS_INVALID;
+
+    // checkRecord Validates Name, then RUT, then Age, per the Spec.
+    public static Student checkRecord(
+            StudentId id, String rawRut, String rawName, long age, CourseId courseId, SchoolRules rules) {
+        if (Text.isBlank(rawName)) {
+            throw Errors.NAME_IS_EMPTY;
+        }
+        Rut rut = Rut.parse(rawRut);
+        if (age < rules.minimumAgeYears()) {
+            throw Errors.ageTooLow(rules.minimumAgeYears());
+        }
+        return new Student(id, rut, new FullName(rawName), age, courseId);
     }
-    if (age < rules.minimumAgeYears()) {
-      throw Errors.ageIsTooLow(rules);
-    }
-  }
 }

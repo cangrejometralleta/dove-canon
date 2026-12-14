@@ -1,177 +1,185 @@
 package com.example.app;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.example.fakes.FrontDesk;
+import com.example.fakes.Shelf;
 import com.example.faults.Fault;
 import com.example.school.Course;
-import com.example.school.CourseCode;
 import com.example.school.CourseId;
 import com.example.school.Errors;
-import com.example.school.FullName;
 import com.example.school.Page;
-import com.example.school.Rut;
 import com.example.school.SchoolRules;
 import com.example.school.Student;
 import com.example.school.StudentId;
-
-import java.io.IOException;
-
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Handler;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+// SchoolServiceTest Proves every use case and ordering rule through fakes with zero DB.
 class SchoolServiceTest {
+    private Shelf shelf;
+    private FrontDesk frontDesk;
+    private List<String> loggedMessages;
+    private SchoolService service;
 
-  private final Shelf books = new Shelf();
-  private final FrontDesk front = new FrontDesk();
-  private final SchoolService service = buildAdmission(front);
+    @BeforeEach
+    void setUp() {
+        shelf = new Shelf();
+        frontDesk = new FrontDesk("11111111-1", "12345678-5", "6-k");
+        loggedMessages = new ArrayList<>();
+        Logger logger = Logger.getAnonymousLogger();
+        logger.setUseParentHandlers(false);
+        logger.addHandler(new Handler() {
+            @Override
+            public void publish(LogRecord record) {
+                loggedMessages.add(record.getMessage());
+            }
 
-  private SchoolService buildAdmission(FrontDesk desk) {
-    return new SchoolService(new SchoolRules(18), books, books, desk, desk, System.getLogger("school.test"));
-  }
+            @Override
+            public void flush() {}
 
-  private static Student readyStudent() {
-    return new Student(StudentId.UNNUMBERED, new Rut("11111111-1"), new FullName("Ana"), 20, new CourseId(1));
-  }
+            @Override
+            public void close() {}
+        });
+        TokenIssuer fakeTokens = new TokenIssuer() {
+            @Override
+            public String issueToken() {
+                return "signed-token";
+            }
 
-  private static Student withCourse(Student student, long course) {
-    return new Student(student.id(), student.rut(), student.name(), student.age(), new CourseId(course));
-  }
+            @Override
+            public String verifyToken(String rawToken) {
+                return "student-registry";
+            }
+        };
+        service = new SchoolService(
+                new SchoolRules(18), shelf, shelf, frontDesk, frontDesk, fakeTokens, logger);
+    }
 
-  @Test
-  void enrollStudentAnnouncesOnceTheStoreKeeps() {
-    Student kept = service.enrollStudent(readyStudent());
+    @Test
+    void theRegistryIsAskedAfterTheFormAndTheCourse() {
+        Fault invalidForm = assertThrows(
+                Fault.class,
+                () -> service.enrollStudent("22222222-2", " ", 15, new CourseId(99)));
+        assertEquals(Errors.NAME_IS_EMPTY, invalidForm);
+        assertTrue(frontDesk.checkedRuts().isEmpty());
 
-    assertEquals(1, books.students.size());
-    assertEquals(1, front.announced.size());
-    assertEquals(kept.id(), front.announced.get(0).id());
-  }
+        Fault missingCourse = assertThrows(
+                Fault.class,
+                () -> service.enrollStudent("22222222-2", "Ada", 20, new CourseId(99)));
+        assertEquals(Errors.COURSE_UNKNOWN, missingCourse);
+        assertTrue(frontDesk.checkedRuts().isEmpty());
 
-  @Test
-  void enrollStudentRefusesWhatTheRegistryDenies() {
-    front.registered = false;
+        Course course = service.openCourse("CS101", "Algorithms");
+        Fault denied = assertThrows(
+                Fault.class,
+                () -> service.enrollStudent("22222222-2", "Ada", 20, course.id()));
+        assertEquals(Errors.RUT_UNREGISTERED, denied);
+        assertEquals(List.of("22222222-2"), frontDesk.checkedRuts());
+    }
 
-    assertEquals(Errors.RUT_UNREGISTERED, assertThrows(Fault.class, () -> service.enrollStudent(readyStudent())));
-    assertTrue(books.students.isEmpty());
-    assertTrue(front.announced.isEmpty());
-  }
+    @Test
+    void enrollStudentRefusesWhatTheRegistryDenies() {
+        Course course = service.openCourse("CS101", "Algorithms");
+        Fault fault = assertThrows(
+                Fault.class,
+                () -> service.enrollStudent("22222222-2", "Ada", 22, course.id()));
+        assertEquals(Errors.RUT_UNREGISTERED, fault);
+        assertTrue(service.listStudents(Page.all()).isEmpty());
+        assertTrue(frontDesk.announced().isEmpty());
+    }
 
-  @Test
-  void enrollStudentNeverTreatsAnUnknownAsAYes() {
-    front.down = new IOException("socket closed");
+    @Test
+    void enrollStudentNeverTreatsAnUnknownAsAYes() {
+        Course course = service.openCourse("CS101", "Algorithms");
+        frontDesk.failRegistryWith(Errors.REGISTRY_UNAVAILABLE);
 
-    assertEquals(Errors.REGISTRY_UNAVAILABLE, assertThrows(Fault.class, () -> service.enrollStudent(readyStudent())));
-    assertTrue(books.students.isEmpty());
+        Fault explicitFault = assertThrows(
+                Fault.class,
+                () -> service.enrollStudent("11111111-1", "Ada", 22, course.id()));
+        assertEquals(Errors.REGISTRY_UNAVAILABLE, explicitFault);
 
-    SchoolService unasked = new SchoolService(new SchoolRules(18), books, books, null, null,
-        System.getLogger("school.test"));
-    assertEquals(Errors.REGISTRY_UNAVAILABLE, assertThrows(Fault.class, () -> unasked.enrollStudent(readyStudent())));
-  }
+        frontDesk.failRegistryWith(new RuntimeException("registry socket timeout"));
+        Fault wrappedFault = assertThrows(
+                Fault.class,
+                () -> service.enrollStudent("11111111-1", "Ada", 22, course.id()));
+        assertEquals(Errors.REGISTRY_UNAVAILABLE, wrappedFault);
+        assertTrue(service.listStudents(Page.all()).isEmpty());
+    }
 
-  @Test
-  void enrollStudentKeepsAFailedNoticeInsideTheAnswer() {
-    front.noticeFailure = new IOException("mail is down");
+    @Test
+    void enrollStudentAnnouncesOnceTheStoreKeeps() {
+        Course course = service.openCourse("CS101", "Algorithms");
+        Student saved = service.enrollStudent("6-K", "Ada", 22, course.id());
 
-    service.enrollStudent(readyStudent());
+        assertEquals(1L, saved.id().value());
+        assertEquals("6-k", saved.rut().value());
+        assertEquals(List.of(saved.id()), frontDesk.announced());
+        assertEquals(List.of("6-k"), frontDesk.checkedRuts());
+    }
 
-    assertEquals(1, books.students.size());
-  }
+    @Test
+    void enrollStudentKeepsAFailedNoticeInsideTheAnswer() {
+        Course course = service.openCourse("CS101", "Algorithms");
+        frontDesk.failNoticeWith(new RuntimeException("notice broker down"));
 
-  @Test
-  void theRegistryIsAskedAfterTheFormAndTheCourse() {
-    Student nameless = new Student(StudentId.UNNUMBERED, new Rut("11111111-1"), new FullName(""), 20, new CourseId(1));
+        Student saved = service.enrollStudent("11111111-1", "Ada Lovelace", 22, course.id());
+        assertEquals(1L, saved.id().value());
+        assertEquals(saved, service.readStudent(saved.id()));
+        assertEquals(1, loggedMessages.size());
+        assertTrue(loggedMessages.get(0).contains("1"));
+        assertFalse(loggedMessages.get(0).contains("11111111-1"));
+        assertFalse(loggedMessages.get(0).contains("Ada"));
+    }
 
-    assertEquals(Errors.NAME_IS_EMPTY, assertThrows(Fault.class, () -> service.enrollStudent(nameless)));
-    assertEquals(Errors.COURSE_UNKNOWN,
-        assertThrows(Fault.class, () -> service.enrollStudent(withCourse(readyStudent(), 9))));
-    assertEquals(Errors.COURSE_UNKNOWN,
-        assertThrows(Fault.class, () -> service.enrollStudent(withCourse(readyStudent(), 0))));
-    assertTrue(front.asked.isEmpty());
-  }
+    @Test
+    void saveStudentAsksTheRegistryAndAnnouncesNothing() {
+        Course course = service.openCourse("CS101", "Algorithms");
+        Student created = service.enrollStudent("11111111-1", "Ada", 22, course.id());
+        assertEquals(1, frontDesk.announced().size());
 
-  @Test
-  void theStoreIsWrittenOnlyAfterTheRegistryAnswers() {
-    front.registered = false;
-    assertThrows(Fault.class, () -> service.enrollStudent(readyStudent()));
+        // Non-existent student with denied RUT answers RUT Unregistered (Order: Form, Course, Registry, Store).
+        Fault deniedOnMissing = assertThrows(
+                Fault.class,
+                () -> service.rewriteStudent(new StudentId(999), "22222222-2", "Grace", 30, course.id()));
+        assertEquals(Errors.RUT_UNREGISTERED, deniedOnMissing);
 
-    assertEquals(1, front.asked.size());
-    assertTrue(books.students.isEmpty());
-  }
+        Fault unknownAtStore = assertThrows(
+                Fault.class,
+                () -> service.rewriteStudent(new StudentId(999), "12345678-5", "Grace", 30, course.id()));
+        assertEquals(Errors.STUDENT_UNKNOWN, unknownAtStore);
 
-  @Test
-  void saveStudentAsksTheRegistryAndAnnouncesNothing() {
-    Student kept = service.enrollStudent(readyStudent());
-    int announcedByEnrolment = front.announced.size();
+        Student updated = service.rewriteStudent(created.id(), "12345678-5", "Grace", 30, course.id());
+        assertEquals("Grace", updated.name().value());
+        assertEquals("12345678-5", updated.rut().value());
+        assertEquals(1, frontDesk.announced().size());
+    }
 
-    front.registered = false;
-    assertEquals(Errors.RUT_UNREGISTERED, assertThrows(Fault.class, () -> service.saveStudent(kept)));
+    @Test
+    void createCourseReadListAndDropGoThroughThePorts() {
+        assertThrows(Fault.class, () -> service.openCourse(" ", "Algorithms"));
+        assertThrows(Fault.class, () -> service.openCourse("CS101", " "));
 
-    front.registered = true;
-    service.saveStudent(kept);
-    assertEquals(announcedByEnrolment, front.announced.size());
-  }
+        Course c1 = service.openCourse("CS102", "Systems");
+        Course c2 = service.openCourse("CS101", "Algorithms");
+        assertEquals(c1, service.readCourse(c1.id()));
+        assertEquals(List.of(c2, c1), service.listCourses(Page.all()));
+        assertThrows(Fault.class, () -> service.readCourse(new CourseId(0)));
 
-  @Test
-  void saveStudentRefusesAStudentNobodyHoldsOnlyAtTheStore() {
-    Student ghost = readyStudent().withId(new StudentId(42));
+        Student s = service.enrollStudent("11111111-1", "Ada", 22, c1.id());
+        assertEquals(s, service.readStudent(s.id()));
+        assertEquals(List.of(s), service.listStudents(Page.of(0, 10)));
 
-    assertEquals(Errors.STUDENT_UNKNOWN, assertThrows(Fault.class, () -> service.saveStudent(ghost)));
-
-    front.registered = false;
-    assertEquals(Errors.RUT_UNREGISTERED, assertThrows(Fault.class, () -> service.saveStudent(ghost)));
-  }
-
-  @Test
-  void readStudentFindsWhatEnrolmentKept() {
-    Student kept = service.enrollStudent(readyStudent());
-
-    assertEquals(kept, service.readStudent(kept.id()));
-  }
-
-  @Test
-  void readStudentRefusesWhoNeverEnrolled() {
-    assertEquals(Errors.STUDENT_UNKNOWN, assertThrows(Fault.class, () -> service.readStudent(new StudentId(42))));
-  }
-
-  @Test
-  void listStudentsReadsTheRequestedPageOfTheRoll() {
-    service.enrollStudent(readyStudent());
-
-    assertEquals(1, service.listStudents(new Page(2, 5)).size());
-    assertEquals(new Page(2, 5), books.page);
-  }
-
-  @Test
-  void deleteStudentEndsAnEnrolmentOnce() {
-    Student kept = service.enrollStudent(readyStudent());
-
-    service.deleteStudent(kept.id());
-
-    assertEquals(Errors.STUDENT_UNKNOWN, assertThrows(Fault.class, () -> service.readStudent(kept.id())));
-    assertEquals(Errors.STUDENT_UNKNOWN, assertThrows(Fault.class, () -> service.deleteStudent(kept.id())));
-  }
-
-  @Test
-  void createCourseOpensACourseTheCatalogueLists() {
-    Course opened = service.createCourse(new Course(CourseId.UNNUMBERED, new CourseCode("FIS-201"),
-        new FullName("Physics")));
-
-    assertEquals(opened, service.readCourse(opened.id()));
-    assertEquals(2, service.listCourses(new Page(0, 10)).size());
-    assertEquals(10, books.page.size());
-  }
-
-  @Test
-  void createCourseRefusesACourseWithoutCodeOrNameBeforeTheStoreWrites() {
-    assertEquals(Errors.CODE_IS_EMPTY, assertThrows(Fault.class, () -> service.createCourse(
-        new Course(CourseId.UNNUMBERED, new CourseCode(""), new FullName("Physics")))));
-    assertEquals(Errors.NAME_IS_EMPTY, assertThrows(Fault.class, () -> service.createCourse(
-        new Course(CourseId.UNNUMBERED, new CourseCode("FIS-201"), new FullName("")))));
-    assertEquals(1, books.courses.size());
-  }
-
-  @Test
-  void readCourseRefusesACourseThatNeverOpened() {
-    assertEquals(Errors.COURSE_UNKNOWN, assertThrows(Fault.class, () -> service.readCourse(new CourseId(99))));
-  }
+        service.dropStudent(s.id());
+        assertThrows(Fault.class, () -> service.dropStudent(s.id()));
+        assertThrows(Fault.class, () -> service.readStudent(s.id()));
+    }
 }

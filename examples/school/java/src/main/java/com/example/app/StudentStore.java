@@ -3,22 +3,18 @@ package com.example.app;
 import com.example.school.Page;
 import com.example.school.Student;
 import com.example.school.StudentId;
-
 import java.util.List;
 import java.util.Optional;
 
-/**
- * StudentStore Keeps Students wherever Students Live.
- * Absence is an empty Optional or false; only the Store Proves a Rut Taken.
- */
+// StudentStore Declares what the service needs to persist students.
 public interface StudentStore {
-  Student insertStudentRow(Student student);
+    List<Student> selectStudents(Page page);
 
-  Optional<Student> selectStudentRow(StudentId id);
+    Optional<Student> selectStudent(StudentId id);
 
-  boolean updateStudentRow(Student student);
+    Student insertStudent(Student student);
 
-  boolean deleteStudentRow(StudentId id);
+    Optional<Student> updateStudent(StudentId id, Student student);
 
-  List<Student> selectStudentPage(Page page);
+    boolean deleteStudent(StudentId id);
 }

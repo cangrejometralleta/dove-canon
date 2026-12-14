@@ -1,16 +1,11 @@
 package com.example.faults;
 
-/**
- * A Kind Names what Went wrong, in the Business' own Words.
- * It Names no Protocol: app Translates a Kind into a Status.
- */
+// Kind Classifies a controlled failure without naming HTTP status numbers.
 public enum Kind {
-  /** UNEXPECTED is every Failure the Program did not Plan for. */
-  UNEXPECTED,
-  INVALID_INPUT,
-  UNPROVEN_CALLER,
-  MISSING_RECORD,
-  TAKEN_VALUE,
-  UNPROCESSABLE_VALUE,
-  UNAVAILABLE_PROVIDER
+    INVALID,
+    UNAUTHORIZED,
+    NOT_FOUND,
+    CONFLICT,
+    UNPROCESSABLE,
+    UNAVAILABLE
 }

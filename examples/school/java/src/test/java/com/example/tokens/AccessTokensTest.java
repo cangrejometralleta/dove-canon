@@ -4,98 +4,65 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.example.faults.Fault;
-import com.example.faults.Kind;
-
-import java.nio.charset.StandardCharsets;
+import com.example.school.Errors;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
-import java.util.Base64;
-import java.util.Map;
-
 import org.junit.jupiter.api.Test;
 
+// AccessTokensTest Pins the exact spec test vectors and forward deadline comparison.
 class AccessTokensTest {
+    private static final String SPEC_SECRET = "spec-secret";
+    private static final String LIVE_VECTOR =
+            "eyJzdWIiOiJzdHVkZW50LXJlZ2lzdHJ5IiwiZXhwIjo0MTAyNDQ0ODAwfQ.fgl9OtJeU8f90EIkPjELn34yWKjIbn3QcYn5UFoLAyY";
+    private static final String DEAD_VECTOR =
+            "eyJzdWIiOiJzdHVkZW50LXJlZ2lzdHJ5IiwiZXhwIjoxfQ.V8VQ8Ie_fo88z4EBJ0QbtIc5ONTOqQ_-l_WLuhwz5t4";
 
-  /** The Spec's two Tokens, Signed with spec-secret: one Lives until 2100, one Died at exp 1. */
-  private static final String SPEC_LIVING = "eyJzdWIiOiJzdHVkZW50LXJlZ2lzdHJ5IiwiZXhwIjo0MTAyNDQ0ODAwfQ"
-      + ".fgl9OtJeU8f90EIkPjELn34yWKjIbn3QcYn5UFoLAyY";
-  private static final String SPEC_DEAD = "eyJzdWIiOiJzdHVkZW50LXJlZ2lzdHJ5IiwiZXhwIjoxfQ"
-      + ".V8VQ8Ie_fo88z4EBJ0QbtIc5ONTOqQ_-l_WLuhwz5t4";
+    @Test
+    void specVectorsMintAndVerifyIdenticallyAcrossRuntimes() {
+        Clock atStart = Clock.fixed(Instant.ofEpochSecond(4_102_444_200L), ZoneOffset.UTC);
+        AccessTokens mint = new AccessTokens(SPEC_SECRET, 600, atStart);
+        assertEquals(LIVE_VECTOR, mint.issueToken());
+        assertEquals("student-registry", mint.verifyToken(LIVE_VECTOR));
 
-  private static final Instant ISSUED_AT = Instant.ofEpochSecond(1_000_000);
+        Clock atEpochOne = Clock.fixed(Instant.ofEpochSecond(1L), ZoneOffset.UTC);
+        AccessTokens atOne = new AccessTokens(SPEC_SECRET, 600, atEpochOne);
+        assertEquals("student-registry", atOne.verifyToken(DEAD_VECTOR));
 
-  private static AccessTokens clockedAt(String secret, Instant now) {
-    return AccessTokens.buildAccessTokens(secret, 60, Clock.fixed(now, ZoneOffset.UTC));
-  }
-
-  private static String encodeClaims(String json) {
-    return Base64.getUrlEncoder().withoutPadding().encodeToString(json.getBytes(StandardCharsets.UTF_8));
-  }
-
-  @Test
-  void aTokenDiesOnlyAfterItsDeadline() {
-    String token = clockedAt("secret", ISSUED_AT).issueAccessToken("student-registry");
-
-    for (long after : new long[] {0, 59, 60}) {
-      assertEquals("student-registry", clockedAt("secret", ISSUED_AT.plusSeconds(after)).readCaller(token));
+        Clock atEpochTwo = Clock.fixed(Instant.ofEpochSecond(2L), ZoneOffset.UTC);
+        AccessTokens atTwo = new AccessTokens(SPEC_SECRET, 600, atEpochTwo);
+        assertEquals(Errors.TOKEN_IS_INVALID, assertThrows(Fault.class, () -> atTwo.verifyToken(DEAD_VECTOR)));
     }
-    assertEquals("student-registry",
-        clockedAt("secret", ISSUED_AT.plusSeconds(60).plusMillis(999)).readCaller(token));
 
-    assertThrows(Fault.class, () -> clockedAt("secret", ISSUED_AT.plusSeconds(61)).readCaller(token));
-  }
+    @Test
+    void accessTokenDiesOnlyAfterItsDeadline() {
+        Clock mintedAt = Clock.fixed(Instant.ofEpochSecond(1000L), ZoneOffset.UTC);
+        String token = new AccessTokens(SPEC_SECRET, 60, mintedAt).issueToken();
 
-  @Test
-  void aMintedTokenCarriesCompactClaimsInTheSpecsOrder() {
-    String token = clockedAt("secret", ISSUED_AT).issueAccessToken("student-registry");
+        // Still alive at exact deadline and within fractional second (truncated to whole seconds).
+        Clock exactDeadline = Clock.fixed(Instant.ofEpochSecond(1060L, 999_000_000L), ZoneOffset.UTC);
+        assertEquals("student-registry", new AccessTokens(SPEC_SECRET, 60, exactDeadline).verifyToken(token));
 
-    assertEquals(encodeClaims("{\"sub\":\"student-registry\",\"exp\":1000060}"), token.split("\\.")[0]);
-  }
+        // Dead one whole second after deadline.
+        Clock afterDeadline = Clock.fixed(Instant.ofEpochSecond(1061L), ZoneOffset.UTC);
+        assertEquals(
+                Errors.TOKEN_IS_INVALID,
+                assertThrows(Fault.class, () -> new AccessTokens(SPEC_SECRET, 60, afterDeadline).verifyToken(token)));
+    }
 
-  @Test
-  void theSpecsTokensReadTheSameInEveryRuntime() {
-    AccessTokens spec = clockedAt("spec-secret", Instant.parse("2026-10-17T00:00:00Z"));
+    @Test
+    void rejectsTamperedUnsignedEmptySecretAndMissingSubjectTokens() {
+        Clock now = Clock.fixed(Instant.ofEpochSecond(1000L), ZoneOffset.UTC);
+        AccessTokens tokens = new AccessTokens(SPEC_SECRET, 600, now);
 
-    assertEquals("student-registry", spec.readCaller(SPEC_LIVING));
-    assertEquals(AccessTokens.TOKEN_IS_INVALID, assertThrows(Fault.class, () -> spec.readCaller(SPEC_DEAD)));
-  }
+        assertThrows(Fault.class, () -> tokens.verifyToken(LIVE_VECTOR + "x"));
+        assertThrows(Fault.class, () -> tokens.verifyToken("eyJzdWIiOiJzdHVkZW50LXJlZ2lzdHJ5IiwiZXhwIjo0MTAyNDQ0ODAwfQ."));
+        assertThrows(Fault.class, () -> tokens.verifyToken("no-dot"));
+        assertThrows(Fault.class, () -> tokens.verifyToken("a.b.c"));
+        assertThrows(Fault.class, () -> new AccessTokens("wrong-secret", 600, now).verifyToken(LIVE_VECTOR));
 
-  @Test
-  void aTamperedClaimBreaksTheSignature() {
-    String token = clockedAt("secret", ISSUED_AT).issueAccessToken("student-registry");
-    String forged = encodeClaims("{\"sub\":\"admin\",\"exp\":99999999999}") + "." + token.split("\\.")[1];
-
-    assertThrows(Fault.class, () -> clockedAt("secret", ISSUED_AT).readCaller(forged));
-  }
-
-  @Test
-  void anotherSecretAndAnythingUnsignedAreRefused() {
-    String token = clockedAt("secret", ISSUED_AT).issueAccessToken("student-registry");
-    AccessTokens other = clockedAt("another", ISSUED_AT);
-
-    Map.of("another secret", token, "unsigned", token.split("\\.")[0], "empty", "", "just a dot", ".",
-        "not base64", "%%%.%%%", "three parts", token + ".x").forEach((name, candidate) ->
-            assertEquals(AccessTokens.TOKEN_IS_INVALID, assertThrows(Fault.class, () -> other.readCaller(candidate)),
-                name));
-  }
-
-  @Test
-  void aTokenWithNoSubjectIsRefused() {
-    AccessTokens tokens = clockedAt("spec-secret", ISSUED_AT);
-
-    assertThrows(Fault.class, () -> tokens.readCaller(encodeClaims("{\"sub\":\"\",\"exp\":99999999999}") + ".x"));
-  }
-
-  @Test
-  void anEmptySecretSignsNothingAndTrustsNothing() {
-    assertThrows(Fault.class, () -> clockedAt("", ISSUED_AT).issueAccessToken("student-registry"));
-    assertThrows(Fault.class, () -> clockedAt("secret", ISSUED_AT).issueAccessToken(""));
-    assertThrows(Fault.class, () -> clockedAt("", ISSUED_AT).readCaller(SPEC_LIVING));
-  }
-
-  @Test
-  void everyTokenFailureAnswersAsAnUnprovenCaller() {
-    assertEquals(Kind.UNPROVEN_CALLER, AccessTokens.TOKEN_IS_INVALID.kind());
-  }
+        AccessTokens emptySecret = new AccessTokens("", 600, now);
+        assertEquals(Errors.TOKEN_IS_INVALID, assertThrows(Fault.class, emptySecret::issueToken));
+        assertEquals(Errors.TOKEN_IS_INVALID, assertThrows(Fault.class, () -> emptySecret.verifyToken(LIVE_VECTOR)));
+    }
 }

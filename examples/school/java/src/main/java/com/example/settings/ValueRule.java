@@ -1,43 +1,65 @@
 package com.example.settings;
 
-import java.math.BigInteger;
 import java.util.Set;
 
-/** ValueRule Validates one declared Configuration Key, or Says what it Wanted. */
-@FunctionalInterface
-public interface ValueRule {
-  void check(Object value) throws SettingsRefused;
+// ValueRule Validates individual startup values from JSON files and environment variables.
+public final class ValueRule {
+    private ValueRule() {}
 
-  /** checkIntegerRange Keeps JSON Numbers whole and Bounded. */
-  static ValueRule checkIntegerRange(long minimum, long maximum) {
-    return value -> {
-      if (!(value instanceof BigInteger whole)) {
-        throw new SettingsRefused("Must be an Integer");
-      }
-      if (whole.compareTo(BigInteger.valueOf(minimum)) < 0 || whole.compareTo(BigInteger.valueOf(maximum)) > 0) {
-        throw new SettingsRefused("Must be between " + minimum + " and " + maximum);
-      }
-    };
-  }
+    public static int requireJsonInt(String name, Object raw, int min, int max) {
+        if (!(raw instanceof Long value)) {
+            throw new SettingsRefused(name + " must be an integer");
+        }
+        if (value < min || value > max) {
+            throw new SettingsRefused(name + " must be between " + min + " and " + max);
+        }
+        return value.intValue();
+    }
 
-  /** checkTextValue Requires a nonempty String. */
-  static ValueRule checkTextValue() {
-    return value -> {
-      if (!(value instanceof String text)) {
-        throw new SettingsRefused("Must be a String");
-      }
-      if (text.isBlank()) {
-        throw new SettingsRefused("Must not be Empty");
-      }
-    };
-  }
+    public static int requireEnvInt(String name, String raw, int min, int max) {
+        if (raw == null || raw.isEmpty() || !isAsciiDigits(raw)) {
+            throw new SettingsRefused(name + " must be digits only");
+        }
+        long value;
+        try {
+            value = Long.parseLong(raw);
+        } catch (NumberFormatException ex) {
+            throw new SettingsRefused(name + " is out of range", ex);
+        }
+        if (value < min || value > max) {
+            throw new SettingsRefused(name + " must be between " + min + " and " + max);
+        }
+        return (int) value;
+    }
 
-  /** checkOneOf Accepts only the Names it is Given. */
-  static ValueRule checkOneOf(Set<String> names) {
-    return value -> {
-      if (!(value instanceof String text) || !names.contains(text)) {
-        throw new SettingsRefused("Must be one of " + names.stream().sorted().toList());
-      }
-    };
-  }
+    public static String requireJsonString(String name, Object raw) {
+        if (!(raw instanceof String text) || text.isBlank()) {
+            throw new SettingsRefused(name + " must be a nonempty string");
+        }
+        return text;
+    }
+
+    public static String requireEnvString(String name, String raw) {
+        if (raw == null || raw.isBlank()) {
+            throw new SettingsRefused(name + " must be a nonempty string");
+        }
+        return raw;
+    }
+
+    public static String requireAllowed(String name, String value, Set<String> allowed) {
+        if (value == null || !allowed.contains(value)) {
+            throw new SettingsRefused(name + " has unsupported value: " + value);
+        }
+        return value;
+    }
+
+    private static boolean isAsciiDigits(String text) {
+        for (int i = 0; i < text.length(); i++) {
+            char ch = text.charAt(i);
+            if (ch < '0' || ch > '9') {
+                return false;
+            }
+        }
+        return true;
+    }
 }

@@ -15,107 +15,98 @@ import com.example.school.Page;
 import com.example.school.Rut;
 import com.example.school.Student;
 import com.example.school.StudentId;
-
 import java.nio.file.Path;
-import java.sql.SQLException;
 import java.util.List;
-
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+// SchoolStoreTest Verifies Hibernate ORM persistence, binary ordering, 64-bit paging and unique RUTs.
 class SchoolStoreTest {
+    @Test
+    void persistsOrdersPagesAndReopensCoursesAndStudents(@TempDir Path dir) {
+        Path dbBase = dir.resolve("school");
+        Course firstCourse;
+        Student firstStudent;
 
-  @TempDir
-  Path folder;
+        try (SchoolStore store = SchoolStore.openSchoolStore(dbBase)) {
+            Course cLower = store.insertCourse(new Course(CourseId.UNASSIGNED, new CourseCode("a100"), new FullName("Alpha")));
+            Course cUpper = store.insertCourse(new Course(CourseId.UNASSIGNED, new CourseCode("B100"), new FullName("Beta")));
+            Course cDup = store.insertCourse(new Course(CourseId.UNASSIGNED, new CourseCode("B100"), new FullName("Beta 2")));
+            firstCourse = cLower;
 
-  private SchoolStore books;
+            // Binary order: 'B' (66) precedes 'a' (97); ties break by id ascending.
+            List<Course> courses = store.selectCourses(Page.all());
+            assertEquals(List.of(cUpper.id(), cDup.id(), cLower.id()), courses.stream().map(Course::id).toList());
+            assertEquals(List.of(cDup.id()), store.selectCourses(Page.of(1, 1)).stream().map(Course::id).toList());
+            assertTrue(store.selectCourses(Page.of(Integer.MAX_VALUE, 2)).isEmpty());
 
-  @BeforeEach
-  void openTestStore() throws SQLException {
-    books = SchoolStore.openSchoolStore(folder.resolve("school"));
-  }
+            Student sLower = store.insertStudent(
+                    new Student(StudentId.UNASSIGNED, Rut.parse("11111111-1"), new FullName("ada"), 20, firstCourse.id()));
+            Student sUpper1 = store.insertStudent(
+                    new Student(StudentId.UNASSIGNED, Rut.parse("12345678-5"), new FullName("Bruno"), 25, firstCourse.id()));
+            Student sUpper2 = store.insertStudent(
+                    new Student(StudentId.UNASSIGNED, Rut.parse("22222222-2"), new FullName("Bruno"), 30, firstCourse.id()));
+            firstStudent = sLower;
 
-  private static Student studentOf(String rut, String name) {
-    return new Student(StudentId.UNNUMBERED, new Rut(rut), new FullName(name), 20, new CourseId(1));
-  }
+            List<Student> students = store.selectStudents(Page.all());
+            assertEquals(List.of(sUpper1.id(), sUpper2.id(), sLower.id()), students.stream().map(Student::id).toList());
+            assertEquals(List.of(sUpper2.id()), store.selectStudents(Page.of(1, 1)).stream().map(Student::id).toList());
+            assertTrue(store.selectStudents(Page.of(Integer.MAX_VALUE, 2)).isEmpty());
+            assertEquals(3, store.selectStudents(Page.of(0, Long.MAX_VALUE)).size());
 
-  @Test
-  void theUniqueIndexProvesARutIsTaken() {
-    books.insertStudentRow(studentOf("12345678-5", "Ada"));
+            // Updating a student keeping their own RUT succeeds.
+            Student updated = store.updateStudent(
+                            sLower.id(),
+                            new Student(sLower.id(), Rut.parse("11111111-1"), new FullName("Ada Updated"), 21, firstCourse.id()))
+                    .orElseThrow();
+            assertEquals("Ada Updated", updated.name().value());
 
-    assertEquals(Errors.RUT_TAKEN,
-        assertThrows(Fault.class, () -> books.insertStudentRow(studentOf("12345678-5", "Grace"))));
-  }
+            // Non-positive or missing ids return empty/false.
+            assertTrue(store.selectStudent(StudentId.UNHOLDABLE).isEmpty());
+            assertTrue(store.selectCourse(CourseId.UNHOLDABLE).isEmpty());
+            assertTrue(store.updateStudent(new StudentId(999), updated).isEmpty());
+            assertFalse(store.deleteStudent(new StudentId(999)));
+        }
 
-  @Test
-  void aStudentKeepsWhatItWasGivenUntrimmed() {
-    Student kept = books.insertStudentRow(studentOf("12345678-5", " Ada "));
-
-    assertTrue(kept.id().value() > 0);
-    assertEquals(kept, books.selectStudentRow(kept.id()).orElseThrow());
-
-    Student renamed = new Student(kept.id(), kept.rut(), new FullName("Ada Lovelace"), 21, kept.course());
-    assertTrue(books.updateStudentRow(renamed));
-    assertEquals(renamed, books.selectStudentRow(kept.id()).orElseThrow());
-  }
-
-  @Test
-  void theStoreSaysNothingOfWhatItNeverKept() {
-    assertTrue(books.selectStudentRow(new StudentId(9)).isEmpty());
-    assertFalse(books.updateStudentRow(studentOf("12345678-5", "Ada").withId(new StudentId(9))));
-    assertFalse(books.deleteStudentRow(new StudentId(9)));
-    assertTrue(books.selectCourseRow(new CourseId(9)).isEmpty());
-    assertTrue(books.selectStudentRow(new StudentId(Long.MAX_VALUE)).isEmpty());
-  }
-
-  @Test
-  void studentsListByNameInBinaryOrderTiesByIdAndWholeWhenNoWindowIsAsked() {
-    books.insertStudentRow(studentOf("11111111-1", "carla"));
-    books.insertStudentRow(studentOf("22222222-2", "Berta"));
-    books.insertStudentRow(studentOf("12345678-5", "Ana"));
-    books.insertStudentRow(studentOf("10000013-k", "Ana"));
-
-    List<String> whole = books.selectStudentPage(Page.WHOLE_SET).stream().map(s -> s.rut().text()).toList();
-    assertEquals(List.of("12345678-5", "10000013-k", "22222222-2", "11111111-1"), whole);
-
-    List<Student> second = books.selectStudentPage(new Page(1, 3));
-    assertEquals(1, second.size());
-    assertEquals("carla", second.get(0).name().text());
-  }
-
-  @Test
-  void aWindowBeyondTheRollIsEmpty() {
-    books.insertStudentRow(studentOf("11111111-1", "Ana"));
-
-    assertEquals(List.of(), books.selectStudentPage(new Page(Long.MAX_VALUE, 10)));
-    assertEquals(List.of(), books.selectStudentPage(new Page(5, 10)));
-  }
-
-  @Test
-  void coursesListByCodeAndCodesAreNotUnique() {
-    for (String code : List.of("MAT-101", "FIS-201", "ART-100", "ART-100")) {
-      books.insertCourseRow(new Course(CourseId.UNNUMBERED, new CourseCode(code), new FullName("Name")));
+        // Reopen at the same path and confirm rows survived via Hibernate over H2 file storage.
+        try (SchoolStore reopened = SchoolStore.openSchoolStore(dbBase)) {
+            assertEquals("Ada Updated", reopened.selectStudent(firstStudent.id()).orElseThrow().name().value());
+            assertTrue(reopened.deleteStudent(firstStudent.id()));
+            assertFalse(reopened.deleteStudent(firstStudent.id()));
+        }
     }
 
-    List<String> codes = books.selectCoursePage(Page.WHOLE_SET).stream().map(c -> c.code().text()).toList();
-    assertEquals(List.of("ART-100", "ART-100", "FIS-201", "MAT-101"), codes);
-  }
+    @Test
+    void insertStudentRowRefusesADuplicateRut(@TempDir Path dir) {
+        try (SchoolStore store = SchoolStore.openSchoolStore(dir.resolve("dup"))) {
+            Course course = store.insertCourse(new Course(CourseId.UNASSIGNED, new CourseCode("CS101"), new FullName("Algo")));
+            Student first = store.insertStudent(
+                    new Student(StudentId.UNASSIGNED, Rut.parse("11111111-1"), new FullName("Ada"), 20, course.id()));
+            Student second = store.insertStudent(
+                    new Student(StudentId.UNASSIGNED, Rut.parse("12345678-5"), new FullName("Grace"), 22, course.id()));
 
-  @Test
-  void aDeletedStudentIsGoneOnce() {
-    Student kept = books.insertStudentRow(studentOf("12345678-5", "Ada"));
+            Fault duplicateOnInsert = assertThrows(
+                    Fault.class,
+                    () -> store.insertStudent(new Student(
+                            StudentId.UNASSIGNED, Rut.parse("11111111-1"), new FullName("Clone"), 24, course.id())));
+            assertEquals(Errors.RUT_TAKEN, duplicateOnInsert);
 
-    assertTrue(books.deleteStudentRow(kept.id()));
-    assertFalse(books.deleteStudentRow(kept.id()));
-  }
+            Fault duplicateOnUpdate = assertThrows(
+                    Fault.class,
+                    () -> store.updateStudent(
+                            second.id(),
+                            new Student(second.id(), first.rut(), new FullName("Grace"), 22, course.id())));
+            assertEquals(Errors.RUT_TAKEN, duplicateOnUpdate);
+        }
+    }
 
-  @Test
-  void theStoreSurvivesBeingOpenedAgain() throws SQLException {
-    Student kept = books.insertStudentRow(studentOf("12345678-5", "Ada"));
+    @Test
+    void closedSessionFactoryRaisesUncontrolledErrorNeverAFault(@TempDir Path dir) {
+        SchoolStore store = SchoolStore.openSchoolStore(dir.resolve("closed"));
+        store.close();
 
-    SchoolStore reopened = SchoolStore.openSchoolStore(folder.resolve("school"));
-
-    assertEquals(kept, reopened.selectStudentRow(kept.id()).orElseThrow());
-  }
+        IllegalStateException error = assertThrows(
+                IllegalStateException.class, () -> store.selectStudents(Page.all()));
+        assertEquals("store failed", error.getMessage());
+    }
 }

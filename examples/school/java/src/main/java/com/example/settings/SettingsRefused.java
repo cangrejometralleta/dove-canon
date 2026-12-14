@@ -1,9 +1,12 @@
 package com.example.settings;
 
-/** SettingsRefused Stops Startup and Says what Broke. */
-public final class SettingsRefused extends Exception {
+// SettingsRefused Signals that startup configuration failed validation.
+public final class SettingsRefused extends RuntimeException {
+    public SettingsRefused(String message) {
+        super(message);
+    }
 
-  public SettingsRefused(String reason) {
-    super(reason);
-  }
+    public SettingsRefused(String message, Throwable cause) {
+        super(message, cause);
+    }
 }

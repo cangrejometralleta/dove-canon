@@ -1,40 +1,30 @@
 package com.example.app;
 
-import static java.net.HttpURLConnection.HTTP_BAD_REQUEST;
-import static java.net.HttpURLConnection.HTTP_CONFLICT;
-import static java.net.HttpURLConnection.HTTP_INTERNAL_ERROR;
-import static java.net.HttpURLConnection.HTTP_NOT_FOUND;
-import static java.net.HttpURLConnection.HTTP_UNAUTHORIZED;
-import static java.net.HttpURLConnection.HTTP_UNAVAILABLE;
-
-import com.example.faults.Fault;
 import com.example.faults.Kind;
 
-import java.util.Map;
-
-/**
- * Statuses is the one Place that Turns a Failure into a Number.
- * The Core Names the Kind; only the Application Layer Knows the Protocol.
- * Reference: https://www.rfc-editor.org/rfc/rfc9110#section-15
- */
+// Statuses Holds the one table turning a fault Kind into an HTTP status number.
 public final class Statuses {
+    public static final int OK = 200;
+    public static final int CREATED = 201;
+    public static final int NO_CONTENT = 204;
+    public static final int BAD_REQUEST = 400;
+    public static final int UNAUTHORIZED = 401;
+    public static final int NOT_FOUND = 404;
+    public static final int CONFLICT = 409;
+    public static final int UNPROCESSABLE_ENTITY = 422;
+    public static final int INTERNAL_SERVER_ERROR = 500;
+    public static final int SERVICE_UNAVAILABLE = 503;
 
-  /** HTTP_UNPROCESSABLE_CONTENT is the one Status the JDK never Named. */
-  public static final int HTTP_UNPROCESSABLE_CONTENT = 422;
+    private Statuses() {}
 
-  private static final Map<Kind, Integer> FAULT_STATUSES = Map.of(
-      Kind.INVALID_INPUT, HTTP_BAD_REQUEST,
-      Kind.UNPROVEN_CALLER, HTTP_UNAUTHORIZED,
-      Kind.MISSING_RECORD, HTTP_NOT_FOUND,
-      Kind.TAKEN_VALUE, HTTP_CONFLICT,
-      Kind.UNPROCESSABLE_VALUE, HTTP_UNPROCESSABLE_CONTENT,
-      Kind.UNAVAILABLE_PROVIDER, HTTP_UNAVAILABLE);
-
-  private Statuses() {
-  }
-
-  /** readFaultStatus Answers five hundred for a Kind without a Status. */
-  public static int readFaultStatus(Throwable failure) {
-    return FAULT_STATUSES.getOrDefault(Fault.readFaultKind(failure), HTTP_INTERNAL_ERROR);
-  }
+    public static int statusOf(Kind kind) {
+        return switch (kind) {
+            case INVALID -> BAD_REQUEST;
+            case UNAUTHORIZED -> UNAUTHORIZED;
+            case NOT_FOUND -> NOT_FOUND;
+            case CONFLICT -> CONFLICT;
+            case UNPROCESSABLE -> UNPROCESSABLE_ENTITY;
+            case UNAVAILABLE -> SERVICE_UNAVAILABLE;
+        };
+    }
 }

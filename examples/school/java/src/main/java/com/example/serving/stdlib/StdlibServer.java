@@ -1,89 +1,112 @@
 package com.example.serving.stdlib;
 
+import com.example.app.Statuses;
 import com.example.serving.Reading;
-import com.example.serving.Reply;
 import com.example.transport.Libretto;
+import com.example.transport.Response;
 import com.example.transport.Server;
+import com.sun.net.httpserver.Headers;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
-
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.UncheckedIOException;
 import java.net.InetSocketAddress;
-import java.util.HashMap;
+import java.net.URI;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/**
- * StdlibServer Serves a Libretto with the JDK's own HttpServer, and nothing else.
- * Reference: https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpServer.html
- */
+// StdlibServer Mounts a Libretto on the JDK's own com.sun.net.httpserver.HttpServer.
 public final class StdlibServer implements Server {
+    private final int requestedPort;
+    private final Libretto libretto;
+    private HttpServer server;
+    private ExecutorService executor;
 
-  /** NO_BODY Tells the JDK a Reply Carries no Bytes at all. */
-  private static final int NO_BODY = -1;
+    public StdlibServer(int port, Libretto libretto) {
+        this.requestedPort = port;
+        this.libretto = Objects.requireNonNull(libretto, "libretto");
+    }
 
-  /** MAX_SWALLOW_BYTES Bounds what is Read and Dropped past the Body, as Tomcat's own maxSwallowSize does. */
-  private static final long MAX_SWALLOW_BYTES = 2L << 20;
-  private static final int SWALLOW_BUFFER_BYTES = 8 << 10;
+    @Override
+    public String name() {
+        return "stdlib";
+    }
 
-  /** IMMEDIATE_STOP Closes without Waiting for open Exchanges. */
-  private static final int IMMEDIATE_STOP = 0;
-
-  @Override
-  public Running serveRoutes(Libretto libretto, int port) throws IOException {
-    HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
-    server.createContext("/", exchange -> answerExchange(libretto, exchange));
-    server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
-    server.start();
-
-    return new Running() {
-      @Override
-      public int port() {
+    @Override
+    public int port() {
+        if (server == null) {
+            return requestedPort;
+        }
         return server.getAddress().getPort();
-      }
-
-      @Override
-      public void close() {
-        server.stop(IMMEDIATE_STOP);
-      }
-    };
-  }
-
-  /** swallowUnreadBody Drops what the Bound Left, so the Client can Read the Answer before the Socket Closes. */
-  private static void swallowUnreadBody(HttpExchange exchange) throws IOException {
-    InputStream body = exchange.getRequestBody();
-    byte[] buffer = new byte[SWALLOW_BUFFER_BYTES];
-    long dropped = 0;
-    int read;
-    while (dropped < MAX_SWALLOW_BYTES
-        && (read = body.read(buffer, 0, (int) Math.min(buffer.length, MAX_SWALLOW_BYTES - dropped))) >= 0) {
-      dropped += read;
     }
-  }
 
-  private static void answerExchange(Libretto libretto, HttpExchange exchange) throws IOException {
-    try (exchange) {
-      Map<String, String> headers = new HashMap<>();
-      exchange.getRequestHeaders().forEach((name, values) -> headers.put(name, values.get(0)));
-
-      Reply reply = Reading.answerExchange(libretto, exchange.getRequestMethod(),
-          exchange.getRequestURI().getRawPath(), exchange.getRequestURI().getRawQuery(), headers,
-          exchange.getRequestBody());
-      swallowUnreadBody(exchange);
-
-      if (reply.json().isEmpty()) {
-        exchange.sendResponseHeaders(reply.status(), NO_BODY);
-        return;
-      }
-
-      byte[] json = reply.json().get();
-      exchange.getResponseHeaders().set("Content-Type", Reply.JSON_CONTENT_TYPE);
-      exchange.sendResponseHeaders(reply.status(), json.length);
-      try (OutputStream out = exchange.getResponseBody()) {
-        out.write(json);
-      }
+    @Override
+    public void start() {
+        try {
+            server = HttpServer.create(new InetSocketAddress(requestedPort), 0);
+            executor = Executors.newVirtualThreadPerTaskExecutor();
+            server.setExecutor(executor);
+            server.createContext("/", this::handleExchange);
+            server.start();
+        } catch (IOException ex) {
+            throw new UncheckedIOException("failed to start stdlib server", ex);
+        }
     }
-  }
+
+    @Override
+    public void close() {
+        if (server != null) {
+            server.stop(0);
+            server = null;
+        }
+        if (executor != null) {
+            executor.close();
+            executor = null;
+        }
+    }
+
+    private void handleExchange(HttpExchange exchange) throws IOException {
+        try (exchange) {
+            URI uri = exchange.getRequestURI();
+            Reading.BodySlice body = Reading.readBoundedBody(exchange.getRequestBody());
+            Response response = Reading.dispatch(
+                    libretto,
+                    exchange.getRequestMethod(),
+                    uri.getRawPath(),
+                    uri.getRawQuery(),
+                    extractHeaders(exchange.getRequestHeaders()),
+                    body.bytes(),
+                    body.tooLarge());
+            writeResponse(exchange, response);
+        }
+    }
+
+    private static Map<String, String> extractHeaders(Headers raw) {
+        Map<String, String> headers = new LinkedHashMap<>();
+        for (Map.Entry<String, List<String>> entry : raw.entrySet()) {
+            List<String> values = entry.getValue();
+            if (values != null && !values.isEmpty()) {
+                headers.put(entry.getKey(), values.get(0));
+            }
+        }
+        return headers;
+    }
+
+    private static void writeResponse(HttpExchange exchange, Response response) throws IOException {
+        if (response.status() == Statuses.NO_CONTENT) {
+            exchange.sendResponseHeaders(Statuses.NO_CONTENT, -1);
+            return;
+        }
+        byte[] bytes = response.bodyBytes();
+        exchange.getResponseHeaders().set("Content-Type", response.contentType());
+        exchange.sendResponseHeaders(response.status(), bytes.length);
+        try (OutputStream out = exchange.getResponseBody()) {
+            out.write(bytes);
+        }
+    }
 }

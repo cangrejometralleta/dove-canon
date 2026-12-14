@@ -1,14 +1,13 @@
 package com.example.transport;
 
 import java.util.List;
+import java.util.Objects;
 
-/**
- * Libretto is every Route a Service Declares, and the one Answer for a Door it does not Hold.
- * The Unknown Answers before any Guard, because there is no Route to Guard.
- */
-public record Libretto(List<Route> routes, Handler unknown) {
+// Libretto Holds the complete table of routes a serving adapter mounts.
+public record Libretto(List<Route> routes) {
 
-  public Libretto {
-    routes = List.copyOf(routes);
-  }
+    public Libretto {
+        Objects.requireNonNull(routes, "routes");
+        routes = List.copyOf(routes);
+    }
 }

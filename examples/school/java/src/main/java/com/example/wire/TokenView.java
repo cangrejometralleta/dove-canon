@@ -1,5 +1,4 @@
 package com.example.wire;
 
-/** TokenView is what the Door Hands out for a Token. */
-public record TokenView(String token) {
-}
+// TokenView Carries a newly issued bearer token over the wire.
+public record TokenView(String token) {}
