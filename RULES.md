@@ -33,6 +33,7 @@
 - [Failures](rules/failures.md) — the failure Carries its answer. *(Provisional)*
 - [Tests](rules/tests.md) — spell the Expectation, then mutate. *(Provisional)*
 - [Cat and Mouse](rules/cat-and-mouse.md) — opposing Roles build and break against one Contract.
+- [Security](rules/security.md) — prevent injection, scope Access, and check silent OWASP flaws. *(Provisional)*
 - [Experiments](rules/experiments.md) — measure against a Blank that must hold still. *(Provisional)*
 - [Vendor Integration](rules/vendor-integration.md) — one source, links and small Adapters.
 - [Unbrand](rules/unbrand.md) — the Work Signs nothing. *(Provisional)*

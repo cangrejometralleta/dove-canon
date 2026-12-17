@@ -130,6 +130,14 @@ Three Groups. The Line, the Boundary, the Project.
     escalate any Dispute or relaxed Guarantee to the `Person`, and hold the
     frozen Contract through the Cycle.
 
+17. **Security** — Design against OWASP and Injection before `qa` probes:
+    use parameterized queries (no raw SQL/command concatenation), escape
+    external queries and rendered HTML/JS, block SSRF by reading stored IDs
+    instead of caller URLs, validate path IDs before storage calls, separate
+    system prompts from untrusted text when calling LLMs, scope auth per
+    caller role when not strictly a private BFF channel, and bound body
+    sizes and timeouts (see [Security](../../../rules/security.md)).
+
 **Anti-patterns to flag** — more than three responsibilities in one
 unit; a name with no verb; a function with no clear return.
 

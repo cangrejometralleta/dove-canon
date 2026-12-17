@@ -41,7 +41,14 @@ without trusting internal mocks or code assumptions.
    - seeded random mutations across body, query, and webhook routes.
    **Invariant** — no malformed or out-of-range input may trigger a `5xx`
    or break the declared `Error` envelope.
-5. **Production Safety** — against live environments, never place real orders,
+5. **Security and OWASP Checks** — go beyond `5xx` fuzzing with safe checks for silent risks:
+   - auth surface and object scoping (missing/malformed tokens, shared-token BOLA/IDOR risk,
+     admin routes sharing caller tokens, constant-time/header quirks);
+   - injection reflection & headers (`Content-Type`, `X-Content-Type-Options`, CORS, unescaped
+     HTML/script reflection, SQL/regex/path errors leaked in responses);
+   - SSRF & abuse bounds (caller URL fields refused, oversized bodies bounded, webhook HMAC edge cases);
+   - prompt injection probes when endpoints pass untrusted text to an LLM.
+6. **Production Safety** — against live environments, never place real orders,
    trigger real payments, or mutate external third-party state; test rejection
    edges (`400`, `401`, `409`) instead of destructive writes.
 
