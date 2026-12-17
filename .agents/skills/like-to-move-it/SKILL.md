@@ -115,7 +115,9 @@ Three Groups. The Line, the Boundary, the Project.
     Refuses to build what does not pass; run refuses to start what
     will fail at startup; run reads `.env` when present. One function
     per step, named by what it Checks, with the calls at the bottom
-    one per line.
+    one per line. Windows `.cmd` Shims (root and Subdirectories) only call
+    one shared Helper (`run-bash.cmd`) with `%*` and Return `!errorlevel!`;
+    the Helper captures `%~dp0` before `shift` and Pins `CLOUDSDK_PYTHON`.
 
 15. **Vendor Integration** — Keep shared Instructions in one source.
     Use relative Links for supported vendor entrances and small adapters

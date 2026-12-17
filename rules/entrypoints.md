@@ -51,6 +51,14 @@ exit /b %errorlevel%
 
 - The Shim Propagates the exit Code.  
   Without it, a Windows CI passes Always.
+- Inside parenthesized `if (...)` Blocks in Batch, use `!errorlevel!` with `setlocal enabledelayedexpansion`.  
+  Plain `%errorlevel%` Expands at parse time and Hides wrapped failures.
+- Capture `%~dp0` before `shift` in Batch Helpers (`for %%I in ("%~dp0.") do set "DIR=%%~fI"`), or use `shift /1`.  
+  Plain `shift` Overwrites `%0` with `%1` and Breaks subdirectory shims (`backend/build.sh`).
+- Normalize `\` to `/` before passing subdirectory Scripts to WSL (`%SCRIPT:\=/%`).
+- Never Forward flags through `%2..%9` in Batch Helpers: `cmd.exe` Splits `--flag=value` at `=` and Drops tokens past `%9`.
+- Shield POSIX tools launched from Git bash (`gcloud`) from Store python aliases by setting `CLOUDSDK_PYTHON` in the helper when unset; probe `.venv/Scripts/python.exe` and `python` when `python3` is missing or an alias.
+- Strip `\r` in format checks (`gofmt -l`) running on CRLF checkouts, or Pin source line endings beside `.cmd` and `.sh` in `.gitattributes`.
 - The Shim Resolves against itself with `%~dp0`, never the current directory.
 - The line Endings Live in `.gitattributes`, not in each machine's editor.
 
