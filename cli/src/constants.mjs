@@ -6,7 +6,7 @@ export const CANON_REPO_URL =
   'https://github.com/cangrejometralleta/dove-canon.git';
 export const VENDOR_REL_DIR = 'vendor/dove-canon';
 export const MINI_SKILL_NAME = 'cadencia-dove-mini';
-export const DOVE_SIGNATURE = 'Low, slow, and here to help.';
+export const DOVE_SIGNATURE = 'Dove CLI';
 
 /**
  * Supported agent client configurations for full Canon symlinks and mini skill copies.

@@ -3,7 +3,6 @@ import { DOVE_SIGNATURE } from './constants.mjs';
 import { padVisible, renderBox, stripAnsi } from './theme.mjs';
 
 const MONO_TRIM_SPACES = 9;
-const WIDE_TERMINAL_MIN = 88;
 const COMPACT_TERMINAL_MIN = 68;
 
 function trimUniformLeft(lines, count) {
@@ -56,7 +55,7 @@ function renderPlainBanner(version, subtitle) {
     '   \\',
     '    \\',
   ];
-  const art = trimUniformLeft(DOVE_ART.big.mono, 4);
+  const art = trimUniformLeft(DOVE_ART.medium.mono, 7);
   const label = `DOVE v${version} — ${subtitle || 'Harness for Person & Agent'}`;
   return [...bubble, ...art, '', label].join('\n');
 }
@@ -77,11 +76,6 @@ export function renderDoveBanner({
   const cardText = renderBox(buildInfoCardLines(version, subtitle, theme), theme, {
     minWidth: 30,
   });
-
-  if (theme.colorMode === 'truecolor' && columns >= WIDE_TERMINAL_MIN) {
-    const art = trimUniformLeft(DOVE_ART.big.block, 8);
-    return renderSideBySide(art, cardText, theme);
-  }
 
   if (theme.colorMode === 'truecolor' && columns >= COMPACT_TERMINAL_MIN) {
     const art = trimUniformLeft(DOVE_ART.medium.block, 5);

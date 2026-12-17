@@ -76,7 +76,7 @@ describe('Dove banner and theme', () => {
       columns: 100,
     });
     assert.equal(out, stripAnsi(out));
-    assert.match(out, /< Low, slow, and here to help\. >/);
+    assert.match(out, /< Dove CLI >/);
     assert.match(out, /DOVE v0\.1\.0/);
   });
 
@@ -90,7 +90,7 @@ describe('Dove banner and theme', () => {
     assert.match(out, /╭─/);
     assert.match(out, /DOVE/);
     assert.match(out, /@joacorandom\/dove/);
-    assert.match(out, /Low, slow, and here to help\./);
+    assert.match(out, /Dove CLI/);
     assert.match(out, /\x1b\[38;2;/);
   });
 });
@@ -196,7 +196,7 @@ describe('CLI command runner', () => {
       0
     );
     assert.match(helpOut.read(), /dove init/);
-    assert.match(helpOut.read(), /Low, slow, and here to help\./);
+    assert.match(helpOut.read(), /Dove CLI/);
 
     const skillsOut = makeMemoryStream();
     assert.equal(
