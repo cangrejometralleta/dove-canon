@@ -414,7 +414,8 @@ Cada skill es una operación, y su archivo enlazado guarda los detalles.
 | Una edición o decisión durable; `save progress`, `record where we are`, `guarda el progreso` o `anota dónde vamos` | [remember-the-day](.agents/skills/remember-the-day/SKILL.md) | Guarda el hilo en `.handoff.md` durante el trabajo. |
 | `til`, `TIL`, `what did we learn today?`, `what did we figure out?` o pedir un resumen de la sesión | [til](.agents/skills/til/SKILL.md) | Resume la sesión desde el último recap TIL o YoYoYo, en tres actos breves. |
 | `move this thread to another repo` o `carry this work over` | [bye-bye-bye](.agents/skills/bye-bye-bye/references/transfer.md) | Entrega un `.handoff.md` listo para copiar; no hace falta la ruta de destino. |
-| Cambia el código o un requisito cambia la forma de una app | [like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) | Aplica las Rules de código y lee el flujo de diseño si el requisito cambia la forma de la app. |
+| Cambia el código o un requisito cambia la forma de una app | [like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) | Aplica las Rules de código (`dev`) y lee el flujo de diseño si el requisito cambia la forma de la app. |
+| `qa`, probar una API contra su Spec o correr smoke y fuzzy testing | [cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) | Verifica un contrato o Spec OpenAPI desde fuera (ciclo `qa` + `dev`) con IDs encadenados, fuzzing con semilla y preguntas en lenguaje llano. |
 | `I'm stuck`, `what's blocking us?`, `how do we get unstuck?`, `this isn't working`, `estoy atascado`, `no avanzamos` o razonamiento repetido | [say-no-go](.agents/skills/say-no-go/SKILL.md) | Detiene el trabajo bloqueado o los ciclos repetidos, nombra lo que falta y para sin agregar un «pero». |
 | Un cambio empieza a crecer | [2-become-1](.agents/skills/2-become-1/SKILL.md) | Revisa si una sola intención aún sostiene el cambio. |
 | Pedir las stories pendientes | [long-story-short](.agents/skills/long-story-short/SKILL.md) | Ordena las stories por lo que esperan y destila la que elijas. |
@@ -425,7 +426,8 @@ Cada skill es una operación, y su archivo enlazado guarda los detalles.
 
 Las skills de apoyo dan forma al trabajo mientras ocurre:
 [cadencia-dove](.agents/skills/cadencia-dove/SKILL.md) para conversar,
-[like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) para código y diseño guiado por requisitos,
+[like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) para código (`dev`) y diseño guiado por requisitos,
+[cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) para QA de contrato y fuzzing,
 [de-la-case](.agents/skills/de-la-case/SKILL.md) para nombres y prosa.
 
 El [Diagrama de Sesión](patterns/the-lever-and-the-tape.md) conecta estas

@@ -119,8 +119,9 @@ Three Groups. The Line, the Boundary, the Project.
 
 16. **Cat and Mouse** — With an explicit Spec or Contract, split Verification
     across opposing Roles: `dev` writes unit Tests and Surfaces ambiguities
-    instead of guessing; `qa` tests from the Contract outside with smoke
-    Checks and plain-language Questions. Clarify Ambiguities together,
+    instead of guessing; `qa` (see [Cat and Mouse](../cat-and-mouse/SKILL.md))
+    tests from the Contract outside with smoke Checks, chained IDs, seeded
+    fuzzy testing, and plain-language Questions. Clarify Ambiguities together,
     escalate any Dispute or relaxed Guarantee to the `Person`, and hold the
     frozen Contract through the Cycle.
 

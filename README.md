@@ -404,7 +404,8 @@ Each skill is one operation, and its linked file holds the details.
 | A durable edit, decision or validation; `save progress`, `record where we are`, `guarda el progreso` or `anota dónde vamos` | [remember-the-day](.agents/skills/remember-the-day/SKILL.md) | Saves the thread in `.handoff.md` during work. |
 | `til`, `TIL`, `what did we learn today?`, `what did we figure out?` or ask for a session recap | [til](.agents/skills/til/SKILL.md) | Recaps the session since the latest TIL or YoYoYo recap in three short acts. |
 | `move this thread to another repo` or `carry this work over` | [bye-bye-bye](.agents/skills/bye-bye-bye/references/transfer.md) | Returns a copy-ready `.handoff.md`; no destination path is needed. |
-| Code changes or a requirement changes an app's shape | [like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) | Applies code Rules and reads its design Workflow when a requirement changes the app's shape. |
+| Code changes or a requirement changes an app's shape | [like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) | Applies code Rules (`dev`) and reads its design Workflow when a requirement changes the app's shape. |
+| `qa`, test an API against its Spec, or run black-box smoke and fuzzy checks | [cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) | Verifies a Spec or OpenAPI contract from outside (`qa` + `dev` loop) with chained IDs, seeded fuzzing, and plain-language questions. |
 | `I'm stuck`, `what's blocking us?`, `how do we get unstuck?`, `this isn't working`, `estoy atascado`, `no avanzamos` or reasoning repeats | [say-no-go](.agents/skills/say-no-go/SKILL.md) | Stops blocked work or repeated cycles, names what is missing and stops without adding a fallback. |
 | A change starts growing | [2-become-1](.agents/skills/2-become-1/SKILL.md) | Checks whether one intent still holds the change. |
 | Ask for pending stories | [long-story-short](.agents/skills/long-story-short/SKILL.md) | Sorts stories by what they wait on and distills the one you pick. |
@@ -415,7 +416,8 @@ Each skill is one operation, and its linked file holds the details.
 
 Supporting skills shape the work as it happens:
 [cadencia-dove](.agents/skills/cadencia-dove/SKILL.md) for conversation,
-[like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) for code and requirement-led design,
+[like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) for code (`dev`) and requirement-led design,
+[cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) for contract QA and fuzzing,
 [de-la-case](.agents/skills/de-la-case/SKILL.md) for names and prose.
 
 The [Session Diagram](patterns/the-lever-and-the-tape.md) connects these

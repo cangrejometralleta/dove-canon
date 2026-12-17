@@ -9,9 +9,12 @@ when one Builds and another tries to Break what was built.
   surfaces ambiguous Requirements to the context holder instead of guessing silently,
   and writes unit Tests inside the code.
 - The Challenger (`qa`) works from the Spec or Contract outside the code
-  to build smoke and integration Tests (see [Tests](tests.md)),
+  to build smoke, chained-ID, and seeded fuzzy Tests (see [Tests](tests.md)),
   running proactive Checks and plain-language Questions
   until nothing hand-wavy survives in the Builder's explanation.
+- Live Checks against production avoid destructive external mutations
+  (real orders, payments, or third-party writes) while still testing
+  rejection edges (`400`, `401`, `409`) and `5xx`-free error envelopes.
 - Fair Rules hold both Sides honest:
   the Builder hides no failure behind a flattering Test,
   and the Challenger pads no count with invented Noise.

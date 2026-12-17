@@ -29,6 +29,9 @@ if reply.Status != status {
   A unique index is One. A clock is another.
 - The Fake obeys the same Rules as the Store.  
   A fake that accepts what the store refuses Hides the case.
+- Pair contract smoke Checks with seeded fuzzy Inputs against
+  boundaries, malformed payloads, and metacharacters; no invalid
+  input may answer with a server error or drop the error Envelope.
 
 Count the Declarations, then count the tests that reach them.  
 The two Numbers Match, or the gap has a name.
