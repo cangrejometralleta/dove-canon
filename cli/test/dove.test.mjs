@@ -127,11 +127,11 @@ describe('Canon inspection and installation', () => {
     const claudeSkills = results.find((item) => item.path === '.claude/skills');
     assert.equal(claudeSkills.status, 'applied');
     assert.equal(
-      fs.readlinkSync(path.join(dir, '.claude', 'skills')),
+      fs.readlinkSync(path.join(dir, '.claude', 'skills')).replaceAll('\\', '/'),
       '../vendor/dove-canon/.agents/skills'
     );
     assert.equal(
-      fs.readlinkSync(path.join(dir, '.codex', 'agents')),
+      fs.readlinkSync(path.join(dir, '.codex', 'agents')).replaceAll('\\', '/'),
       '../vendor/dove-canon/.agents/agents'
     );
   });
