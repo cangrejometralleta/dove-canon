@@ -57,13 +57,17 @@ Three Groups. The Line, the Boundary, the Project.
 6. **Providers** — Any Interface to something outside the core is
    named after the business need it fills, never the vendor behind it:
    `StudentStore`, not `GormRepository`. A port must never Leak a
-   vendor type, error, or import outside its own file.
+   vendor type, error, or import outside its own file. Prefer a provider's
+   native query options (prefix, anchor, ranking) over broad fetches plus
+   double filtering; escape user input and map empty `404` answers cleanly.
 
 7. **Layers** — The Core names no vendor and no Socket. Let the
    compiler hold the Boundary: a package the core cannot import beats
    a rule the core agrees to follow. The shapes the layers speak in
    Import nothing. Two places Hold every vendor: the store and the
-   server.
+   server. Separate pure domain ports and shapes from external client
+   packages, keep HTTP handlers free of store adapter imports, and fold
+   single-caller glue packages into the layer that owns them.
 
 8. **Shapes** — The Entity is never the DTO. Three shapes Carry one
    record: the wire (untrusted, weak types), the business (trusted,
@@ -104,7 +108,8 @@ Three Groups. The Line, the Boundary, the Project.
     under test. A test that computes what it checks Agrees with itself
     and proves nothing. Prove it by Mutation: break the declaration
     and watch the test fail. A test name is a Use Case, not a method
-    name. Arrive the Way a caller arrives.
+    name. Arrive the Way a caller arrives. Keep individual item indexing
+    tested apart from full-query caching on partial failures.
 
 14. **Scripts** — Every Program Answers `build.sh` and `run.sh`. Build
     Refuses to build what does not pass; run refuses to start what
