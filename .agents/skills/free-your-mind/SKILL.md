@@ -14,11 +14,16 @@ The saving Comes from what the client never reads.
 
 Ask before changing anything on the machine.
 
-- Chrome 144+, signed in to Gemini, with remote debugging Enabled
-  at `chrome://inspect/#remote-debugging`.
-- `npm install -g chrome-devtools-mcp@1.17.0`.
-- Chrome asks the person to Allow each connection.
-  That connection Sees the whole browser profile, not only Gemini.
+- Chrome signed in to Gemini, with the
+  [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm)
+  Installed. No remote debugging is needed.
+- `npm install -g @playwright/cli@0.1.27`.
+- The person Approves each connection in the page the extension opens.
+  `PLAYWRIGHT_MCP_EXTENSION_TOKEN` can Skip that step; the person sets it
+  in their environment, never in the chat.
+  `PLAYWRIGHT_MCP_PROFILE_DIR_NAME` picks a profile other than the default.
+- The extension Controls the browser through its debugger, with the
+  person's sessions. The script Acts only on the tab it marks.
 
 ## Run
 
@@ -52,6 +57,7 @@ Tell the person the cause and stop.
 Do not retry, and do not solve the task yourself without asking:
 that spends what they meant to save.
 A blocked run leaves the Gemini tab open.
+If it reports another open session: `playwright-cli -s=free-your-mind detach`.
 
 ## Returns
 

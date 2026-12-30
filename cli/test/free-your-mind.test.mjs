@@ -160,7 +160,7 @@ describe('free-your-mind relay', () => {
     const { repo, code, output } = await runFake(model);
     assert.equal(code, 0);
     assert.equal(fs.readFileSync(path.join(repo, 'a.js'), 'utf8'), 'fresh-content\n');
-    for (const expected of ['enviado', 'listo', 'archivos: a.js, b.js', 'tests: no corrieron', 'nuevo: b.js']) {
+    for (const expected of ['conectando', 'enviado', 'listo', 'archivos: a.js, b.js', 'tests: no corrieron', 'nuevo: b.js']) {
       assert.ok(output.includes(expected), expected);
     }
     assert.doesNotMatch(output, /fresh-content|old-secret-content/);
@@ -203,58 +203,87 @@ describe('free-your-mind relay', () => {
   });
 });
 
-const OWN_TAB = [{ id: 1, url: 'https://gemini.google.com/app/old-chat' }, { id: 3, url: 'https://gemini.google.com/app', selected: true }];
-
-function makeFakeTool({ status = 'chrome-devtools-mcp daemon is not running.', pages = [], tabs = OWN_TAB } = {}) {
+function makeFakeTool({ sessions = '  (no browsers)', pages = [], url = 'https://gemini.google.com/app' } = {}) {
   const commands = [];
+  const scripts = [];
   const runTool = (args) => {
-    commands.push(args[0]);
-    if (args[0] === 'status') return status;
-    if (args[0] === 'new_page') {
-      return JSON.stringify({ pages: tabs });
-    }
-    if (args[0] === 'evaluate_script') {
-      fs.writeFileSync(args[args.indexOf('--filePath') + 1], JSON.stringify(pages.shift()));
-    }
-    return '';
+    const [command, ...rest] = args.filter((arg) => !arg.startsWith('-s='));
+    commands.push(command);
+    if (command === 'list') return sessions;
+    if (command !== 'run-code') return '';
+    const code = fs.readFileSync(rest[rest.indexOf('--filename') + 1], 'utf8');
+    scripts.push(code);
+    if (code.includes('page.url()')) return JSON.stringify(url);
+    if (code.includes('.close()')) return '';
+    return JSON.stringify(pages.shift());
   };
-  return { commands, runTool };
+  return { commands, scripts, runTool };
 }
 
+function openFakeModel(options, workDir = makeTempDir()) {
+  const tool = makeFakeTool(options);
+  return { ...tool, model: createGeminiModel({ runTool: tool.runTool, workDir }), workDir };
+}
+
+const makeTab = (marker) => ({
+  closed: false,
+  async evaluate(fn, arg) {
+    const window = { __freeYourMind: marker };
+    return Function('window', 'arg', `return (${fn})(arg)`)(window, arg);
+  },
+  async close() {
+    this.closed = true;
+  },
+});
+
 describe('free-your-mind Gemini adapter', () => {
-  it('refuses to share a running browser daemon', () => {
-    const { commands, runTool } = makeFakeTool({ status: 'running' });
-    const model = createGeminiModel({ runTool, workDir: makeTempDir() });
+  it('refuses to share a browser session that is already open', () => {
+    const { commands, model } = openFakeModel({ sessions: '- free-your-mind:\n  - status: open' });
     assert.throws(() => model.openThread(), /otra sesión/);
     model.closeThread({ keepTab: true });
-    assert.deepEqual(commands, ['status']);
+    assert.deepEqual(commands, ['list']);
   });
 
-  it('stops before sending when the page is not usable', () => {
-    const { commands, runTool } = makeFakeTool({ pages: [{ err: 'hay un borrador' }] });
-    const model = createGeminiModel({ runTool, workDir: makeTempDir() });
+  it('stops before sending when the page is not usable, leaving the tab', () => {
+    const { commands, scripts, model } = openFakeModel({ pages: [{ err: 'hay un borrador' }] });
     model.openThread();
     assert.throws(() => model.askModel('p', 'b'), /borrador/);
     model.closeThread({ keepTab: true });
-    assert.ok(commands.includes('stop'));
-    assert.ok(!commands.includes('close_page'));
+    assert.equal(commands.at(-1), 'detach');
+    assert.ok(!scripts.some((code) => code.includes('.close()')));
   });
 
-  it('returns the reply blocks once they stop changing, and cleans up', () => {
+  it('returns the reply once it stops changing, and leaves no files behind', () => {
     const done = { busy: false, text: 'answer', blocks: ['FILE: a\n1\nEND: a'] };
-    const { commands, runTool } = makeFakeTool({ pages: [{ count: 0, left: 0 }, done, done, done] });
-    const workDir = makeTempDir();
-    const model = createGeminiModel({ runTool, workDir });
+    const { commands, model, workDir } = openFakeModel({ pages: [{ count: 0, left: 0 }, done, done, done] });
     model.openThread();
+    fs.mkdirSync(path.join(workDir, '.playwright-cli'));
     assert.deepEqual(model.askModel('p', 'b').blocks, ['FILE: a\n1\nEND: a']);
     model.closeThread({ keepTab: false });
-    assert.deepEqual(commands.slice(-2), ['close_page', 'stop']);
+    assert.deepEqual(commands.slice(0, 3), ['list', 'attach', 'tab-new']);
+    assert.equal(commands.at(-1), 'detach');
     assert.deepEqual(fs.readdirSync(workDir), []);
   });
 
+  it('closes only the tab it marked', async () => {
+    const { scripts, model } = openFakeModel();
+    model.openThread();
+    model.closeThread({ keepTab: false });
+    const marker = scripts[0].match(/"(fym-[^"]+)"/)[1];
+    const [mine, theirs] = [makeTab(marker), makeTab(undefined)];
+    await eval(`(${scripts.at(-1)})`)({ context: () => ({ pages: () => [theirs, mine] }) });
+    assert.deepEqual([mine.closed, theirs.closed], [true, false]);
+  });
+
+  it('never drives a tab that is not a new chat', () => {
+    const { scripts, model } = openFakeModel({ url: 'https://accounts.google.com/signin' });
+    assert.throws(() => model.openThread(), /no se abrió/);
+    model.closeThread({ keepTab: true });
+    assert.equal(scripts.length, 1);
+  });
+
   it('fails when the prompt stays in the box', () => {
-    const { runTool } = makeFakeTool({ pages: [{ count: 0, left: 5 }] });
-    const model = createGeminiModel({ runTool, workDir: makeTempDir() });
+    const { model } = openFakeModel({ pages: [{ count: 0, left: 5 }] });
     model.openThread();
     assert.throws(() => model.askModel('p', null), /no se envió/);
   });
@@ -320,15 +349,4 @@ describe('free-your-mind review fixes', () => {
     assert.equal(model.calls.asks[0].bundle, null);
   });
 
-  it('never drives a tab it did not open', () => {
-    const redirected = [
-      { id: 1, url: 'https://gemini.google.com/app/persons-chat' },
-      { id: 2, url: 'https://accounts.google.com/signin', selected: true },
-    ];
-    const { commands, runTool } = makeFakeTool({ tabs: redirected });
-    const model = createGeminiModel({ runTool, workDir: makeTempDir() });
-    assert.throws(() => model.openThread(), /no se abrió/);
-    model.closeThread({ keepTab: false });
-    assert.ok(!commands.includes('close_page') && !commands.includes('evaluate_script'));
-  });
 });

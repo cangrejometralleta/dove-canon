@@ -1,11 +1,15 @@
 // The only file that knows about Gemini and the browser.
-// Contract: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md
+// Contract: https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/references/session-management.md
 import { execSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const TOOL_VERSION = '1.17.0';
+const TOOL_VERSION = '0.1.27';
+const SESSION = 'free-your-mind';
+const APPROVAL_TIMEOUT_MS = 2 * 60 * 1000;
+const CALL_TIMEOUT_MS = 3 * 60 * 1000;
+const IDLE_DETACH_MS = 30 * 60 * 1000;
 const THREAD_URL = 'https://gemini.google.com/app';
 const REPLY_TIMEOUT_MS = 5 * 60 * 1000;
 const STABLE_READS = 2;
@@ -66,64 +70,95 @@ function writeReadScript(count) {
   }`;
 }
 
+// Every step after opening runs on the tab carrying this run's marker, never on another.
+function writeOwnTabScript(marker, action) {
+  return `async (page) => {
+    for (const tab of page.context().pages()) {
+      const mine = await tab.evaluate((expected) => window.__freeYourMind === expected, ${JSON.stringify(marker)}).catch(() => false);
+      if (mine) return ${action};
+    }
+    throw new Error('la pestaña propia ya no está');
+  }`;
+}
+
+function writeMarkScript(marker) {
+  return `async (page) => {
+    await page.evaluate((mine) => { window.__freeYourMind = mine; }, ${JSON.stringify(marker)});
+    return page.url();
+  }`;
+}
+
 function locateInstalledTool() {
-  const hint = `instala: npm install -g chrome-devtools-mcp@${TOOL_VERSION}`;
+  const hint = `instala: npm install -g @playwright/cli@${TOOL_VERSION}`;
   let folder;
   let manifest;
   try {
-    folder = path.join(execSync('npm root -g', { encoding: 'utf8' }).trim(), 'chrome-devtools-mcp');
+    folder = path.join(execSync('npm root -g', { encoding: 'utf8' }).trim(), '@playwright', 'cli');
     manifest = JSON.parse(fs.readFileSync(path.join(folder, 'package.json'), 'utf8'));
   } catch {
     throw new Error(hint);
   }
   if (manifest.version !== TOOL_VERSION) throw new Error(hint);
-  return path.join(folder, manifest.bin['chrome-devtools']);
+  return path.join(folder, manifest.bin['playwright-cli']);
 }
 
-function createToolRunner() {
+function createToolRunner(workDir) {
   let entry;
   return (args) => {
     entry ??= locateInstalledTool();
+    const approving = args.includes('attach');
     const run = spawnSync(process.execPath, [entry, ...args], {
+      cwd: workDir,
       encoding: 'utf8',
-      env: { ...process.env, CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS: '1' },
+      timeout: approving ? APPROVAL_TIMEOUT_MS : CALL_TIMEOUT_MS,
+      maxBuffer: 32 * 1024 * 1024,
     });
-    if (run.status !== 0) throw new Error(`navegador: ${`${run.stderr}${run.stdout}`.trim().slice(-300)}`);
+    if (approving && run.error?.code === 'ETIMEDOUT') throw new Error('no se aprobó la conexión a tiempo');
+    if (run.status !== 0 || run.stdout.startsWith('### Error')) {
+      throw new Error(`navegador: ${`${run.stderr}${run.stdout}`.trim().slice(-300)}`);
+    }
     return run.stdout;
   };
 }
 
-export function createGeminiModel({ runTool = createToolRunner(), workDir = path.join(os.homedir(), '.free-your-mind') } = {}) {
+export function createGeminiModel({ runTool, workDir = path.join(os.homedir(), '.free-your-mind') } = {}) {
+  const run = runTool ?? createToolRunner(workDir);
+  const marker = `fym-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const session = `-s=${SESSION}`;
   let runDir;
-  let pageId;
-  let started = false;
+  let attached = false;
+  let marked = false;
   let calls = 0;
 
-  function evaluateInPage(source) {
+  function runInBrowser(source) {
     calls += 1;
     const script = path.join(runDir, `call-${calls}.js`);
-    const result = path.join(runDir, `call-${calls}.json`);
     fs.writeFileSync(script, source);
-    runTool(['evaluate_script', '--sourcePath', script, '--pageId', String(pageId), '--filePath', result, '--output-format=json']);
-    if (!fs.existsSync(result)) throw new Error('la página no respondió');
-    return JSON.parse(fs.readFileSync(result, 'utf8'));
+    const output = run([session, 'run-code', '--filename', script, '--raw']).trim();
+    return output ? JSON.parse(output) : undefined;
+  }
+
+  function evaluateInPage(source) {
+    const result = runInBrowser(writeOwnTabScript(marker, `tab.evaluate(${source})`));
+    if (result === undefined) throw new Error('la página no respondió');
+    return result;
   }
 
   return {
     openThread() {
-      if (!runTool(['status']).includes('daemon is not running')) {
-        throw new Error('hay otra sesión de chrome-devtools abierta; ciérrala con: chrome-devtools stop');
-      }
       fs.mkdirSync(workDir, { recursive: true });
+      if (run(['list']).includes(`- ${SESSION}:`)) {
+        throw new Error(`hay otra sesión abierta; ciérrala con: playwright-cli -s=${SESSION} detach`);
+      }
       runDir = fs.mkdtempSync(path.join(workDir, 'run-'));
-      started = true;
-      runTool(['start', '--autoConnect', '--performanceCrux=false', '--usageStatistics=false', `--workspace=${workDir}`, '--idleTimeout=30m']);
-      const opened = JSON.parse(runTool(['new_page', THREAD_URL, '--output-format=json', '--rpc-timeout=150s']));
-      const tab = opened.pages.find((page) => page.selected);
-      if (!tab || tab.url.split(/[?#]/)[0] !== THREAD_URL) {
+      run(['attach', '--extension=chrome', `--session=${SESSION}`, `--idle-timeout=${IDLE_DETACH_MS}`]);
+      attached = true;
+      run([session, 'tab-new', THREAD_URL]);
+      const url = String(runInBrowser(writeMarkScript(marker)));
+      if (url.split(/[?#]/)[0] !== THREAD_URL) {
         throw new Error('no se abrió un chat nuevo de Gemini (¿falta iniciar sesión?)');
       }
-      pageId = tab.id;
+      marked = true;
     },
 
     askModel(prompt, bundle) {
@@ -143,13 +178,17 @@ export function createGeminiModel({ runTool = createToolRunner(), workDir = path
     },
 
     closeThread({ keepTab }) {
-      if (!started) return;
-      started = false;
       try {
-        if (!keepTab && pageId !== undefined) runTool(['close_page', String(pageId)]);
+        if (attached && marked && !keepTab) runInBrowser(writeOwnTabScript(marker, 'tab.close()'));
       } finally {
-        fs.rmSync(runDir, { recursive: true, force: true });
-        runTool(['stop']);
+        try {
+          if (attached) run([session, 'detach']);
+        } finally {
+          attached = false;
+          if (runDir) fs.rmSync(runDir, { recursive: true, force: true });
+          // Snapshots the tool leaves behind hold page content.
+          if (runDir) fs.rmSync(path.join(workDir, '.playwright-cli'), { recursive: true, force: true });
+        }
       }
     },
   };

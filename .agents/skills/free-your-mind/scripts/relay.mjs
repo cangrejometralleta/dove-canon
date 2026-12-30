@@ -246,6 +246,7 @@ export async function runRelayTask({ repo, task, readPaths, newPaths = [], testC
     const allowed = [...read, ...create];
     const { bundle, snapshot } = packFileBundle(repo, read);
     const rules = writeFormatRules(allowed);
+    print('conectando (aprueba la conexión si te lo pide)');
     model.openThread();
     let prompt = `${task.trim()}\n${rules}`;
     for (let round = 0; ; round += 1) {

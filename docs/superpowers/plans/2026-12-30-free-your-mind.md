@@ -8,6 +8,8 @@
 
 **Tech Stack:** Node.js ESM sin dependencias en el repo, `node:test`, git, `chrome-devtools-mcp@1.17.0` instalado globalmente, Chrome 144+.
 
+**Después de ejecutarlo:** el adaptador pasó de `chrome-devtools-mcp` a `playwright-cli`; manda el spec.
+
 **Spec:** [2026-12-30-free-your-mind-design.md](../specs/2026-12-30-free-your-mind-design.md)
 
 ## Global Constraints
