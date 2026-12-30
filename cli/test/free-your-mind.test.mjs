@@ -129,7 +129,7 @@ function makeFakeModel(replies) {
       calls.asks.push({ prompt, bundle });
       const reply = replies[Math.min(calls.asks.length - 1, replies.length - 1)];
       if (reply instanceof Error) throw reply;
-      return { blocks: reply };
+      return Array.isArray(reply) ? { blocks: reply, text: `DONE: ${reply.length}` } : reply;
     },
     closeThread(options) {
       calls.closes.push(options);
@@ -137,10 +137,10 @@ function makeFakeModel(replies) {
   };
 }
 
-function runFake(model, overrides = {}) {
+async function runFake(model, overrides = {}) {
   const repo = makeRepo({ 'a.js': 'old-secret-content\n' });
   let output = '';
-  const code = runRelayTask({
+  const code = await runRelayTask({
     repo,
     task: 'change it',
     readPaths: ['a.js'],
@@ -155,9 +155,9 @@ function runFake(model, overrides = {}) {
 describe('free-your-mind relay', () => {
   const reply = [block('a.js', 'fresh-content'), block('b.js', 'born')];
 
-  it('writes files and runs nothing without --test', () => {
+  it('writes files and runs nothing without --test', async () => {
     const model = makeFakeModel([reply]);
-    const { repo, code, output } = runFake(model);
+    const { repo, code, output } = await runFake(model);
     assert.equal(code, 0);
     assert.equal(fs.readFileSync(path.join(repo, 'a.js'), 'utf8'), 'fresh-content\n');
     for (const expected of ['enviado', 'listo', 'archivos: a.js, b.js', 'tests: no corrieron', 'nuevo: b.js']) {
@@ -168,17 +168,17 @@ describe('free-your-mind relay', () => {
     assert.deepEqual(model.calls.closes, [{ keepTab: false }]);
   });
 
-  it('stops as soon as the tests pass', () => {
+  it('stops as soon as the tests pass', async () => {
     const model = makeFakeModel([reply]);
-    const { code, output } = runFake(model, { testCommand: 'node -e "process.exit(0)"' });
+    const { code, output } = await runFake(model, { testCommand: 'node -e "process.exit(0)"' });
     assert.equal(code, 0);
     assert.match(output, /tests: pasan/);
     assert.equal(model.calls.asks.length, 1);
   });
 
-  it('asks for at most two fixes', () => {
+  it('asks for at most two fixes', async () => {
     const model = makeFakeModel([reply]);
-    const { code, output } = runFake(model, { testCommand: 'node -e "console.log(\'boom\');process.exit(1)"' });
+    const { code, output } = await runFake(model, { testCommand: 'node -e "console.log(\'boom\');process.exit(1)"' });
     assert.equal(code, 1);
     assert.match(output, /tests: fallan/);
     assert.equal(model.calls.asks.length, 3);
@@ -186,9 +186,9 @@ describe('free-your-mind relay', () => {
     assert.match(model.calls.asks[1].prompt, /boom/);
   });
 
-  it('reports a model failure as blocked and keeps the tab', () => {
+  it('reports a model failure as blocked and keeps the tab', async () => {
     const model = makeFakeModel([new Error('sin sesión')]);
-    const { code, output } = runFake(model);
+    const { code, output } = await runFake(model);
     assert.equal(code, 2);
     assert.match(output, /bloqueado: sin sesión/);
     assert.deepEqual(model.calls.closes, [{ keepTab: true }]);
@@ -203,13 +203,15 @@ describe('free-your-mind relay', () => {
   });
 });
 
-function makeFakeTool({ status = 'chrome-devtools-mcp daemon is not running.', pages = [] } = {}) {
+const OWN_TAB = [{ id: 1, url: 'https://gemini.google.com/app/old-chat' }, { id: 3, url: 'https://gemini.google.com/app', selected: true }];
+
+function makeFakeTool({ status = 'chrome-devtools-mcp daemon is not running.', pages = [], tabs = OWN_TAB } = {}) {
   const commands = [];
   const runTool = (args) => {
     commands.push(args[0]);
     if (args[0] === 'status') return status;
     if (args[0] === 'new_page') {
-      return JSON.stringify({ pages: [{ id: 1, url: 'about:blank' }, { id: 3, url: 'https://gemini.google.com/app' }] });
+      return JSON.stringify({ pages: tabs });
     }
     if (args[0] === 'evaluate_script') {
       fs.writeFileSync(args[args.indexOf('--filePath') + 1], JSON.stringify(pages.shift()));
@@ -255,5 +257,78 @@ describe('free-your-mind Gemini adapter', () => {
     const model = createGeminiModel({ runTool, workDir: makeTempDir() });
     model.openThread();
     assert.throws(() => model.askModel('p', null), /no se envió/);
+  });
+});
+
+describe('free-your-mind review fixes', () => {
+  const run = (model, extra) => runFake(model, extra);
+
+  it('rejects a reply with a malformed block beside a good one', () => {
+    const bad = '// FILE: b.js\n2\nEND: b.js';
+    assert.throws(() => readReplyFiles([block('a.js', '1'), bad], ['a.js', 'b.js']), /incompleto/);
+  });
+
+  it('blocks when a declared new file never arrives', async () => {
+    const { repo, code, output } = await run(makeFakeModel([[block('a.js', 'x')]]));
+    assert.equal(code, 2);
+    assert.match(output, /faltan archivos nuevos: b\.js/);
+    assert.equal(fs.readFileSync(path.join(repo, 'a.js'), 'utf8'), 'old-secret-content\n');
+  });
+
+  it('blocks when the reply does not confirm its file count', async () => {
+    const short = { blocks: [block('a.js', 'x'), block('b.js', 'y')], text: 'DONE: 3' };
+    const { code, output } = await run(makeFakeModel([short]));
+    assert.equal(code, 2);
+    assert.match(output, /respuesta incompleta/);
+  });
+
+  it('refuses a dangling symlink, also when it appears before writing', () => {
+    const repo = makeRepo({ 'a.js': 'x' });
+    const outside = path.join(makeTempDir(), 'missing.js');
+    fs.symlinkSync(outside, path.join(repo, 'dang.js'), 'file');
+    assert.throws(() => checkFilePaths(repo, [], ['dang.js']), /ruta rechazada/);
+    assert.throws(() => applyReplyFiles(repo, new Map([['dang.js', 'A']]), new Map()), /ruta rechazada/);
+    assert.equal(fs.existsSync(outside), false);
+  });
+
+  it('refuses when git cannot say whether a file is ignored', () => {
+    const inner = makeRepo({ 'secret.txt': 's', '.gitignore': 'secret.txt\n' });
+    const repo = makeRepo({ 'a.js': 'x' });
+    fs.cpSync(inner, path.join(repo, 'm'), { recursive: true });
+    const git = (...args) => execFileSync('git', args, { cwd: repo, stdio: 'ignore' });
+    execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'i', '--allow-empty'], { cwd: path.join(repo, 'm') });
+    execFileSync('git', ['add', '-f', '.gitignore'], { cwd: path.join(repo, 'm') });
+    git('add', 'm');
+    assert.throws(() => checkFilePaths(repo, ['m/secret.txt'], []), /ruta rechazada/);
+  });
+
+  it('kills a test run that never ends and reports it', async () => {
+    const started = Date.now();
+    const { code, output } = await run(makeFakeModel([[block('a.js', 'x'), block('b.js', 'y')]]), {
+      testCommand: 'node -e "setInterval(() => {}, 1000)"',
+      testTimeoutMs: 500,
+    });
+    assert.equal(code, 1);
+    assert.match(output, /tests: fallan \(excedieron el tiempo\)/);
+    assert.ok(Date.now() - started < 30_000);
+  });
+
+  it('sends no attachment when there is nothing to read', async () => {
+    const model = makeFakeModel([[block('b.js', 'y')]]);
+    const { code } = await run(model, { readPaths: [] });
+    assert.equal(code, 0);
+    assert.equal(model.calls.asks[0].bundle, null);
+  });
+
+  it('never drives a tab it did not open', () => {
+    const redirected = [
+      { id: 1, url: 'https://gemini.google.com/app/persons-chat' },
+      { id: 2, url: 'https://accounts.google.com/signin', selected: true },
+    ];
+    const { commands, runTool } = makeFakeTool({ tabs: redirected });
+    const model = createGeminiModel({ runTool, workDir: makeTempDir() });
+    assert.throws(() => model.openThread(), /no se abrió/);
+    model.closeThread({ keepTab: false });
+    assert.ok(!commands.includes('close_page') && !commands.includes('evaluate_script'));
   });
 });

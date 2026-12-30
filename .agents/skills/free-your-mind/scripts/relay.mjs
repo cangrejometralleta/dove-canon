@@ -1,6 +1,6 @@
 // Carries a task to a reasoning model and applies the files it returns.
 // It names no vendor: see rules/providers.md.
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,6 +9,7 @@ import { parseArgs } from 'node:util';
 export const MAX_BUNDLE_BYTES = 500_000;
 const MAX_FIX_ROUNDS = 2;
 const TEST_OUTPUT_TAIL = 6000;
+const TEST_TIMEOUT_MS = 10 * 60 * 1000;
 const EXIT_DONE = 0;
 const EXIT_TESTS_FAIL = 1;
 const EXIT_BLOCKED = 2;
@@ -28,30 +29,50 @@ function isInside(root, target) {
   return relative !== '' && relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
 }
 
+function hasEntry(target) {
+  try {
+    fs.lstatSync(target);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function resolveRealTarget(root, relative) {
   let existing = path.join(root, relative);
   const missing = [];
-  while (!fs.existsSync(existing)) {
+  while (!hasEntry(existing)) {
     missing.unshift(path.basename(existing));
     existing = path.dirname(existing);
   }
-  return path.join(fs.realpathSync(existing), ...missing);
+  try {
+    return path.join(fs.realpathSync(existing), ...missing);
+  } catch {
+    return refusePath(relative);
+  }
 }
 
-function isIgnored(root, relative) {
-  return spawnSync('git', ['check-ignore', '-q', '--', relative], { cwd: root }).status === 0;
+function resolveInside(root, relative) {
+  const real = resolveRealTarget(root, relative);
+  if (!isInside(root, real)) refusePath(relative);
+  return real;
+}
+
+function mayBeIgnored(root, relative) {
+  return spawnSync('git', ['check-ignore', '-q', '--', relative], { cwd: root }).status !== 1;
 }
 
 function checkOnePath(root, value) {
   const relative = normalizeRepoPath(value);
   if (path.isAbsolute(value) || relative === '..' || relative.startsWith('../')) refusePath(value);
-  const real = resolveRealTarget(root, relative);
-  if (!isInside(root, real)) refusePath(value);
-  for (const candidate of [relative, path.relative(root, real).replaceAll('\\', '/')]) {
+  const resolved = path.relative(root, resolveInside(root, relative)).replaceAll('\\', '/');
+  for (const candidate of [relative, resolved]) {
     const parts = candidate.split('/');
     if (parts.some((part) => part.toLowerCase() === '.git')) refusePath(value);
-    if (ENV_FILE.test(parts.at(-1)) || isIgnored(root, candidate)) refusePath(value);
+    if (ENV_FILE.test(parts.at(-1))) refusePath(value);
   }
+  // git refuses to answer through a symlink, so it is asked about the real path.
+  if (mayBeIgnored(root, resolved)) refusePath(value);
   return relative;
 }
 
@@ -94,7 +115,10 @@ export function readReplyFiles(blocks, allowed) {
   for (const raw of blocks) {
     const lines = String(raw).replaceAll('\r\n', '\n').trim().split('\n');
     const opening = lines[0].match(/^FILE: (.+)$/);
-    if (!opening) continue;
+    if (!opening) {
+      if (/(FILE|END): \S/.test(`${lines[0]}\n${lines.at(-1)}`)) throw new Error('bloque incompleto o mal formado');
+      continue;
+    }
     const name = opening[1].trim();
     const file = normalizeRepoPath(name);
     if (!allowed.includes(file)) throw new Error(`ruta no declarada: ${name}`);
@@ -120,7 +144,9 @@ function hasChanged(target, original) {
 }
 
 export function applyReplyFiles(repo, files, snapshot) {
+  const root = fs.realpathSync(repo);
   const writes = [...files].map(([file, content]) => {
+    resolveInside(root, file);
     const target = path.join(repo, file);
     const original = snapshot.get(file);
     if (hasChanged(target, original)) throw new Error(`cambió mientras tanto: ${file}`);
@@ -150,14 +176,50 @@ function writeFormatRules(allowed) {
     'Reply format, strict: one fenced code block tagged text per file you change or create.',
     'Its first line is exactly "FILE: <path>" and its last line is exactly "END: <path>".',
     'Between them goes the COMPLETE final content: no diffs, no elisions.',
-    'No other code blocks. After the blocks, at most two sentences.',
+    'No other code blocks and no closing remarks.',
+    'After the last block write one line exactly "DONE: <number of file blocks>".',
     `Allowed paths: ${allowed.join(', ')}`,
   ].join('\n');
 }
 
-function runTestCommand(repo, command) {
-  const run = spawnSync(command, { cwd: repo, shell: true, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
-  return { passed: run.status === 0, output: `${run.stdout}${run.stderr}` };
+function killProcessTree(child) {
+  if (process.platform === 'win32') {
+    spawnSync('taskkill', ['/T', '/F', '/PID', String(child.pid)]);
+    return;
+  }
+  try {
+    process.kill(-child.pid, 'SIGKILL');
+  } catch {
+    child.kill('SIGKILL');
+  }
+}
+
+function runTestCommand(repo, command, timeoutMs) {
+  return new Promise((resolve) => {
+    const child = spawn(command, { cwd: repo, shell: true, detached: process.platform !== 'win32' });
+    let output = '';
+    let timedOut = false;
+    const collect = (chunk) => {
+      output = `${output}${chunk}`.slice(-TEST_OUTPUT_TAIL);
+    };
+    child.stdout.on('data', collect);
+    child.stderr.on('data', collect);
+    const timer = setTimeout(() => {
+      timedOut = true;
+      killProcessTree(child);
+    }, timeoutMs);
+    child.on('close', (status) => {
+      clearTimeout(timer);
+      resolve({ passed: status === 0 && !timedOut, timedOut, output });
+    });
+  });
+}
+
+function checkReplyComplete(files, text, mustCreate) {
+  const missing = mustCreate.filter((file) => !files.has(file));
+  if (missing.length > 0) throw new Error(`faltan archivos nuevos: ${missing.join(', ')}`);
+  const counts = [...String(text).matchAll(/^DONE: (\d+)\s*$/gm)];
+  if (Number(counts.at(-1)?.[1]) !== files.size) throw new Error('respuesta incompleta: no confirma sus archivos');
 }
 
 function reportChanges(repo, written, created, print) {
@@ -173,7 +235,7 @@ function reportChanges(repo, written, created, print) {
   }
 }
 
-export function runRelayTask({ repo, task, readPaths, newPaths = [], testCommand, model, print }) {
+export async function runRelayTask({ repo, task, readPaths, newPaths = [], testCommand, testTimeoutMs = TEST_TIMEOUT_MS, model, print }) {
   const written = new Set();
   let created = [];
   let tests = 'no corrieron';
@@ -188,13 +250,15 @@ export function runRelayTask({ repo, task, readPaths, newPaths = [], testCommand
     let prompt = `${task.trim()}\n${rules}`;
     for (let round = 0; ; round += 1) {
       print('enviado');
-      const { blocks } = model.askModel(prompt, round === 0 ? bundle : null);
-      for (const file of applyReplyFiles(repo, readReplyFiles(blocks, allowed), snapshot)) written.add(file);
+      const { blocks, text } = model.askModel(prompt, round === 0 ? bundle || null : null);
+      const files = readReplyFiles(blocks, allowed);
+      checkReplyComplete(files, text, round === 0 ? create : []);
+      for (const file of applyReplyFiles(repo, files, snapshot)) written.add(file);
       if (!testCommand) break;
-      const result = runTestCommand(repo, testCommand);
-      tests = result.passed ? 'pasan' : 'fallan';
+      const result = await runTestCommand(repo, testCommand, testTimeoutMs);
+      tests = result.passed ? 'pasan' : result.timedOut ? 'fallan (excedieron el tiempo)' : 'fallan';
       if (result.passed || round === MAX_FIX_ROUNDS) break;
-      prompt = `The tests fail. Fix it.\n\n${result.output.slice(-TEST_OUTPUT_TAIL)}\n${rules}`;
+      prompt = `The tests fail. Fix it.\n\n${result.output}\n${rules}`;
     }
   } catch (error) {
     blocked = error.message;
@@ -208,7 +272,7 @@ export function runRelayTask({ repo, task, readPaths, newPaths = [], testCommand
   if (written.size > 0) reportChanges(repo, [...written], created, print);
   print(`tests: ${tests}`);
   if (blocked !== null) return EXIT_BLOCKED;
-  return tests === 'fallan' ? EXIT_TESTS_FAIL : EXIT_DONE;
+  return tests.startsWith('fallan') ? EXIT_TESTS_FAIL : EXIT_DONE;
 }
 
 async function main(argv) {
@@ -230,7 +294,7 @@ async function main(argv) {
     if (top.status !== 0) throw new Error('no es un repositorio git');
     const task = fs.readFileSync(values.task, 'utf8');
     const { createGeminiModel } = await import('./gemini.mjs');
-    return runRelayTask({
+    return await runRelayTask({
       repo: path.resolve(top.stdout.trim()),
       task,
       readPaths: values.read ?? [],

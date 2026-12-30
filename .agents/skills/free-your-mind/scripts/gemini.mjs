@@ -119,9 +119,11 @@ export function createGeminiModel({ runTool = createToolRunner(), workDir = path
       started = true;
       runTool(['start', '--autoConnect', '--performanceCrux=false', '--usageStatistics=false', `--workspace=${workDir}`, '--idleTimeout=30m']);
       const opened = JSON.parse(runTool(['new_page', THREAD_URL, '--output-format=json', '--rpc-timeout=150s']));
-      const tabs = opened.pages.filter((page) => page.url.startsWith(THREAD_URL)).map((page) => page.id);
-      if (tabs.length === 0) throw new Error('no se abrió la pestaña de Gemini');
-      pageId = Math.max(...tabs);
+      const tab = opened.pages.find((page) => page.selected);
+      if (!tab || tab.url.split(/[?#]/)[0] !== THREAD_URL) {
+        throw new Error('no se abrió un chat nuevo de Gemini (¿falta iniciar sesión?)');
+      }
+      pageId = tab.id;
     },
 
     askModel(prompt, bundle) {
@@ -134,7 +136,7 @@ export function createGeminiModel({ runTool = createToolRunner(), workDir = path
         const reply = evaluateInPage(writeReadScript(sent.count));
         const settled = !reply.busy && reply.text !== '' && reply.text === previous;
         same = settled ? same + 1 : 0;
-        if (same >= STABLE_READS) return { blocks: reply.blocks };
+        if (same >= STABLE_READS) return { blocks: reply.blocks, text: reply.text };
         previous = reply.text;
       }
       throw new Error('sin respuesta en 5 minutos (¿límite de uso?)');
