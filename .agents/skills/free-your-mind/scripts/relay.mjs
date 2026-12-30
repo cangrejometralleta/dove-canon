@@ -81,3 +81,58 @@ export function packFileBundle(repo, readPaths) {
   if (Buffer.byteLength(bundle) > MAX_BUNDLE_BYTES) throw new Error('paquete demasiado grande');
   return { bundle, snapshot };
 }
+
+export function readReplyFiles(blocks, allowed) {
+  const files = new Map();
+  for (const raw of blocks) {
+    const lines = String(raw).replaceAll('\r\n', '\n').trim().split('\n');
+    const opening = lines[0].match(/^FILE: (.+)$/);
+    if (!opening) continue;
+    const name = opening[1].trim();
+    const file = normalizeRepoPath(name);
+    if (!allowed.includes(file)) throw new Error(`ruta no declarada: ${name}`);
+    if (lines.length < 2 || lines.at(-1).trim() !== `END: ${name}`) throw new Error(`bloque incompleto: ${file}`);
+    if (files.has(file)) throw new Error(`bloque repetido: ${file}`);
+    files.set(file, lines.slice(1, -1).join('\n'));
+  }
+  if (files.size === 0) throw new Error('respuesta sin archivos');
+  return files;
+}
+
+function formatLikeOriginal(content, original) {
+  const text = `${content.replace(/^\uFEFF/, '').replaceAll('\r\n', '\n').replace(/\n+$/, '')}\n`;
+  if (!original) return text;
+  const source = original.toString('utf8');
+  const bom = source.startsWith('\uFEFF') ? '\uFEFF' : '';
+  return bom + (source.includes('\r\n') ? text.replaceAll('\n', '\r\n') : text);
+}
+
+function hasChanged(target, original) {
+  if (!original) return fs.existsSync(target);
+  return !fs.existsSync(target) || !fs.readFileSync(target).equals(original);
+}
+
+export function applyReplyFiles(repo, files, snapshot) {
+  const writes = [...files].map(([file, content]) => {
+    const target = path.join(repo, file);
+    const original = snapshot.get(file);
+    if (hasChanged(target, original)) throw new Error(`cambió mientras tanto: ${file}`);
+    return { file, target, original, next: Buffer.from(formatLikeOriginal(content, original)) };
+  });
+  const done = [];
+  try {
+    for (const write of writes) {
+      done.push(write);
+      fs.mkdirSync(path.dirname(write.target), { recursive: true });
+      fs.writeFileSync(write.target, write.next);
+    }
+  } catch (error) {
+    for (const write of done) {
+      if (write.original) fs.writeFileSync(write.target, write.original);
+      else fs.rmSync(write.target, { force: true });
+    }
+    throw error;
+  }
+  for (const write of writes) snapshot.set(write.file, write.next);
+  return writes.map((write) => write.file);
+}
