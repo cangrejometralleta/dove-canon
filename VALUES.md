@@ -28,6 +28,11 @@
   Use the least meaningful Words possible.
 - What you Depend on  
   should stay a Choice you can unmake.
+- The Best Path belongs to the Person who walks it.
+  Borrow Strength from any vendor;
+  owe your loyalty to none.
+  The Path is yours to Choose;
+  the Terms you agreed to still travel with it.
 - A Line should not be very Long  
   and still be readable.
 - Reading a line should  
