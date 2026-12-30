@@ -13,6 +13,8 @@ import {
   packFileBundle,
 } from '../../.agents/skills/free-your-mind/scripts/relay.mjs';
 
+import { createGeminiModel } from '../../.agents/skills/free-your-mind/scripts/gemini.mjs';
+
 const tempDirs = [];
 
 function makeTempDir() {
@@ -198,5 +200,60 @@ describe('free-your-mind relay', () => {
     const run = spawnSync(process.execPath, [path.join(link, 'relay.mjs')], { encoding: 'utf8' });
     assert.equal(run.status, 2);
     assert.match(run.stdout, /bloqueado: .*--task/);
+  });
+});
+
+function makeFakeTool({ status = 'chrome-devtools-mcp daemon is not running.', pages = [] } = {}) {
+  const commands = [];
+  const runTool = (args) => {
+    commands.push(args[0]);
+    if (args[0] === 'status') return status;
+    if (args[0] === 'new_page') {
+      return JSON.stringify({ pages: [{ id: 1, url: 'about:blank' }, { id: 3, url: 'https://gemini.google.com/app' }] });
+    }
+    if (args[0] === 'evaluate_script') {
+      fs.writeFileSync(args[args.indexOf('--filePath') + 1], JSON.stringify(pages.shift()));
+    }
+    return '';
+  };
+  return { commands, runTool };
+}
+
+describe('free-your-mind Gemini adapter', () => {
+  it('refuses to share a running browser daemon', () => {
+    const { commands, runTool } = makeFakeTool({ status: 'running' });
+    const model = createGeminiModel({ runTool, workDir: makeTempDir() });
+    assert.throws(() => model.openThread(), /otra sesión/);
+    model.closeThread({ keepTab: true });
+    assert.deepEqual(commands, ['status']);
+  });
+
+  it('stops before sending when the page is not usable', () => {
+    const { commands, runTool } = makeFakeTool({ pages: [{ err: 'hay un borrador' }] });
+    const model = createGeminiModel({ runTool, workDir: makeTempDir() });
+    model.openThread();
+    assert.throws(() => model.askModel('p', 'b'), /borrador/);
+    model.closeThread({ keepTab: true });
+    assert.ok(commands.includes('stop'));
+    assert.ok(!commands.includes('close_page'));
+  });
+
+  it('returns the reply blocks once they stop changing, and cleans up', () => {
+    const done = { busy: false, text: 'answer', blocks: ['FILE: a\n1\nEND: a'] };
+    const { commands, runTool } = makeFakeTool({ pages: [{ count: 0, left: 0 }, done, done, done] });
+    const workDir = makeTempDir();
+    const model = createGeminiModel({ runTool, workDir });
+    model.openThread();
+    assert.deepEqual(model.askModel('p', 'b').blocks, ['FILE: a\n1\nEND: a']);
+    model.closeThread({ keepTab: false });
+    assert.deepEqual(commands.slice(-2), ['close_page', 'stop']);
+    assert.deepEqual(fs.readdirSync(workDir), []);
+  });
+
+  it('fails when the prompt stays in the box', () => {
+    const { runTool } = makeFakeTool({ pages: [{ count: 0, left: 5 }] });
+    const model = createGeminiModel({ runTool, workDir: makeTempDir() });
+    model.openThread();
+    assert.throws(() => model.askModel('p', null), /no se envió/);
   });
 });
