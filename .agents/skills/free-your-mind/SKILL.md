@@ -51,7 +51,7 @@ node <this folder>/scripts/relay.mjs --task <file> \
 - Never name files holding secrets or third-party code
   the person may not share.
 
-## When it says `bloqueado`
+## When it says `blocked`
 
 Tell the person the cause and stop.
 Do not retry, and do not solve the task yourself without asking:
@@ -61,5 +61,5 @@ If it reports another open session: `playwright-cli -s=free-your-mind detach`.
 
 ## Returns
 
-`listo`, the files touched, `diff --stat` and `tests: pasan`,
-`fallan` or `no corrieron`. Exit `0`, `1` for failing tests, `2` blocked.
+`done`, the files touched, `diff --stat` and `tests: passed`,
+`failed` or `not run`. Exit `0`, `1` for failing tests, `2` blocked.

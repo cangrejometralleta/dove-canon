@@ -43,10 +43,10 @@ describe('free-your-mind paths and bundle', () => {
   it('refuses paths that must never travel', () => {
     const repo = makeRepo({ 'a.js': 'x', '.env': 'K=1', '.gitignore': 'secret.txt\n', 'secret.txt': 's' });
     for (const bad of ['../out.js', '.env', 'secret.txt', '.git/config', path.join(os.tmpdir(), 'x.js')]) {
-      assert.throws(() => checkFilePaths(repo, [bad], []), /ruta rechazada/, bad);
+      assert.throws(() => checkFilePaths(repo, [bad], []), /path refused/, bad);
     }
-    assert.throws(() => checkFilePaths(repo, [], ['a.js']), /ya existe/);
-    assert.throws(() => checkFilePaths(repo, ['nope.js'], []), /no existe/);
+    assert.throws(() => checkFilePaths(repo, [], ['a.js']), /already exists/);
+    assert.throws(() => checkFilePaths(repo, ['nope.js'], []), /missing file/);
   });
 
   it('refuses a symlink that leaves the repo', () => {
@@ -54,8 +54,8 @@ describe('free-your-mind paths and bundle', () => {
     const outside = makeTempDir();
     fs.writeFileSync(path.join(outside, 'o.js'), 'x');
     fs.symlinkSync(outside, path.join(repo, 'link'), 'junction');
-    assert.throws(() => checkFilePaths(repo, ['link/o.js'], []), /ruta rechazada/);
-    assert.throws(() => checkFilePaths(repo, [], ['link/deep/new.js']), /ruta rechazada/);
+    assert.throws(() => checkFilePaths(repo, ['link/o.js'], []), /path refused/);
+    assert.throws(() => checkFilePaths(repo, [], ['link/deep/new.js']), /path refused/);
   });
 
   it('treats backslashes and ./ as the same path', () => {
@@ -73,8 +73,8 @@ describe('free-your-mind paths and bundle', () => {
       'c.txt': 'x'.repeat(MAX_BUNDLE_BYTES + 1),
     });
     assert.match(packFileBundle(repo, ['a.js']).bundle, /^=== FILE: a\.js ===\nconst a = 1;\n/);
-    assert.throws(() => packFileBundle(repo, ['b.bin']), /binario/);
-    assert.throws(() => packFileBundle(repo, ['c.txt']), /demasiado grande/);
+    assert.throws(() => packFileBundle(repo, ['b.bin']), /binary/);
+    assert.throws(() => packFileBundle(repo, ['c.txt']), /too large/);
   });
 });
 
@@ -82,10 +82,10 @@ const block = (file, body) => `FILE: ${file}\n${body}\nEND: ${file}`;
 
 describe('free-your-mind reply', () => {
   it('rejects the whole reply on an undeclared or unfinished block', () => {
-    assert.throws(() => readReplyFiles([block('z.js', '1')], ['a.js']), /ruta no declarada/);
-    assert.throws(() => readReplyFiles([block('a.js', '1'), 'FILE: b.md\ntext'], ['a.js', 'b.md']), /incompleto/);
-    assert.throws(() => readReplyFiles([], ['a.js']), /sin archivos/);
-    assert.throws(() => readReplyFiles([block('a.js', '1'), block('a.js', '2')], ['a.js']), /repetido/);
+    assert.throws(() => readReplyFiles([block('z.js', '1')], ['a.js']), /undeclared path/);
+    assert.throws(() => readReplyFiles([block('a.js', '1'), 'FILE: b.md\ntext'], ['a.js', 'b.md']), /incomplete/);
+    assert.throws(() => readReplyFiles([], ['a.js']), /no files/);
+    assert.throws(() => readReplyFiles([block('a.js', '1'), block('a.js', '2')], ['a.js']), /duplicate/);
   });
 
   it('reads complete blocks and ignores other code', () => {
@@ -97,13 +97,13 @@ describe('free-your-mind reply', () => {
     const repo = makeRepo({ 'a.js': '1\n', 'b.js': '2\n' });
     const { snapshot } = packFileBundle(repo, ['a.js', 'b.js']);
     fs.writeFileSync(path.join(repo, 'b.js'), 'mine\n');
-    assert.throws(() => applyReplyFiles(repo, new Map([['a.js', 'A'], ['b.js', 'B']]), snapshot), /cambió/);
+    assert.throws(() => applyReplyFiles(repo, new Map([['a.js', 'A'], ['b.js', 'B']]), snapshot), /changed meanwhile/);
     assert.equal(fs.readFileSync(path.join(repo, 'a.js'), 'utf8'), '1\n');
   });
 
   it('does not overwrite a new file that appeared meanwhile', () => {
     const repo = makeRepo({ 'n.js': 'mine\n' });
-    assert.throws(() => applyReplyFiles(repo, new Map([['n.js', 'A']]), new Map()), /cambió/);
+    assert.throws(() => applyReplyFiles(repo, new Map([['n.js', 'A']]), new Map()), /changed meanwhile/);
   });
 
   it('keeps CRLF and BOM, and ends new files with one LF', () => {
@@ -160,7 +160,7 @@ describe('free-your-mind relay', () => {
     const { repo, code, output } = await runFake(model);
     assert.equal(code, 0);
     assert.equal(fs.readFileSync(path.join(repo, 'a.js'), 'utf8'), 'fresh-content\n');
-    for (const expected of ['conectando', 'enviado', 'listo', 'archivos: a.js, b.js', 'tests: no corrieron', 'nuevo: b.js']) {
+    for (const expected of ['connecting', 'sent', 'done', 'files: a.js, b.js', 'tests: not run', 'new: b.js']) {
       assert.ok(output.includes(expected), expected);
     }
     assert.doesNotMatch(output, /fresh-content|old-secret-content/);
@@ -172,7 +172,7 @@ describe('free-your-mind relay', () => {
     const model = makeFakeModel([reply]);
     const { code, output } = await runFake(model, { testCommand: 'node -e "process.exit(0)"' });
     assert.equal(code, 0);
-    assert.match(output, /tests: pasan/);
+    assert.match(output, /tests: passed/);
     assert.equal(model.calls.asks.length, 1);
   });
 
@@ -180,17 +180,17 @@ describe('free-your-mind relay', () => {
     const model = makeFakeModel([reply]);
     const { code, output } = await runFake(model, { testCommand: 'node -e "console.log(\'boom\');process.exit(1)"' });
     assert.equal(code, 1);
-    assert.match(output, /tests: fallan/);
+    assert.match(output, /tests: failed/);
     assert.equal(model.calls.asks.length, 3);
     assert.deepEqual(model.calls.asks.slice(1).map((ask) => ask.bundle), [null, null]);
     assert.match(model.calls.asks[1].prompt, /boom/);
   });
 
   it('reports a model failure as blocked and keeps the tab', async () => {
-    const model = makeFakeModel([new Error('sin sesión')]);
+    const model = makeFakeModel([new Error('no session')]);
     const { code, output } = await runFake(model);
     assert.equal(code, 2);
-    assert.match(output, /bloqueado: sin sesión/);
+    assert.match(output, /blocked: no session/);
     assert.deepEqual(model.calls.closes, [{ keepTab: true }]);
   });
 
@@ -199,7 +199,7 @@ describe('free-your-mind relay', () => {
     fs.symlinkSync(SCRIPTS, link, 'junction');
     const run = spawnSync(process.execPath, [path.join(link, 'relay.mjs')], { encoding: 'utf8' });
     assert.equal(run.status, 2);
-    assert.match(run.stdout, /bloqueado: .*--task/);
+    assert.match(run.stdout, /blocked: .*--task/);
   });
 });
 
@@ -239,15 +239,15 @@ const makeTab = (marker) => ({
 describe('free-your-mind Gemini adapter', () => {
   it('refuses to share a browser session that is already open', () => {
     const { commands, model } = openFakeModel({ sessions: '- free-your-mind:\n  - status: open' });
-    assert.throws(() => model.openThread(), /otra sesión/);
+    assert.throws(() => model.openThread(), /another session/);
     model.closeThread({ keepTab: true });
     assert.deepEqual(commands, ['list']);
   });
 
   it('stops before sending when the page is not usable, leaving the tab', () => {
-    const { commands, scripts, model } = openFakeModel({ pages: [{ err: 'hay un borrador' }] });
+    const { commands, scripts, model } = openFakeModel({ pages: [{ err: 'the box holds a draft' }] });
     model.openThread();
-    assert.throws(() => model.askModel('p', 'b'), /borrador/);
+    assert.throws(() => model.askModel('p', 'b'), /draft/);
     model.closeThread({ keepTab: true });
     assert.equal(commands.at(-1), 'detach');
     assert.ok(!scripts.some((code) => code.includes('.close()')));
@@ -277,7 +277,7 @@ describe('free-your-mind Gemini adapter', () => {
 
   it('never drives a tab that is not a new chat', () => {
     const { scripts, model } = openFakeModel({ url: 'https://accounts.google.com/signin' });
-    assert.throws(() => model.openThread(), /no se abrió/);
+    assert.throws(() => model.openThread(), /no new Gemini chat/);
     model.closeThread({ keepTab: true });
     assert.equal(scripts.length, 1);
   });
@@ -285,7 +285,7 @@ describe('free-your-mind Gemini adapter', () => {
   it('fails when the prompt stays in the box', () => {
     const { model } = openFakeModel({ pages: [{ count: 0, left: 5 }] });
     model.openThread();
-    assert.throws(() => model.askModel('p', null), /no se envió/);
+    assert.throws(() => model.askModel('p', null), /not sent/);
   });
 });
 
@@ -294,13 +294,13 @@ describe('free-your-mind review fixes', () => {
 
   it('rejects a reply with a malformed block beside a good one', () => {
     const bad = '// FILE: b.js\n2\nEND: b.js';
-    assert.throws(() => readReplyFiles([block('a.js', '1'), bad], ['a.js', 'b.js']), /incompleto/);
+    assert.throws(() => readReplyFiles([block('a.js', '1'), bad], ['a.js', 'b.js']), /incomplete/);
   });
 
   it('blocks when a declared new file never arrives', async () => {
     const { repo, code, output } = await run(makeFakeModel([[block('a.js', 'x')]]));
     assert.equal(code, 2);
-    assert.match(output, /faltan archivos nuevos: b\.js/);
+    assert.match(output, /missing new files: b\.js/);
     assert.equal(fs.readFileSync(path.join(repo, 'a.js'), 'utf8'), 'old-secret-content\n');
   });
 
@@ -308,15 +308,15 @@ describe('free-your-mind review fixes', () => {
     const short = { blocks: [block('a.js', 'x'), block('b.js', 'y')], text: 'DONE: 3' };
     const { code, output } = await run(makeFakeModel([short]));
     assert.equal(code, 2);
-    assert.match(output, /respuesta incompleta/);
+    assert.match(output, /incomplete reply/);
   });
 
   it('refuses a dangling symlink, also when it appears before writing', () => {
     const repo = makeRepo({ 'a.js': 'x' });
     const outside = path.join(makeTempDir(), 'missing.js');
     fs.symlinkSync(outside, path.join(repo, 'dang.js'), 'file');
-    assert.throws(() => checkFilePaths(repo, [], ['dang.js']), /ruta rechazada/);
-    assert.throws(() => applyReplyFiles(repo, new Map([['dang.js', 'A']]), new Map()), /ruta rechazada/);
+    assert.throws(() => checkFilePaths(repo, [], ['dang.js']), /path refused/);
+    assert.throws(() => applyReplyFiles(repo, new Map([['dang.js', 'A']]), new Map()), /path refused/);
     assert.equal(fs.existsSync(outside), false);
   });
 
@@ -328,7 +328,7 @@ describe('free-your-mind review fixes', () => {
     execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'i', '--allow-empty'], { cwd: path.join(repo, 'm') });
     execFileSync('git', ['add', '-f', '.gitignore'], { cwd: path.join(repo, 'm') });
     git('add', 'm');
-    assert.throws(() => checkFilePaths(repo, ['m/secret.txt'], []), /ruta rechazada/);
+    assert.throws(() => checkFilePaths(repo, ['m/secret.txt'], []), /path refused/);
   });
 
   it('kills a test run that never ends and reports it', async () => {
@@ -338,7 +338,7 @@ describe('free-your-mind review fixes', () => {
       testTimeoutMs: 500,
     });
     assert.equal(code, 1);
-    assert.match(output, /tests: fallan \(excedieron el tiempo\)/);
+    assert.match(output, /tests: failed \(timed out\)/);
     assert.ok(Date.now() - started < 30_000);
   });
 

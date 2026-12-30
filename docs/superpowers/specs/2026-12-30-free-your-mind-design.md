@@ -70,7 +70,7 @@ El cliente nunca lee el contenido de los archivos enviados ni de la respuesta.
 
 ## Reportes
 
-Una línea por cambio de estado: `conectando`, `enviado`, `listo` o `bloqueado` con la causa.
+Una línea por cambio de estado: `connecting`, `sent`, `done` o `blocked` con la causa. Todo lo que imprime el script va en inglés.
 Al final, los archivos tocados, el resultado de los tests y el `diff --stat`.
 
 ## Reglas de seguridad
