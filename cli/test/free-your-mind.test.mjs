@@ -8,6 +8,7 @@ import {
   MAX_BUNDLE_BYTES,
   applyReplyFiles,
   readReplyFiles,
+  runRelayTask,
   checkFilePaths,
   packFileBundle,
 } from '../../.agents/skills/free-your-mind/scripts/relay.mjs';
@@ -112,5 +113,90 @@ describe('free-your-mind reply', () => {
     assert.equal(fs.readFileSync(path.join(repo, 'd/n.js'), 'utf8'), 'z\n');
     applyReplyFiles(repo, new Map([['a.js', 'second\n']]), snapshot);
     assert.equal(fs.readFileSync(path.join(repo, 'a.js'), 'utf8'), '\uFEFFsecond\r\n');
+  });
+});
+
+const SCRIPTS = path.resolve(import.meta.dirname, '..', '..', '.agents', 'skills', 'free-your-mind', 'scripts');
+
+function makeFakeModel(replies) {
+  const calls = { asks: [], closes: [] };
+  return {
+    calls,
+    openThread() {},
+    askModel(prompt, bundle) {
+      calls.asks.push({ prompt, bundle });
+      const reply = replies[Math.min(calls.asks.length - 1, replies.length - 1)];
+      if (reply instanceof Error) throw reply;
+      return { blocks: reply };
+    },
+    closeThread(options) {
+      calls.closes.push(options);
+    },
+  };
+}
+
+function runFake(model, overrides = {}) {
+  const repo = makeRepo({ 'a.js': 'old-secret-content\n' });
+  let output = '';
+  const code = runRelayTask({
+    repo,
+    task: 'change it',
+    readPaths: ['a.js'],
+    newPaths: ['b.js'],
+    model,
+    print: (line) => { output += `${line}\n`; },
+    ...overrides,
+  });
+  return { repo, code, output };
+}
+
+describe('free-your-mind relay', () => {
+  const reply = [block('a.js', 'fresh-content'), block('b.js', 'born')];
+
+  it('writes files and runs nothing without --test', () => {
+    const model = makeFakeModel([reply]);
+    const { repo, code, output } = runFake(model);
+    assert.equal(code, 0);
+    assert.equal(fs.readFileSync(path.join(repo, 'a.js'), 'utf8'), 'fresh-content\n');
+    for (const expected of ['enviado', 'listo', 'archivos: a.js, b.js', 'tests: no corrieron', 'nuevo: b.js']) {
+      assert.ok(output.includes(expected), expected);
+    }
+    assert.doesNotMatch(output, /fresh-content|old-secret-content/);
+    assert.match(model.calls.asks[0].prompt, /change it[\s\S]*FILE:[\s\S]*a\.js, b\.js/);
+    assert.deepEqual(model.calls.closes, [{ keepTab: false }]);
+  });
+
+  it('stops as soon as the tests pass', () => {
+    const model = makeFakeModel([reply]);
+    const { code, output } = runFake(model, { testCommand: 'node -e "process.exit(0)"' });
+    assert.equal(code, 0);
+    assert.match(output, /tests: pasan/);
+    assert.equal(model.calls.asks.length, 1);
+  });
+
+  it('asks for at most two fixes', () => {
+    const model = makeFakeModel([reply]);
+    const { code, output } = runFake(model, { testCommand: 'node -e "console.log(\'boom\');process.exit(1)"' });
+    assert.equal(code, 1);
+    assert.match(output, /tests: fallan/);
+    assert.equal(model.calls.asks.length, 3);
+    assert.deepEqual(model.calls.asks.slice(1).map((ask) => ask.bundle), [null, null]);
+    assert.match(model.calls.asks[1].prompt, /boom/);
+  });
+
+  it('reports a model failure as blocked and keeps the tab', () => {
+    const model = makeFakeModel([new Error('sin sesión')]);
+    const { code, output } = runFake(model);
+    assert.equal(code, 2);
+    assert.match(output, /bloqueado: sin sesión/);
+    assert.deepEqual(model.calls.closes, [{ keepTab: true }]);
+  });
+
+  it('runs when invoked through a symlinked folder', () => {
+    const link = path.join(makeTempDir(), 'linked');
+    fs.symlinkSync(SCRIPTS, link, 'junction');
+    const run = spawnSync(process.execPath, [path.join(link, 'relay.mjs')], { encoding: 'utf8' });
+    assert.equal(run.status, 2);
+    assert.match(run.stdout, /bloqueado: .*--task/);
   });
 });

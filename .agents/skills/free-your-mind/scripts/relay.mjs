@@ -3,8 +3,15 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 
 export const MAX_BUNDLE_BYTES = 500_000;
+const MAX_FIX_ROUNDS = 2;
+const TEST_OUTPUT_TAIL = 6000;
+const EXIT_DONE = 0;
+const EXIT_TESTS_FAIL = 1;
+const EXIT_BLOCKED = 2;
 
 const ENV_FILE = /^\.env(\..*)?$/i;
 
@@ -135,4 +142,109 @@ export function applyReplyFiles(repo, files, snapshot) {
   }
   for (const write of writes) snapshot.set(write.file, write.next);
   return writes.map((write) => write.file);
+}
+
+function writeFormatRules(allowed) {
+  return [
+    '',
+    'Reply format, strict: one fenced code block tagged text per file you change or create.',
+    'Its first line is exactly "FILE: <path>" and its last line is exactly "END: <path>".',
+    'Between them goes the COMPLETE final content: no diffs, no elisions.',
+    'No other code blocks. After the blocks, at most two sentences.',
+    `Allowed paths: ${allowed.join(', ')}`,
+  ].join('\n');
+}
+
+function runTestCommand(repo, command) {
+  const run = spawnSync(command, { cwd: repo, shell: true, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+  return { passed: run.status === 0, output: `${run.stdout}${run.stderr}` };
+}
+
+function reportChanges(repo, written, created, print) {
+  print(`archivos: ${written.join(', ')}`);
+  const changed = written.filter((file) => !created.includes(file));
+  if (changed.length > 0) {
+    const diff = spawnSync('git', ['diff', '--stat', '--', ...changed], { cwd: repo, encoding: 'utf8' });
+    if (diff.stdout.trim()) print(diff.stdout.trimEnd());
+  }
+  for (const file of written.filter((name) => created.includes(name))) {
+    const lines = fs.readFileSync(path.join(repo, file), 'utf8').split('\n').length - 1;
+    print(`nuevo: ${file} (${lines} líneas)`);
+  }
+}
+
+export function runRelayTask({ repo, task, readPaths, newPaths = [], testCommand, model, print }) {
+  const written = new Set();
+  let created = [];
+  let tests = 'no corrieron';
+  let blocked = null;
+  try {
+    const { read, create } = checkFilePaths(repo, readPaths, newPaths);
+    created = create;
+    const allowed = [...read, ...create];
+    const { bundle, snapshot } = packFileBundle(repo, read);
+    const rules = writeFormatRules(allowed);
+    model.openThread();
+    let prompt = `${task.trim()}\n${rules}`;
+    for (let round = 0; ; round += 1) {
+      print('enviado');
+      const { blocks } = model.askModel(prompt, round === 0 ? bundle : null);
+      for (const file of applyReplyFiles(repo, readReplyFiles(blocks, allowed), snapshot)) written.add(file);
+      if (!testCommand) break;
+      const result = runTestCommand(repo, testCommand);
+      tests = result.passed ? 'pasan' : 'fallan';
+      if (result.passed || round === MAX_FIX_ROUNDS) break;
+      prompt = `The tests fail. Fix it.\n\n${result.output.slice(-TEST_OUTPUT_TAIL)}\n${rules}`;
+    }
+  } catch (error) {
+    blocked = error.message;
+  }
+  try {
+    model.closeThread({ keepTab: blocked !== null });
+  } catch (error) {
+    print(`aviso: no se pudo cerrar el navegador: ${error.message}`);
+  }
+  print(blocked === null ? 'listo' : `bloqueado: ${blocked}`);
+  if (written.size > 0) reportChanges(repo, [...written], created, print);
+  print(`tests: ${tests}`);
+  if (blocked !== null) return EXIT_BLOCKED;
+  return tests === 'fallan' ? EXIT_TESTS_FAIL : EXIT_DONE;
+}
+
+async function main(argv) {
+  try {
+    const { values } = parseArgs({
+      args: argv,
+      options: {
+        task: { type: 'string' },
+        read: { type: 'string', multiple: true },
+        new: { type: 'string', multiple: true },
+        test: { type: 'string' },
+        repo: { type: 'string' },
+      },
+    });
+    if (!values.task || !(values.read || values.new)) {
+      throw new Error('uso: relay.mjs --task <archivo> --read <ruta> [--new <ruta>] [--test "<comando>"] [--repo <dir>]');
+    }
+    const top = spawnSync('git', ['rev-parse', '--show-toplevel'], { cwd: values.repo ?? process.cwd(), encoding: 'utf8' });
+    if (top.status !== 0) throw new Error('no es un repositorio git');
+    const task = fs.readFileSync(values.task, 'utf8');
+    const { createGeminiModel } = await import('./gemini.mjs');
+    return runRelayTask({
+      repo: path.resolve(top.stdout.trim()),
+      task,
+      readPaths: values.read ?? [],
+      newPaths: values.new ?? [],
+      testCommand: values.test,
+      model: createGeminiModel(),
+      print: (line) => console.log(line),
+    });
+  } catch (error) {
+    console.log(`bloqueado: ${error.message}`);
+    return EXIT_BLOCKED;
+  }
+}
+
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = await main(process.argv.slice(2));
 }
