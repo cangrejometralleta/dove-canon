@@ -26,6 +26,13 @@ Promedio de dos corridas por lado:
 Es una sola tarea, favorable al relevo, y Claude solo escribió más tests.
 La corrección tras tests fallidos no llegó a ejercitarse.
 
+## En una empresa
+
+Los tokens del cliente se cobran y el asiento de Gemini ya está pagado. Ahí está el mayor valor.
+
+- Cada asiento tiene cupos según la edición; no es ilimitado.
+- El adaptador solo conoce `gemini.google.com`. La app Gemini Enterprise es otro producto y necesitaría su propio adaptador.
+
 ## Alcance
 
 Entra:
@@ -79,8 +86,8 @@ Al final, los archivos tocados, el resultado de los tests y el `diff --stat`.
 ## Riesgos que se aceptan al aprobar
 
 - **Los tests ejecutan código escrito por Gemini, con los permisos de la persona.** Por eso solo corren si se pasa un comando de test. Sin comando, el script escribe y no ejecuta nada.
-- **El código sale hacia Google.** Según la configuración de actividad de la cuenta, puede revisarse o usarse. No usar con código de terceros sin permiso.
-- **Los términos de Google restringen cierto acceso automatizado.** No encontré una cláusula específica para la web de Gemini. El riesgo es sobre la cuenta.
+- **El código sale hacia Google.** En una cuenta personal, según la configuración de actividad, puede revisarse o usarse. En cuentas de empresa, Google indica que [no entrena con esos datos](https://knowledge.workspace.google.com/admin/gemini/gemini-for-google-workspace-faq). No usar con código de terceros sin permiso.
+- **Los términos de Google restringen cierto acceso automatizado.** No encontré una cláusula específica para la web de Gemini. El riesgo es sobre la cuenta. En empresa manda además su política, que puede bloquear la depuración remota.
 - **La conexión ve todo el perfil de Chrome**, no solo Gemini. Un perfil aparte lo limita.
 
 ## Criterios de aceptación
