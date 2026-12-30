@@ -10,7 +10,7 @@ const SESSION = 'free-your-mind';
 const APPROVAL_TIMEOUT_MS = 2 * 60 * 1000;
 const CALL_TIMEOUT_MS = 3 * 60 * 1000;
 const IDLE_DETACH_MS = 30 * 60 * 1000;
-const THREAD_URL = 'https://gemini.google.com/app';
+const GEMINI_THREAD_URL = 'https://gemini.google.com/app';
 const REPLY_TIMEOUT_MS = 5 * 60 * 1000;
 const STABLE_READS = 2;
 
@@ -121,10 +121,15 @@ function createToolRunner(workDir) {
   };
 }
 
-export function createGeminiModel({ runTool, workDir = path.join(os.homedir(), '.free-your-mind') } = {}) {
+export function createBrowserModel({
+  runTool,
+  workDir = path.join(os.homedir(), '.free-your-mind'),
+  threadUrl = GEMINI_THREAD_URL,
+  session = SESSION,
+} = {}) {
   const run = runTool ?? createToolRunner(workDir);
   const marker = `fym-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  const session = `-s=${SESSION}`;
+  const sessionArgument = `-s=${session}`;
   let runDir;
   let attached = false;
   let marked = false;
@@ -134,7 +139,7 @@ export function createGeminiModel({ runTool, workDir = path.join(os.homedir(), '
     calls += 1;
     const script = path.join(runDir, `call-${calls}.js`);
     fs.writeFileSync(script, source);
-    const output = run([session, 'run-code', '--filename', script, '--raw']).trim();
+    const output = run([sessionArgument, 'run-code', '--filename', script, '--raw']).trim();
     return output ? JSON.parse(output) : undefined;
   }
 
@@ -147,16 +152,16 @@ export function createGeminiModel({ runTool, workDir = path.join(os.homedir(), '
   return {
     openThread() {
       fs.mkdirSync(workDir, { recursive: true });
-      if (run(['list']).includes(`- ${SESSION}:`)) {
+      if (run(['list']).includes(`- ${session}:`)) {
         throw new Error(`another session is open; close it with: playwright-cli -s=${SESSION} detach`);
       }
       runDir = fs.mkdtempSync(path.join(workDir, 'run-'));
-      run(['attach', '--extension=chrome', `--session=${SESSION}`, `--idle-timeout=${IDLE_DETACH_MS}`]);
+      run(['attach', '--extension=chrome', `--session=${session}`, `--idle-timeout=${IDLE_DETACH_MS}`]);
       attached = true;
-      run([session, 'tab-new', THREAD_URL]);
+      run([sessionArgument, 'tab-new', threadUrl]);
       const url = String(runInBrowser(writeMarkScript(marker)));
-      if (url.split(/[?#]/)[0] !== THREAD_URL) {
-        throw new Error('no new Gemini chat opened (signed in?)');
+      if (url.split(/[?#]/)[0] !== threadUrl.split(/[?#]/)[0]) {
+        throw new Error('no new reasoning chat opened (signed in?)');
       }
       marked = true;
     },
@@ -182,7 +187,7 @@ export function createGeminiModel({ runTool, workDir = path.join(os.homedir(), '
         if (attached && marked && !keepTab) runInBrowser(writeOwnTabScript(marker, 'tab.close()'));
       } finally {
         try {
-          if (attached) run([session, 'detach']);
+          if (attached) run([sessionArgument, 'detach']);
         } finally {
           attached = false;
           if (runDir) fs.rmSync(runDir, { recursive: true, force: true });
@@ -192,4 +197,12 @@ export function createGeminiModel({ runTool, workDir = path.join(os.homedir(), '
       }
     },
   };
+}
+
+export function createGeminiModel(options = {}) {
+  return createBrowserModel({
+    ...options,
+    threadUrl: options.threadUrl ?? GEMINI_THREAD_URL,
+    session: options.session ?? SESSION,
+  });
 }

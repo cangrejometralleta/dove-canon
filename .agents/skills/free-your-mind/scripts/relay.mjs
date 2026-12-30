@@ -286,22 +286,32 @@ async function main(argv) {
         new: { type: 'string', multiple: true },
         test: { type: 'string' },
         repo: { type: 'string' },
+        provider: { type: 'string' },
       },
     });
     if (!values.task || !(values.read || values.new)) {
-      throw new Error('usage: relay.mjs --task <file> --read <path> [--new <path>] [--test "<command>"] [--repo <dir>]');
+      throw new Error('usage: relay.mjs --task <file> --read <path> [--new <path>] [--test "<command>"] [--repo <dir>] [--provider gemini|gemini-enterprise]');
     }
     const top = spawnSync('git', ['rev-parse', '--show-toplevel'], { cwd: values.repo ?? process.cwd(), encoding: 'utf8' });
     if (top.status !== 0) throw new Error('not a git repository');
     const task = fs.readFileSync(values.task, 'utf8');
-    const { createGeminiModel } = await import('./gemini.mjs');
+    const provider = values.provider ?? 'gemini';
+    if (provider !== 'gemini' && provider !== 'gemini-enterprise') {
+      throw new Error(`unknown provider: ${provider}`);
+    }
+    const modelModule = provider === 'gemini-enterprise'
+      ? await import('./gemini-enterprise.mjs')
+      : await import('./gemini.mjs');
+    const model = provider === 'gemini-enterprise'
+      ? modelModule.createGeminiEnterpriseModel()
+      : modelModule.createGeminiModel();
     return await runRelayTask({
       repo: path.resolve(top.stdout.trim()),
       task,
       readPaths: values.read ?? [],
       newPaths: values.new ?? [],
       testCommand: values.test,
-      model: createGeminiModel(),
+      model,
       print: (line) => console.log(line),
     });
   } catch (error) {

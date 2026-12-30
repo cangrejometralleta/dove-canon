@@ -38,6 +38,15 @@ node <this folder>/scripts/relay.mjs --task <file> \
   --read <path> --read <path> --new <path> --test "<command>"
 ```
 
+For Gemini Enterprise web, set `FREE_YOUR_MIND_ENTERPRISE_URL` to the
+authenticated app URL and select the provider:
+
+```sh
+FREE_YOUR_MIND_ENTERPRISE_URL="https://..." \
+node <this folder>/scripts/relay.mjs --provider gemini-enterprise \
+  --task <file> --read <path> --test "<command>"
+```
+
 4. Report what the script printed. Do not open the changed files
    unless the person asks.
 

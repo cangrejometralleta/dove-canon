@@ -14,6 +14,7 @@ import {
 } from '../../.agents/skills/free-your-mind/scripts/relay.mjs';
 
 import { createGeminiModel } from '../../.agents/skills/free-your-mind/scripts/gemini.mjs';
+import { createGeminiEnterpriseModel } from '../../.agents/skills/free-your-mind/scripts/gemini-enterprise.mjs';
 
 const tempDirs = [];
 
@@ -237,6 +238,22 @@ const makeTab = (marker) => ({
 });
 
 describe('free-your-mind Gemini adapter', () => {
+  it('requires an enterprise URL and uses a separate browser session', () => {
+    assert.throws(() => createGeminiEnterpriseModel({ threadUrl: '' }), /FREE_YOUR_MIND_ENTERPRISE_URL/);
+
+    const tool = makeFakeTool({ url: 'https://enterprise.example/app' });
+    const workDir = makeTempDir();
+    const model = createGeminiEnterpriseModel({
+      runTool: tool.runTool,
+      workDir,
+      threadUrl: 'https://enterprise.example/app',
+    });
+    model.openThread();
+    model.closeThread({ keepTab: true });
+    assert.ok(tool.commands.includes('attach'));
+    assert.ok(tool.commands.includes('detach'));
+  });
+
   it('refuses to share a browser session that is already open', () => {
     const { commands, model } = openFakeModel({ sessions: '- free-your-mind:\n  - status: open' });
     assert.throws(() => model.openThread(), /another session/);
@@ -277,7 +294,7 @@ describe('free-your-mind Gemini adapter', () => {
 
   it('never drives a tab that is not a new chat', () => {
     const { scripts, model } = openFakeModel({ url: 'https://accounts.google.com/signin' });
-    assert.throws(() => model.openThread(), /no new Gemini chat/);
+    assert.throws(() => model.openThread(), /no new reasoning chat/);
     model.closeThread({ keepTab: true });
     assert.equal(scripts.length, 1);
   });
