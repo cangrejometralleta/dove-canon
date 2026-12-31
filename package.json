@@ -4,7 +4,8 @@
   "description": "Installer and status CLI for Dove Canon and its portable agent skills.",
   "type": "module",
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "bin": {
     "dove": "cli/bin/dove.mjs"
@@ -29,7 +30,8 @@
   "scripts": {
     "build": "./cli/build.sh",
     "start": "./cli/run.sh",
-    "test": "node --test 'cli/test/**/*.test.mjs'"
+    "test": "node --test cli/test/dove.test.mjs cli/test/free-your-mind.test.mjs cli/test/ops.test.mjs",
+    "publish": "node cli/publish.mjs"
   },
   "keywords": [
     "dove-canon",

@@ -514,6 +514,19 @@ The full skill set may also be installed with `npx skills add`, but that does
 not install the agent or the Canon files its relative links point to. Use the
 clone or submodule route when you need the complete system.
 
+#### Publish the npm package
+
+The package is published as `@joacorandom/dove` to the public npm registry.
+Authenticate with `npm login` or `NODE_AUTH_TOKEN`, bump `package.json` to a
+new version, and run:
+
+```sh
+npm run publish -- --dry-run
+npm run publish
+```
+
+Publishing is limited to `main` and requires a clean working tree.
+
 ### Experience earns its way into the Canon
 
 Three stages carry a piece of life into the canon, and only the third one

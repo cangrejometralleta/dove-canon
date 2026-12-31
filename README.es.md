@@ -524,6 +524,19 @@ npx skills add cangrejometralleta/dove-canon#v2.2.0 --skill cadencia-dove-mini
 el agente ni los archivos del Canon a los que apuntan sus links relativos. Usa
 clone o submodule si necesitas el sistema completo.
 
+#### Publicar el paquete npm
+
+El paquete se publica como `@joacorandom/dove` en el registro público de npm.
+Autentícate con `npm login` o `NODE_AUTH_TOKEN`, sube `package.json` a una
+nueva versión y ejecuta:
+
+```sh
+npm run publish -- --dry-run
+npm run publish
+```
+
+La publicación se limita a `main` y exige un árbol de trabajo limpio.
+
 ### La experiencia se gana un lugar en el Canon
 
 Tres etapas llevan un pedazo de vida al canon, y solo la tercera se queda.
