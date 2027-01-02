@@ -5,10 +5,10 @@ description: "Hand the reasoning of a code task to the person's Gemini web sessi
 
 # FreeYourMind
 
-The Name Recalls *Free Your Mind* by En Vogue.
+The name recalls *Free Your Mind* by en Vogue.
 
-Gemini Reasons; the client only Carries.
-The saving Comes from what the client never reads.
+Gemini reasons; the client only carries.
+The saving comes from what the client never reads.
 
 ## Before the first Run
 
@@ -18,12 +18,12 @@ Ask before changing anything on the machine.
   [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm)
   Installed. No remote debugging is needed.
 - `npm install -g @playwright/cli@0.1.27`.
-- The person Approves each connection in the page the extension opens.
-  `PLAYWRIGHT_MCP_EXTENSION_TOKEN` can Skip that step; the person sets it
+- The person approves each connection in the page the extension opens.
+  `PLAYWRIGHT_MCP_EXTENSION_TOKEN` can skip that step; the person sets it
   in their environment, never in the chat.
   `PLAYWRIGHT_MCP_PROFILE_DIR_NAME` picks a profile other than the default.
-- The extension Controls the browser through its debugger, with the
-  person's sessions. The script Acts only on the tab it marks.
+- The extension controls the browser through its debugger, with the
+  person's sessions. The script acts only on the tab it marks.
 
 ## Run
 
@@ -38,7 +38,7 @@ node <this folder>/scripts/relay.mjs --task <file> \
   --read <path> --read <path> --new <path> --test "<command>"
 ```
 
-For Gemini Enterprise web, set `FREE_YOUR_MIND_ENTERPRISE_URL` to the
+For Gemini enterprise web, set `FREE_YOUR_MIND_ENTERPRISE_URL` to the
 authenticated app URL and select the provider:
 
 ```sh

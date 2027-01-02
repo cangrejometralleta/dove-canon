@@ -1,12 +1,12 @@
 # Emoji
 
-- An Emoji Earns its Place  
+- An emoji earns its place  
   only when it speeds up reading.
-- Use it to mark a State:  
-  ✅ could be Passed  
-  and ❌ could be Failed  
-- Keep it in output, comments and Docs,  
+- Use it to mark a state:  
+  ✅ could be passed  
+  and ❌ could be failed  
+- Keep it in output, comments and docs,  
   never in an identifier  
   or a key your code compares.  
-- One per Line at most.  
-  Two Compete, three are Noise.
+- One per line at most.  
+  Two compete, three are noise.

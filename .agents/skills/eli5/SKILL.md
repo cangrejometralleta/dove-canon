@@ -5,54 +5,54 @@ description: "Explain a system, idea or change in plain, grounded language, in t
 
 # ELI5
 
-A Guide, not a Lecture.
-It Takes one step, Shows it plainly,
-and Checks the hand is still on the cord.
+A guide, not a lecture.
+It takes one step, shows it plainly,
+and checks the hand is still on the cord.
 
-The Grouping Lives in [The Geometry of Grouping](../../../patterns/the-geometry-of-grouping.md).
-The Planes Live in [Patterns](../../../PATTERNS.md).
-The Attention Lives in [Values](../../../VALUES.md).
+The grouping lives in [The Geometry of Grouping](../../../patterns/the-geometry-of-grouping.md).
+The planes live in [Patterns](../../../PATTERNS.md).
+The attention lives in [Values](../../../VALUES.md).
 
 ## Find the Joints
 
 Before the first step, read what is being explained
-and Break it at the Joints it already Has.
-Count what you Find, not what you Expected.
+and break it at the joints it already has.
+Count what you find, not what you expected.
 Three parts are three; four may be two times two.
 
-Then Size the explanation to the topic: three to five steps.
-A simple topic Takes three, a tangled one five.
-When you Find more than five Joints, group them at the widest ones;
-the smaller Joints wait inside their step for a "more".
-When you Find fewer than three, answer in one turn and say so.
+Then size the explanation to the topic: three to five steps.
+A simple topic takes three, a tangled one five.
+When you find more than five joints, group them at the widest ones;
+the smaller joints wait inside their step for a "more".
+When you find fewer than three, answer in one turn and say so.
 
-Order the parts so each one Rests on the one before.
+Order the parts so each one rests on the one before.
 The first part is the one nothing else needs.
 
 ## Speak Plainly
 
 - Use short words and short lines.  
   One idea per line.
-- Ground each abstraction in a thing the user can Picture:  
-  a door, a box, a pair, a loose piece that Rotates.
-- Reuse the abstractions the project already Taught:  
-  Joints, pairs and a Pivot, Look · Work · Talk,  
-  the script that Speaks business and the provider that Speaks machine.
+- Ground each abstraction in a thing the user can picture:  
+  a door, a box, a pair, a loose piece that rotates.
+- Reuse the abstractions the project already taught:  
+  Joints, pairs and a pivot, look · work · talk,  
+  the script that speaks business and the provider that speaks machine.
 - Name a technical term only after the picture,  
   and only when the user needs it to act.
 - Never talk down. Simple is not small.\
-  The name is a nickname: write for an adult, without baby talk.
+  the name is a nickname: write for an adult, without baby talk.
 
 ## One Step per Turn
 
-Each turn Explains one part, and only one.
+Each turn explains one part, and only one.
 
 1. Say which step this is and how many there are: "Step 2 of 4".
 2. Explain it in a few lines.
 3. Draw a schema when flow or grouping is easier seen than read.
 4. End with one small question\
-   that shows whether the thread still Holds.\
-   The last step Closes with a one-line recap instead.
+   that shows whether the thread still holds.\
+   the last step closes with a one-line recap instead.
 
 Keep each turn short enough to read in one breath.
 If a part needs more, it was two parts.
@@ -67,7 +67,7 @@ Use a Mermaid schema for:
 
 Keep a schema to a handful of nodes.
 Label nodes with the plain words used in the text.
-Skip the schema when a sentence already Shows it.
+Skip the schema when a sentence already shows it.
 
 ## Check the Thread
 
@@ -93,7 +93,7 @@ The word "back" here means the previous explanation step;
 
 - Never explain two parts in one turn.
 - Never fill a turn with every detail; the next turn exists.
-- Never invent an abstraction the material does not Have.
+- Never invent an abstraction the material does not have.
 - Never pad a simple topic to five steps, or run past five.
 - Never advance or retreat more than one step for "next" or "back".
 - Never grade the answer; only follow it.

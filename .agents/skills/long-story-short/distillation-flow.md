@@ -1,9 +1,9 @@
 # The Distillation Flow
 
-> Draft. Written from one session of practice, not yet Weathered.
+> Draft. Written from one session of practice, not yet weathered.
 
-Chaos Fills the Passage; what Governs Drains it.
-This is how one Story leaves, in the Canon or in a code project.
+Chaos fills the passage; what governs drains it.
+This is how one story leaves, in the Canon or in a code project.
 
 ```mermaid
 flowchart TD
@@ -57,61 +57,61 @@ flowchart TD
     INDEX --> STOP["Stop · the commit is its own Request"]
 ```
 
-The project's index counts active Story documents, including
-substories. Source documents and source links do not count as Stories.
+The project's index counts active story documents, including
+substories. Source documents and source links do not count as stories.
 
 ## Two Maps, one Passage
 
-The Stages never change. The Destinations do.
+The stages never change. The destinations do.
 
-| Piece | The Canon | A Code Project |
+| Piece | The Canon | A code project |
 | --- | --- | --- |
 | raw life | `chaos/`, never committed | `chaos/` — logs, emails, transcripts |
-| the Door | `README.md` | a root `MEMORY.md` indexing `docs/` |
-| a Belief | `values/` | — |
-| a Decision | — | `docs/`, in every language the project Keeps |
-| a Rule | `rules/` | code, held by a Test |
-| a Root | `patterns/` | — |
-| a Promise | — | the API contract, such as `openapi.yaml` |
-| to Build | `stories/roadmap.md` | wherever the project tracks work |
+| the door | `README.md` | a root `MEMORY.md` indexing `docs/` |
+| a belief | `values/` | — |
+| a decision | — | `docs/`, in every language the project keeps |
+| a rule | `rules/` | code, held by a test |
+| a root | `patterns/` | — |
+| a promise | — | the API contract, such as `openapi.yaml` |
+| to build | `stories/roadmap.md` | wherever the project tracks work |
 
-A project Names its own map in its `STORY.md` diagram.  
-muchi-api was the first: a Decision, a Rule, a Promise.  
+A project names its own map in its `STORY.md` diagram.  
+muchi-api was the first: a decision, a rule, a promise.  
 Read that diagram before the table above.
 
-- In the Canon a Rule is Prose an agent Runs.  
-  In a code project a Rule is Code, and a Test is what makes it Executable.
-- In the Canon a Story is a lesson waiting.  
-  In a code project it may be work that has not stopped Moving.  
-  A Moving story never Drains early; it Leaves when the work does.
+- In the Canon a rule is prose an agent runs.  
+  In a code project a rule is code, and a test is what makes it executable.
+- In the Canon a story is a lesson waiting.  
+  In a code project it may be work that has not stopped moving.  
+  A moving story never drains early; it leaves when the work does.
 
 ## Three Questions
 
-Every Story Answers three, in this order:
+Every story answers three, in this order:
 
-1. **Can it move?** Its own `Distill when` line Decides.  
-   A Story Names its trigger when it is written;  
-   the Survey only Reads whether it has fired.
-2. **Is it already said?** Grep the Destinations before you write.  
-   A Story something already Answers is not knowledge; it is a reminder.  
-   It Leaves without adding a Line.
-3. **Where does it Govern?** The project's map, or not here at all.  
-   A to-do list for one project Belongs to that project.
+1. **Can it move?** Its own `Distill when` line decides.  
+   A story names its trigger when it is written;  
+   the survey only reads whether it has fired.
+2. **Is it already said?** Grep the destinations before you write.  
+   A story something already answers is not knowledge; it is a reminder.  
+   It leaves without adding a line.
+3. **Where does it govern?** The project's map, or not here at all.  
+   A to-do list for one project belongs to that project.
 
 ## What the first Session Found
 
 - *Own linter* and *Modular cluster with LiteLLM* were both  
-  things to Build. Neither was a Belief, so neither could reach the Canon.  
-  Together they Became one roadmap, and a slot Opened.
+  things to build. Neither was a belief, so neither could reach the Canon.  
+  Together they became one roadmap, and a slot opened.
 - *What the Muchi refactor left open* held three points.  
-  The Canon already Answered two; they were muchi-api's work, not ours.  
-  One real question Remained, waiting for a second adapter.
-- A merge lowers the active Count. A shortened Story still counts.
-  Around nine active Stories, review the list.
+  The Canon already answered two; they were muchi-api's work, not ours.  
+  One real question remained, waiting for a second adapter.
+- A merge lowers the active count. A shortened story still counts.
+  Around nine active stories, review the list.
 
 ## Open
 
-- Is `stories/roadmap.md` a Story, or a Stage of its own  
-  beside the Passage?
-- Should this Flow reach the README, under "How Context Becomes Canon",  
+- Is `stories/roadmap.md` a story, or a stage of its own  
+  beside the passage?
+- Should this flow reach the README, under "How Context Becomes Canon",  
   once a second session has used it?

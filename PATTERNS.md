@@ -3,7 +3,7 @@
 > Where behavior meets agent design,
 > and why the framework holds.
 >
-> Values Believes. This Remembers.
+> Values believes. This remembers.
 
 ## The Where, Divided
 

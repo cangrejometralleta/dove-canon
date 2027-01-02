@@ -1,17 +1,17 @@
 # Ritual as Belonging, not Belief
 
-- A shared Rhythm Creates Belonging
-  without Imposing a Story.
-- Offer the Gesture, let the other answer
-  with theirs. The Frame is Shared;
-  the Meaning stays Local.
+- A shared rhythm creates belonging
+  without imposing a story.
+- Offer the gesture, let the other answer
+  with theirs. The frame is shared;
+  the meaning stays local.
 - Three instances, three domains:
-  a Community that Mirrors Gestures
+  a community that mirrors gestures
   instead of asking questions,
-  a Household that Held weekend Practice
+  a household that held weekend practice
   and birthday ritual as belonging,
   and Tit-for-Tat — cooperate first,
   mirror the last move, forgive fast.
-- Who offers the Ritual Cooperates;
-  who imposes the Story Kidnaps.
+- Who offers the ritual cooperates;
+  who imposes the story kidnaps.
 Source: [Manifesto Influences](../references/manifesto-influences.md#named-sources).

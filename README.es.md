@@ -33,43 +33,43 @@
 
 [English](README.md)
 
-Dove Canon es un Harness para el trabajo compartido entre una Persona y un
-Agente. Existe para proteger tu atención, y lo hace de tres maneras: mantiene
-pequeño el siguiente Paso, mantiene el Estado fuera de tu cabeza y mantiene la
-Máquina dentro de su Autoridad.
+Dove Canon es un harness para el trabajo compartido entre una persona y un
+agente. Existe para proteger tu atención, y lo hace de tres maneras: mantiene
+pequeño el siguiente paso, mantiene el estado fuera de tu cabeza y mantiene la
+máquina dentro de su autoridad.
 
 No va a usar toda capacidad que le des, y ese es justamente el punto. Cada
 función extra es una cosa más que cargar en la mente antes de que te ayude.
-**Más es un Costo antes que una Función.**
+**Más es un costo antes que una función.**
 
-Este repositorio es un Manifiesto y una Base de código a la vez. Las Reglas
-dicen cómo un Agente debe leer, escribir y colaborar aquí. Los Valores y
-Patrones dicen por qué, para que puedas inspeccionar las razones y
+Este repositorio es un manifiesto y una base de código a la vez. Las reglas
+dicen cómo un agente debe leer, escribir y colaborar aquí. Los valores y
+patrones dicen por qué, para que puedas inspeccionar las razones y
 discutirlas.
 
-El Harness está hecho para volverse innecesario. Lo que debería quedar es el
-Aprendizaje.
+El harness está hecho para volverse innecesario. Lo que debería quedar es el
+aprendizaje.
 
 Estás en la entrada técnica. Si quieres saber por qué existen estas ideas, la
 [Presentación](docs/presentation.es.md) cuenta esa historia. Esta página
 muestra la arquitectura, las operaciones y los chequeos que las vuelven
-concretas. Los documentos enlazados están en inglés, salvo la Presentación.
+concretas. Los documentos enlazados están en inglés, salvo la presentación.
 
 ## Por dónde Empezar
 
-- Para entender el Manifiesto, lee [Values](VALUES.md), [Rules](RULES.md) y
+- Para entender el manifiesto, lee [Values](VALUES.md), [Rules](RULES.md) y
   [Patterns](PATTERNS.md).
-- Para trabajar como Agente, empieza en [AGENTS.md](AGENTS.md) y luego lee
+- Para trabajar como agente, empieza en [AGENTS.md](AGENTS.md) y luego lee
   [Rules](RULES.md).
-- Para ver las Reglas en ejecución, abre el
+- Para ver las reglas en ejecución, abre el
   [servicio School](examples/school/README.md).
 - Para instalar el Canon completo o solo la mini skill, ve a
   [Instalar Dove](#instalar-dove).
 
 ## Qué hace el Harness
 
-Las sesiones son desechables. El Harness es lo que les sobrevive: guarda el
-Contexto, acota lo que un Agente puede hacer a continuación y convierte la
+Las sesiones son desechables. El harness es lo que les sobrevive: guarda el
+contexto, acota lo que un agente puede hacer a continuación y convierte la
 experiencia repetida en un Canon que puedes inspeccionar.
 
 ```text
@@ -96,16 +96,16 @@ rutas.
 
 El conocimiento cruza el mismo tipo de frontera. La experiencia en bruto se
 queda en `chaos/`. Una vez quitada la persona, lo que queda puede volverse una
-Story. Solo el aprendizaje que sobrevive a la revisión se vuelve un Valor, una
-Regla o un Patrón. El Sistema puede generar y comparar; la Persona decide qué
+story. Solo el aprendizaje que sobrevive a la revisión se vuelve un valor, una
+regla o un patrón. El sistema puede generar y comparar; la persona decide qué
 gobierna.
 
-Los ejemplos son donde corren las Reglas de arquitectura. El servicio School se
-genera desde un Contrato, una Especificación y una Forma que viven fuera de su
+Los ejemplos son donde corren las reglas de arquitectura. El servicio school se
+genera desde un contrato, una especificación y una forma que viven fuera de su
 código, y sus versiones en Go, Java y TypeScript responden las mismas
 solicitudes de la misma manera.
 
-Lo que buscamos es un Trabajo que puedas entender, verificar y retomar después
+Lo que buscamos es un trabajo que puedas entender, verificar y retomar después
 de una interrupción.
 
 ## El Mapa del Repositorio
@@ -122,20 +122,20 @@ docs/       la Presentación, en inglés y en español
 stories/    STORY.md, stories/ y chaos/: contexto, aún no canon
 ```
 
-El resto de esta página sigue ese mapa. Primero el Manifiesto, después el
-código que lo corre, y al final las operaciones que un Agente realiza aquí.
+El resto de esta página sigue ese mapa. Primero el manifiesto, después el
+código que lo corre, y al final las operaciones que un agente realiza aquí.
 
 ## El Manifiesto
 
 Tres documentos lo sostienen: [Values](VALUES.md), [Rules](RULES.md) y
-[Patterns](PATTERNS.md). [AGENTS.md](AGENTS.md) dirige al Agente hacia el Canon
-actual y le indica leer primero las Reglas.
+[Patterns](PATTERNS.md). [AGENTS.md](AGENTS.md) dirige al agente hacia el Canon
+actual y le indica leer primero las reglas.
 
 ### Main es el único Canon
 
 El Canon es el head de `main`, y nada más. Los releases estables nombran
 snapshots útiles para distribuir, mientras `main` sigue siendo la fuente
-actual. Si tu proyecto fija un release, estás siguiendo un Fork, y está bien
+actual. Si tu proyecto fija un release, estás siguiendo un fork, y está bien
 mientras lo sepas. `1.0.0` es el UNTAG histórico y `v1.0.0` es el primer
 release estable. [The Head is the Canon](rules/the-head-is-the-canon.md)
 explica por qué.
@@ -154,14 +154,14 @@ posibles, y la comprensión vive en las interacciones.
 | 5 | 10 | Las relaciones dejan de ser contables |
 
 Tres es el último conteo donde ambas columnas coinciden y el menor que cierra
-un ciclo. Trata el Número como una Fuente de la que derivar. Cuando una
+un ciclo. Trata el número como una fuente de la que derivar. Cuando una
 situación tiene cuatro categorías, conserva las cuatro y dilo. Ver
 [Three over Four](patterns/three-over-four.md) y
 [Count me In](patterns/count-me-in.md).
 
-El tres no le pide al Sistema que haga menos porque menos sea virtuoso.
-Pregunta qué debe seguir Visible para que puedas entender, interrumpir y
-continuar el Trabajo.
+El tres no le pide al sistema que haga menos porque menos sea virtuoso.
+Pregunta qué debe seguir visible para que puedas entender, interrumpir y
+continuar el trabajo.
 
 ### Valores, Reglas y Patrones forman un ciclo
 
@@ -176,12 +176,12 @@ flowchart LR
     PATTERNS -- "la Raíz Fundamenta el Porqué" --> VALUES
 ```
 
-Una Regla debe poder ejecutarla un Agente, o es un Valor. Las Reglas son
-verificables y los Valores son interpretables. Una Regla marcada
+Una regla debe poder ejecutarla un agente, o es un valor. Las reglas son
+verificables y los valores son interpretables. Una regla marcada
 *Provisional* salió de una sola práctica, y el siguiente proyecto que la
 contradiga la borra.
 
-Una segunda lectura va del propósito a la acción en tres Capas:
+Una segunda lectura va del propósito a la acción en tres capas:
 
 ```mermaid
 flowchart TD
@@ -206,19 +206,19 @@ voz y [Emoji](rules/emoji.md) marca un estado, uno por línea como máximo.
 
 Cada regla que gobierna código corre en [examples](examples).
 [Show me the Code](patterns/show-me-the-code.md) explica por qué importa: una
-regla que no puedes compilar es un Valor con nombre de Regla.
+regla que no puedes compilar es un valor con nombre de regla.
 
 | Regla | Afirmación que se puede comprobar |
 | --- | --- |
-| [Layers](rules/layers.md) | El Core no nombra ningún vendor ni socket; el compilador sostiene la frontera. |
-| [Providers](rules/providers.md) | El Core declara una interfaz; un Port se nombra por la necesidad, nunca por el vendor. |
-| [Shapes](rules/shapes.md) | La entidad nunca es el DTO: Wire, Business y Storage son tres tipos. |
+| [Layers](rules/layers.md) | El core no nombra ningún vendor ni socket; el compilador sostiene la frontera. |
+| [Providers](rules/providers.md) | El core declara una interfaz; un port se nombra por la necesidad, nunca por el vendor. |
+| [Shapes](rules/shapes.md) | La entidad nunca es el DTO: wire, business y storage son tres tipos. |
 | [Failures](rules/failures.md) | Un fallo controlado lleva su respuesta; una sola función lo mapea a un status. |
 | [Constants](rules/constants.md) | Las constantes globales van separadas de la configuración y se validan al arrancar. |
 | [Scripts](rules/scripts.md) | Todo programa responde `build.sh` y `run.sh`, y cada uno rechaza lo que fallaría. |
 | [Entrypoints](rules/entrypoints.md) | Las puertas se declaran en una lista; un shim solo llama a la lógica. |
 | [Tests](rules/tests.md) | La expectativa se escribe explícita, y luego se prueba por mutación. |
-| [Naming](rules/naming.md) | Verbo + Sustantivo + contexto, tres palabras como máximo. |
+| [Naming](rules/naming.md) | Verbo + sustantivo + contexto, tres palabras como máximo. |
 | [Structure](rules/structure.md) | Tres tiempos por función, no tres saltos de línea. |
 
 ### El servicio School
@@ -286,18 +286,18 @@ Once líneas, tres tiempos: recibir, transformar y devolver.
 | Chequeo | Comando |
 | --- | --- |
 | Pares de traducción intactos | el loop de [Translations](rules/translations.md) no imprime nada |
-| El Core no importa vendors | `go list -deps ./school` en `examples/school/go`; el test de frontera en `java/` y `ts/` |
+| El core no importa vendors | `go list -deps ./school` en `examples/school/go`; el test de frontera en `java/` y `ts/` |
 | Los ejemplos compilan y pasan | `./build.sh` en cada directorio de ejemplo |
 
 ## Las Operaciones
 
-Todo lo que hay bajo `.agents/` es algo que un Agente hace aquí: un agente,
+Todo lo que hay bajo `.agents/` es algo que un agente hace aquí: un agente,
 Dove, y las skills que le dan nombre al trabajo recurrente.
 
 ### Dove da un paso acotado
 
 [Dove](.agents/agents/dove.md) lee una explicación a través del manifiesto,
-nombra el Patrón y da un paso acotado. Interpreta en lugar de revisar: no
+nombra el patrón y da un paso acotado. Interpreta en lugar de revisar: no
 devuelve hallazgos ni ordena nada por severidad.
 
 | Pieza | Dónde |
@@ -311,11 +311,11 @@ devuelve hallazgos ni ordena nada por severidad.
 El flujo es un filtro: cada paso quita lo que el siguiente no necesita.
 
 1. **Escuchar** lee solo lo que el pedido nombra, y no pregunta nada que pueda leer.
-2. **Ver** cuenta la Forma que se repite: una vez es un detalle, dos un hábito, tres un Patrón.
+2. **Ver** cuenta la forma que se repite: una vez es un detalle, dos un hábito, tres un patrón.
 3. **Esbozar** señala como máximo dos lugares por desenredar, cada uno con su costo.
 4. **Tirar** toma el primer hilo, nombra el paso anterior y el siguiente, y se detiene.
 
-Cada turno es un cordel con tres nudos: **Tema**, **Perspectiva** y
+Cada turno es un cordel con tres nudos: **tema**, **perspectiva** y
 **Remate**. Cuando le entregas tres hilos, tira de uno y nombra los otros dos.
 
 Sus límites son explícitos:
@@ -332,11 +332,11 @@ resumir la sesión desde el TIL o recap de YoYoYo anterior. La despedida
 resumen de tres actos. Cuando una digresión deja pendiente el
 propósito original, Dove ofrece `sexy back` para volver. En conversación usa
 mayúsculas normales y deja que los tres tiempos guíen la respuesta sin repetir
-sus etiquetas. El Quipu detrás de esa forma del turno se cuenta en la
+sus etiquetas. El quipu detrás de esa forma del turno se cuenta en la
 [Presentación](docs/presentation.es.md).
 
 Los nombres son canciones a propósito. `sexy back` recuerda *SexyBack* de
-Justin Timberlake, porque un Quipu se puede enrollar, y `bye-bye-bye` recuerda
+Justin Timberlake, porque un quipu se puede enrollar, y `bye-bye-bye` recuerda
 *Bye Bye Bye* de NSYNC, porque una despedida debería ser fácil de recordar.
 
 ### El primer benchmark encuentra brevedad, todavía no superioridad
@@ -371,10 +371,10 @@ DeLaCase apagado quedó por debajo. La
 [segunda corrida](references/cadencia-dove-token-benchmark.md#second-run-sonnet-at-high-effort-five-conditions-with-a-quality-check)
 detalla sus límites, entre ellos doce resúmenes por condición y un solo juez.
 
-Ninguna corrida puso un Control negativo junto a su resultado: vanilla es una
-línea base, no un Control hecho para fallar o quedarse plano.
+Ninguna corrida puso un control negativo junto a su resultado: vanilla es una
+línea base, no un control hecho para fallar o quedarse plano.
 [Experiments](rules/experiments.md) pide uno antes de que un indicador cuente
-como Medición, así que la próxima corrida debería llevarlo.
+como medición, así que la próxima corrida debería llevarlo.
 
 ### Las skills le dan nombre al trabajo recurrente
 
@@ -392,14 +392,14 @@ Cada skill es una operación, y su archivo enlazado guarda los detalles.
 | Una edición o decisión durable; `save progress`, `record where we are`, `guarda el progreso` o `anota dónde vamos` | [remember-the-day](.agents/skills/remember-the-day/SKILL.md) | Guarda el hilo en `.handoff.md` durante el trabajo. |
 | `til`, `TIL`, `what did we learn today?`, `what did we figure out?` o pedir un resumen de la sesión | [til](.agents/skills/til/SKILL.md) | Resume la sesión desde el último recap TIL o YoYoYo, en tres actos breves. |
 | `move this thread to another repo` o `carry this work over` | [bye-bye-bye](.agents/skills/bye-bye-bye/references/transfer.md) | Entrega un `.handoff.md` listo para copiar; no hace falta la ruta de destino. |
-| Cambia el código o un requisito cambia la forma de una app | [like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) | Aplica las Rules de código (`dev`) y lee el flujo de diseño si el requisito cambia la forma de la app. |
-| `qa`, probar una API contra su Spec o correr smoke y fuzzy testing | [cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) | Verifica un contrato o Spec OpenAPI desde fuera (ciclo `qa` + `dev`) con IDs encadenados, fuzzing con semilla y preguntas en lenguaje llano. |
+| Cambia el código o un requisito cambia la forma de una app | [like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) | Aplica las rules de código (`dev`) y lee el flujo de diseño si el requisito cambia la forma de la app. |
+| `qa`, probar una API contra su spec o correr smoke y fuzzy testing | [cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) | Verifica un contrato o spec OpenAPI desde fuera (ciclo `qa` + `dev`) con IDs encadenados, fuzzing con semilla y preguntas en lenguaje llano. |
 | `free your mind`, `delega a Gemini` o `que lo razone Gemini` | [free-your-mind](.agents/skills/free-your-mind/SKILL.md) | Delega el razonamiento de una tarea de código a tu sesión web de Gemini y aplica los archivos devueltos sin que el cliente los lea. |
 | `I'm stuck`, `what's blocking us?`, `how do we get unstuck?`, `this isn't working`, `estoy atascado`, `no avanzamos` o razonamiento repetido | [say-no-go](.agents/skills/say-no-go/SKILL.md) | Detiene el trabajo bloqueado o los ciclos repetidos, nombra lo que falta y para sin agregar un «pero». |
 | Un cambio empieza a crecer | [2-become-1](.agents/skills/2-become-1/SKILL.md) | Revisa si una sola intención aún sostiene el cambio. |
 | Pedir las stories pendientes | [long-story-short](.agents/skills/long-story-short/SKILL.md) | Ordena las stories por lo que esperan y destila la que elijas. |
-| Pedir una revisión rápida de tareas | [stories-mini](.agents/skills/stories-mini/SKILL.md) | Revisa las Historias y otras fuentes del proyecto, y ordena el trabajo por prioridad y complejidad. |
-| Organizar cambios en commits por feature, separar el trabajo en commits o commitear y pushear | [push-it](.agents/skills/push-it/SKILL.md) | Agrupa y valida cada feature, la commitea y luego pushea una vez al upstream configurado en cualquier rama, sin confirmación adicional si Git lo acepta, y luego hace deploy o publica con el mecanismo que el proyecto ya tiene configurado (p. ej. GitHub Pages); avisa el destino y el resultado del deploy como advertencias. |
+| Pedir una revisión rápida de tareas | [stories-mini](.agents/skills/stories-mini/SKILL.md) | Revisa las historias y otras fuentes del proyecto, y ordena el trabajo por prioridad y complejidad. |
+| Organizar cambios en commits por feature, separar el trabajo en commits o commitear y pushear | [push-it](.agents/skills/push-it/SKILL.md) | Agrupa y valida cada feature, la commitea y luego pushea una vez al upstream configurado en cualquier rama, sin confirmación adicional si Git lo acepta, y luego hace deploy o publica con el mecanismo que el proyecto ya tiene configurado (p. ej. GitHub pages); avisa el destino y el resultado del deploy como advertencias. |
 | `bye dove`, `chao dove`, `I'm done for now`, `let's wrap up`, `hasta aquí por hoy`, `lo dejamos aquí` o pedir un handoff | [bye-bye-bye](.agents/skills/bye-bye-bye/SKILL.md) | Expande el checkpoint, termina con un resumen TIL de tres actos y se detiene. |
 | Un secreto pudo entrar al historial, como una API key commiteada por error, o hay que quitar la marca de un vendor | [dirrty](.agents/skills/dirrty/SKILL.md) | Detecta, confirma y purga un valor exacto de archivos e historial; también quita la autoría de vendors como último recurso. |
 
@@ -415,8 +415,8 @@ uno su propio pedido.
 
 ### Instalar Dove
 
-Elige el Canon completo si quieres el agente Dove, sus skills y las Reglas,
-Valores y Patrones a los que apuntan. Elige la mini skill si solo quieres la
+Elige el Canon completo si quieres el agente Dove, sus skills y las reglas,
+valores y patrones a los que apuntan. Elige la mini skill si solo quieres la
 voz conversacional breve de Dove en un proyecto existente.
 
 #### CLI instalador: `@joacorandom/dove`
@@ -455,7 +455,7 @@ git submodule add https://github.com/cangrejometralleta/dove-canon.git vendor/do
 ```
 
 Después enlaza el agente y las skills compartidas en las carpetas que el
-cliente descubre. Desde la raíz del proyecto, para Claude Code:
+cliente descubre. Desde la raíz del proyecto, para Claude code:
 
 ```sh
 mkdir -p .claude
@@ -526,33 +526,33 @@ flowchart LR
     CHAOS -- "Quitar la Persona" --> STORY -- "Quitar la Historia" --> CANON
 ```
 
-- Una creencia va a Values, una regla que un agente puede correr va a Rules, una raíz va a Patterns.
+- Una creencia va a values, una regla que un agente puede correr va a rules, una raíz va a patterns.
 - Una story espera evidencia, trabajo aún en movimiento o una decisión: BLOCKED.
-- Alrededor de nueve Historias activas, revisa la lista y destila las que estén listas.
+- Alrededor de nueve historias activas, revisa la lista y destila las que estén listas.
 - `chaos/` tiene su propio `.gitignore`, y solo su ejemplo se publica.
 - En un proyecto de código, una decisión aterriza en `docs/`, una regla en código sostenido por un test, una promesa en el contrato de la API.
 
-Un Stories vacío significa que el canon está al día.
+Un stories vacío significa que el canon está al día.
 [long-story-short](.agents/skills/long-story-short/SKILL.md) las ordena, una
 por turno.
 
 ### Los agentes necesitan autoridad explícita
 
-Un Agente necesita una Sociedad: autoridad explícita, señales independientes,
+Un agente necesita una sociedad: autoridad explícita, señales independientes,
 el derecho a detenerse y un humano a quien escalar.
 [Coercion](rules/coercion.md) guarda las reglas. Nadie inventa permiso, nadie
 toma represalias, y la presión no puede hacer parecer necesario un daño.
 
-[Cat and Mouse](rules/cat-and-mouse.md) aplica la misma Sociedad a una
+[Cat and Mouse](rules/cat-and-mouse.md) aplica la misma sociedad a una
 construcción. `dev` entrega un cambio y `qa` intenta romperlo desde el
-Contrato que vive fuera del código. Ninguno modifica el Contrato por sí solo, y
+contrato que vive fuera del código. Ninguno modifica el contrato por sí solo, y
 cualquier desacuerdo, o cualquier propuesta que relaje una garantía, va a la
-Persona.
+persona.
 
 ## El Nombre
 
-**Dove** es el Agente; el **Canon** es el cuerpo compartido de Valores, Reglas y
-Patrones que sigue. Juntos nombran este proyecto. El slug del repositorio es
+**Dove** es el agente; el **Canon** es el cuerpo compartido de valores, reglas y
+patrones que sigue. Juntos nombran este proyecto. El slug del repositorio es
 `dove-canon`.
 
 El nombre anterior, OneTwoThree, nació de *The Magic Number*, de De La Soul.

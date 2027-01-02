@@ -1,37 +1,37 @@
 # Unbrand
 
-- The Work carries the Change,  
-  never the Name of a Tool that only Imposed itself.
-- No Co-author, Session link or Generated-by line  
+- The work carries the change,  
+  never the name of a tool that only imposed itself.
+- No co-author, session link or generated-by line  
   in a commit or a pull request.
-- No Signature in a file,  
-  a comment or a Document.
-- Naming a Vendor is allowed where it is the subject,  
-  as in an Adapter,  
-  and never where it is only the Author.
+- No signature in a file,  
+  a comment or a document.
+- Naming a vendor is allowed where it is the subject,  
+  as in an adapter,  
+  and never where it is only the author.
 - Less is more,  
-  and the Agent is the first to Leave.
-- The Why Lives in [Values](../VALUES.md):  
-  the Service is not the Product.
-- History is Appreciated,  
-  so Unbranding the Past is a last Resort.  
-  Rewriting it Changes every Hash,  
-  [Dirrty](../.agents/skills/dirrty/SKILL.md) does it with a Bundle and a Confirmation.
+  and the agent is the first to leave.
+- The why lives in [Values](../VALUES.md):  
+  the service is not the product.
+- History is appreciated,  
+  so unbranding the past is a last resort.  
+  Rewriting it changes every hash,  
+  [Dirrty](../.agents/skills/dirrty/SKILL.md) does it with a bundle and a confirmation.
 
 ## Whose Name Leaves
 
-- Unbrand answers a big Vendor that Imposes its Part,  
-  a Trailer added by default and never asked for.
-- A Person is not a Vendor.  
-  A real Collaborator keeps the Credit of the Work,  
-  and no Rewrite Folds it into the Owner.
-- A Name Given on Purpose stays.  
-  When it is not clear whose Name it is, Leave it.
+- Unbrand answers a big vendor that imposes its part,  
+  a trailer added by default and never asked for.
+- A person is not a vendor.  
+  A real collaborator keeps the credit of the work,  
+  and no rewrite folds it into the owner.
+- A name given on purpose stays.  
+  When it is not clear whose name it is, leave it.
 
 ## Two Faces, one Rule
 
-- The Words stay unsigned,  
-  and the Files stay unrepeated.
-- A vendor Entrance is a Link, never a copy,  
-  so no Brand owns a Folder of its own.
-  [Vendor Integration](vendor-integration.md) Holds the Links.
+- The words stay unsigned,  
+  and the files stay unrepeated.
+- A vendor entrance is a link, never a copy,  
+  so no brand owns a folder of its own.
+  [Vendor Integration](vendor-integration.md) Holds the links.

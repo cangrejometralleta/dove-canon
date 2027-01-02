@@ -1,8 +1,8 @@
 # Shapes
 
-- The Entity is never the DTO.  
-  One Shape Arrives Untrusted; the other holds the truth.
-- Three Shapes Carry one Record,  
+- The entity is never the DTO.  
+  One shape arrives untrusted; the other holds the truth.
+- Three shapes carry one record,  
   and each one answers to a different layer.
 
 ```text
@@ -11,18 +11,18 @@ Student       the Business  trusted, named types
 StudentRow    the Storage   trusted, table types
 ```
 
-- Bind the wire Shape, never the entity.  
+- Bind the wire shape, never the entity.  
   A framework that fills an entity from a body  
-  Hands the caller a setter for every column.
-- The Identity comes from the Path or the Store,  
+  hands the caller a setter for every column.
+- The identity comes from the path or the store,  
   never from the body.  
-  A client that can send an ID can Overwrite a stranger.
-- The weak Shape holds Strings where the strong shape holds Types.  
-  Promotion is the Border, and it belongs to the core.
-- One crossing each way, both Named.  
-  Build Promotes, render demotes.
-- A Shape that serves two Layers serves neither.  
-  It grows the Fields of both and the guarantees of one.
+  A client that can send an ID can overwrite a stranger.
+- The weak shape holds strings where the strong shape holds types.  
+  Promotion is the border, and it belongs to the core.
+- One crossing each way, both named.  
+  Build promotes, render demotes.
+- A shape that serves two layers serves neither.  
+  It grows the fields of both and the guarantees of one.
 
 ```java
 // The before Binds the entity, so the wire reaches the table.
@@ -41,6 +41,6 @@ func (a Handler) readStudentBody(req transport.Request, id school.StudentID) (sc
 }
 ```
 
-The Annotation Saved four Lines and spent the boundary.  
-Both versions Live in [examples/school](../examples/school),  
+The annotation saved four lines and spent the boundary.  
+Both versions live in [examples/school](../examples/school),  
 the before read in [BEFORE.md](../examples/school/BEFORE.md).

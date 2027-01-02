@@ -1,24 +1,24 @@
 # Experiments
 
-> Provisional. Written from practice, not yet Weathered.
+> Provisional. Written from practice, not yet weathered.
 
-- Measure nothing without a Blank.  
-  A Gauge that climbs without a negative Control measures Drift, Noise or Memory,  
-  never the Change you think you tested.
-- Design a Control that must Fail, Stay flat or Notice what is absent.  
-  When the Control matches the Treatment,  
-  the Instrument lost its Edge before the trial Began.
-- Watch for a Ceiling on the Instrument too.  
-  A strong Reader scoring every Sample at the top  
-  hides the Difference a lighter Reader or a narrower Budget would expose.
-- State the Control beside the Result.  
-  An experiment that runs only the active Case reports a Story,  
-  never a Measurement.
+- Measure nothing without a blank.  
+  A gauge that climbs without a negative control measures drift, noise or memory,  
+  never the change you think you tested.
+- Design a control that must fail, stay flat or notice what is absent.  
+  When the control matches the treatment,  
+  the instrument lost its edge before the trial began.
+- Watch for a ceiling on the instrument too.  
+  A strong reader scoring every sample at the top  
+  hides the difference a lighter reader or a narrower budget would expose.
+- State the control beside the result.  
+  An experiment that runs only the active case reports a story,  
+  never a measurement.
 
-A vessel that Collects gas during a window where the Culture cannot Act  
-looks busy if nobody sets an empty Vessel beside it.  
-[Tests](tests.md) Checks code the same Way:  
-break the Rule, and see whether the Watch still Rings.
+A vessel that collects gas during a window where the culture cannot act  
+looks busy if nobody sets an empty vessel beside it.  
+[Tests](tests.md) Checks code the same way:  
+break the rule, and see whether the watch still rings.
 
 This rule is *Provisional*.  
-It came from one practice and has not yet Survived a second.
+It came from one practice and has not yet survived a second.

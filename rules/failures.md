@@ -1,31 +1,31 @@
 # Failures
 
-> Provisional. Written from practice, not yet Weathered.
+> Provisional. Written from practice, not yet weathered.
 
-- A Failure the program expected Carries its own Answer.  
-  Declare the Answer beside the reason, once.
-- One Type Holds both Halves.  
-  The Reason is for the Reader; the Answer is for the Caller.
-- Name the Failure by the case, never by the number.  
-  *Rut Taken* is a business Fact.  
+- A failure the program expected carries its own answer.  
+  Declare the answer beside the reason, once.
+- One type holds both halves.  
+  The reason is for the reader; the answer is for the caller.
+- Name the failure by the case, never by the number.  
+  *Rut Taken* is a business fact.  
   *Conflict* is only how it ends.
 
 ```go
 ErrRutTaken = faults.ReportTakenValue("rut is already Registered")
 ```
 
-- A Failure carrying no Answer was never Controlled.  
-  It Answers five hundred, because it is ours.
-- Never guess on the Caller's behalf.  
+- A failure carrying no answer was never controlled.  
+  It answers five hundred, because it is ours.
+- Never guess on the caller's behalf.  
   A driver error reaching the edge as four hundred  
   Blames the caller for our own break.
-- One Function turns a Failure into a Number,  
+- One function turns a failure into a number,  
   and the whole program holds exactly one.
-- A constructor per kind Reads better than a field.  
+- A constructor per kind reads better than a field.  
   *RefuseInvalidInput* Names the move; `status: 400` only sets it.
-- The Guard Answers one Way and explains nothing.  
-  A caller who cannot prove itself Learns only that.
+- The guard answers one way and explains nothing.  
+  A caller who cannot prove itself learns only that.
 
-Grep the Codebase for the mapping.  
-One hit is the Rule working.  
-Two hits is a Decision that drifted.
+Grep the codebase for the mapping.  
+One hit is the rule working.  
+Two hits is a decision that drifted.

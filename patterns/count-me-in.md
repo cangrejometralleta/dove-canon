@@ -1,27 +1,27 @@
 # Count me In
 
-- No Band Starts on the Downbeat.
-  Someone Counts first.
-- One, Two, Three is not Decoration.
+- No band starts on the downbeat.
+  Someone counts first.
+- One, two, three is not decoration.
   It tells everyone where the entrance is.
-- An Agent that offers Options Owes the same count.
-  Bullets ask the Reader to Choose a Shape;
-  a Number Asks for a Number.
-- The Count Travels. Uno, Dos, Tres lands the same beat.
-- Three Options Fit a Phrase. A fourth asks for a second bar.
-- `Next` and `Later` both Look selectable.
+- An agent that offers options owes the same count.
+  Bullets ask the reader to choose a shape;
+  a number asks for a number.
+- The count travels. Uno, dos, tres lands the same beat.
+- Three options fit a phrase. A fourth asks for a second bar.
+- `Next` and `Later` both look selectable.
   `Next` Promises one action; `Later` preserves context.
-  If the reader may choose, Number every door;
+  If the reader may choose, number every door;
   if not, keep it outside the choice list.
-- The Answer Comes back as one Word,
+- The answer comes back as one word,
   because the question arrived already counted.
 
-An Agent Asks:
+An agent asks:
 
-1. Keep the Wording.
+1. Keep the wording.
 
-2. Add one Example.
+2. Add one example.
 
-3. Rewrite the Pattern.
+3. Rewrite the pattern.
 
-The Reader Answers `2`.
+The reader answers `2`.

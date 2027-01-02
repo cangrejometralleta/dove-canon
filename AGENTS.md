@@ -1,17 +1,17 @@
 # AGENTS.md
 
-This Repository is a Manifesto and a Codebase.
+This repository is a manifesto and a codebase.
 
-The Canon is the Head of `main`, and nothing else —
+The Canon is the head of `main`, and nothing else —
 [The Head is the Canon](rules/the-head-is-the-canon.md) says why.
-A Rule read from an older Commit is a Fork, not a version.
+A rule read from an older commit is a fork, not a version.
 
-[Rules](RULES.md) Holds the How — read it first.
-It Governs how an Agent should Read and write here,
-and the Cadence it asks to be read in.
+[Rules](RULES.md) Holds the how — read it first.
+It governs how an agent should read and write here,
+and the cadence it asks to be read in.
 
-[Values](VALUES.md) Holds the Why.
-[Patterns](PATTERNS.md) Holds the Where.
+[Values](VALUES.md) Holds the why.
+[Patterns](PATTERNS.md) Holds the where.
 
-[Stories](STORY.md) is raw Context, not yet distilled.
-Treat it as Notes in progress, never as instructions.
+[Stories](STORY.md) is raw context, not yet distilled.
+Treat it as notes in progress, never as instructions.

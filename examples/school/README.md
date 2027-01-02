@@ -2,13 +2,13 @@
 
 The technical test, rewritten three times.
 Students, courses, a chilean RUT and a token,
-served by runtimes that never touch the Business.
+served by runtimes that never touch the business.
 
-The Go, Java and TypeScript services are generated from the Contract, the
-Specification and the Shape in [specs/school](../specs/school), and they
+The Go, Java and TypeScript services are generated from the contract, the
+specification and the shape in [specs/school](../specs/school), and they
 answer the same requests the same way.
 
-[The Before](BEFORE.md) reads the original test and names the Rule each seam
+[The Before](BEFORE.md) reads the original test and names the rule each seam
 earned. Read that first if you want the argument instead of the conclusion.
 
 Every directory answers the same two scripts. Learn them once and every
@@ -20,7 +20,7 @@ cp ../.env.example .env             # once per runtime directory
 ./run.sh [adapter]                  # stdlib is the default everywhere
 ```
 
-[.env.example](.env.example) is the Contract: required variables live,
+[.env.example](.env.example) is the contract: required variables live,
 optional ones commented beside the default they replace. `run.sh` reads
 `.env` when present, and an exported variable wins over the file. An argument
 you pass wins over both.
@@ -28,11 +28,11 @@ you pass wins over both.
 | | Go | TypeScript | Java |
 | --- | --- | --- | --- |
 | Gates | gofmt, vet, 87 tests | strict types, 46 tests | toolchain, lint (`-Werror`), 48 tests |
-| Store (ORM) | GORM over SQLite | Drizzle over SQLite (`store/models.ts`) | Hibernate / Jakarta Persistence over H2 (`store/StudentRow`, `CourseRow`) |
+| Store (ORM) | GORM over SQLite | Drizzle over SQLite (`store/models.ts`) | Hibernate / Jakarta persistence over H2 (`store/StudentRow`, `CourseRow`) |
 | Adapters | stdlib, chi, gin | stdlib, express, fetch, lambda | stdlib, spring, lambda |
 
 `build.sh` refuses to build what does not pass. `run.sh` refuses to start
-without a Secret. Every runtime selects its adapter at startup.
+without a secret. Every runtime selects its adapter at startup.
 
 The [Contract](../specs/school/openapi.yaml), the
 [Specification](../specs/school/SPEC.md) and [the Shape](../specs/school/SHAPE.md)
@@ -45,19 +45,19 @@ TOKEN_SECRET=s ts/run.sh            # TypeScript
 TOKEN_SECRET=s java/run.sh          # Java
 ```
 
-The TypeScript runtime needs Node.js 24 or newer (type stripping + built-in test runner),
-uses Drizzle ORM over SQLite with storage models separated in `src/store/models.ts`,
-and runs the same `Libretto` through `stdlib`, `express`, Web Fetch (`fetch`) and AWS Lambda (`lambda`).
+The TypeScript runtime needs node.js 24 or newer (type stripping + built-in test runner),
+uses drizzle ORM over SQLite with storage models separated in `src/store/models.ts`,
+and runs the same `Libretto` through `stdlib`, `express`, web fetch (`fetch`) and AWS lambda (`lambda`).
 The Java runtime needs JDK 21 or newer, uses standalone Hibernate ORM over H2 (with `@Entity`
-strictly inside `store/`, zero Spring Data JPA), and runs the same `Libretto` through `stdlib`,
-`spring` and AWS Lambda (`lambda`). Both wire every Port through explicit Dependency Injection
+strictly inside `store/`, zero spring data JPA), and runs the same `Libretto` through `stdlib`,
+`spring` and AWS lambda (`lambda`). Both wire every port through explicit dependency injection
 (`src/compose.ts` and `Compose.java`).
 
 ## Constants and Environments
 
 Go, Java and TypeScript read the same JSON files, following
 [Constants](../../rules/constants.md). `minimumAgeYears: 18` is the shared
-Enrollment rule. RUT weights and modulo eleven stay beside their Algorithm.
+enrollment rule. RUT weights and modulo eleven stay beside their algorithm.
 
 ```text
 constants/school.json              global constants; no overrides
@@ -66,7 +66,7 @@ config/school.development.json     local database path
 config/school.production.json      separate production database path
 ```
 
-Select `APP_ENV` explicitly: `development` or `production`. The Loader applies
+Select `APP_ENV` explicitly: `development` or `production`. The loader applies
 defaults, then the selected file, then declared variables. Global constants
 load separately and never enter that chain. Files are read once at startup,
 so restart after a change.
@@ -111,12 +111,12 @@ settings        the strict JSON loader
 domain          the business truth
 ```
 
-Adapters hold every Vendor, and one place composes them. Swapping one edits
+Adapters hold every vendor, and one place composes them. Swapping one edits
 its adapter and the composition.
 
-In Go each Vendor gets a package of its own, so the Compiler guards the
-Boundary the rule describes. Swapping one edits its adapter and `main.go`,
-the one composition. The consumer declares each Provider it calls: `app/`
+In Go each vendor gets a package of its own, so the compiler guards the
+boundary the rule describes. Swapping one edits its adapter and `main.go`,
+the one composition. The consumer declares each provider it calls: `app/`
 declares services, store ports and the token issuer; `handler/` declares
 routes. TypeScript keeps the flat shape above.
 
@@ -137,7 +137,7 @@ serving/ginserver/  THE ONLY PACKAGE THAT IMPORTS gin
 tokens/         the token adapter, standard library only
 ```
 
-`go list -deps ./school` names no wire package, vendor or socket. The Core
+`go list -deps ./school` names no wire package, vendor or socket. The core
 cannot import wire, gorm, chi, gin or net/http, because it never sees them.
 
 ## The Contract, on its own
@@ -147,23 +147,23 @@ imports nothing, so reading it costs no context. Open one file and you know
 the whole API.
 
 The wire package holds declarations only. `handler/model_dto.go` promotes
-request shapes and renders response shapes, leaving the Core free of
+request shapes and renders response shapes, leaving the core free of
 transport imports.
 
 ## Controlled Failures
 
-A business Error declares its Answer beside its reason, so no handler ever
+A business error declares its answer beside its reason, so no handler ever
 chooses a number.
 
 ```go
 var ErrRutTaken = faults.ReportTakenValue("rut is already Registered")
 ```
 
-In Go the answer is a Kind rather than a number, and `faults/` names no
-protocol. `app/status.go` is the one table that turns a Kind into an HTTP
-Status, so the Core stays free of `net/http`.
+In Go the answer is a kind rather than a number, and `faults/` names no
+protocol. `app/status.go` is the one table that turns a kind into an HTTP
+status, so the core stays free of `net/http`.
 
-A Handler never builds a reply. It calls the application Service and answers
+A handler never builds a reply. It calls the application service and answers
 with a value, or it fails:
 
 ```go
@@ -188,13 +188,13 @@ One function turns that into a reply, and it is the only one in the program:
 func AnswerWith(status int, tell Telling) transport.Handler
 ```
 
-A failure that carries no Fault was never controlled. It answers five
+A failure that carries no fault was never controlled. It answers five
 hundred, because it is ours and not the caller's. A driver error reaches the
 edge as a five hundred, never as a four hundred.
 
 No package and no type carries a vendor name. `store` says the
 responsibility, `store_gorm.go` says who fulfils it. A filename can name a
-Guest; a construct names the Business.
+guest; a construct names the business.
 
 ## The Application Layer
 
@@ -202,11 +202,11 @@ Four things live between the transport and the business, and none of them is
 a business rule.
 
 - **Composition.** `SchoolService` joins store ports and owns the use cases.
-- **The Crossing.** `AnswerWith` turns a Telling into a Handler.
+- **The crossing.** `AnswerWith` turns a telling into a handler.
   The route declares the happy status; a fault declares its own.
 - **Validation.** `ReadPathNumber`, `ReadJSONBody` and `ReadPageRequest`
   check the form of a request, never its meaning.
-- **Context.** `RequireProvenCaller` names the Caller before the story starts.
+- **Context.** `RequireProvenCaller` names the caller before the story starts.
   A handler behind it reads `req.Caller` and trusts it.
 
 The libretto says all of it at a glance:
@@ -215,30 +215,30 @@ The libretto says all of it at a glance:
 {Method: "GET", Pattern: "/students/{id}", Handle: a.Guarded(http.StatusOK, a.ShowStudentRecord)},
 ```
 
-Every route but `POST /token` names its Caller. An unnamed caller gets four
+Every route but `POST /token` names its caller. An unnamed caller gets four
 hundred and one and learns nothing else.
 
 ## Providers
 
-A Provider is an Interface its Consumer declares. `app.SchoolService` needs
-`StudentStore` and `CourseStore`; `store.School` fills both. The Handler calls
-the Service and never learns which store fulfils it.
+A provider is an interface its consumer declares. `app.SchoolService` needs
+`StudentStore` and `CourseStore`; `store.School` fills both. The handler calls
+the service and never learns which store fulfils it.
 
-Each Provider carries the URL of the contract it wraps, so a reader chasing a
+Each provider carries the URL of the contract it wraps, so a reader chasing a
 detail never leaves the file.
 
 The word collides. Angular, NestJS and Terraform all mean something else by
-Provider. The literature calls this a Port.
+provider. The literature calls this a port.
 
 ## Three Shapes of one Student
 
 | Shape | Trusted | Speaks |
 | --- | --- | --- |
-| `StudentBody` | no      | the Wire |
+| `StudentBody` | no      | the wire |
 | `Student`     | yes     | Business |
 | `StudentRow`  | yes     | Storage  |
 
-The Entity is never the DTO. A client cannot set an Identity by sending one.
+The entity is never the DTO. A client cannot set an identity by sending one.
 
 ## Typing as Documentation
 
@@ -248,7 +248,7 @@ where a `FullName` belongs, and both compile down to a string.
 ## What the Tests Buy
 
 `app.SchoolService` depends on store ports, and `handler.Handler` depends on
-that Service plus the token issuer. Tests supply fakes through the same
+that service plus the token issuer. Tests supply fakes through the same
 composition, with no database and no network port.
 
 One of them pins the comparison that broke the original: a token dies

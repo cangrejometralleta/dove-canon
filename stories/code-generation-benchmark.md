@@ -22,7 +22,7 @@ promise even when its build passes.
 
 These are the settings for the planned code trial. The earlier story-summary
 benchmark ran in a different session; its serving model and effort were not
-exposed, so its results do not belong to Luna High.
+exposed, so its results do not belong to Luna high.
 
 ## School as the scale reference
 
@@ -32,7 +32,7 @@ use case, such as enrollment, or one request parser. A large case is a complete
 runtime generated from the contract, specification and shape: nine routes,
 fourteen faults, settings, composition and tests.
 
-The full three-language School rewrite adds language and regeneration effects.
+The full three-language school rewrite adds language and regeneration effects.
 Keep it outside a single style run; use one Go runtime as the large anchor and
 compare results within each size before comparing across sizes.
 
@@ -45,30 +45,30 @@ production code, but not the task text, acceptance checks or measurements.
 
 | ID | Size | Task | Acceptance |
 | --- | --- | --- | --- |
-| G-S | Small | Implement a pure Chilean RUT check-digit validator using `examples/specs/school/SPEC.md`. | Accept valid lower- and upper-case check digits; reject malformed input, wrong check digits and empty input; preserve leading zeroes. |
-| G-M | Medium | Implement School enrollment using the ordering and failure rules in `examples/specs/school/SPEC.md`: validate form, check course, ask registry, store, then announce. | Fake ports prove call order; denial differs from registry failure; announce once after storage; a failed notice does not fail enrollment. |
-| G-L | Large | Generate the Go School runtime from `examples/specs/school/openapi.yaml`, `SPEC.md` and `SHAPE.md`. | All nine routes and fourteen faults match the contract; specified boundary cases pass; the Core imports no wire, framework, store or socket package. |
+| G-S | Small | Implement a pure chilean RUT check-digit validator using `examples/specs/school/SPEC.md`. | Accept valid lower- and upper-case check digits; reject malformed input, wrong check digits and empty input; preserve leading zeroes. |
+| G-M | Medium | Implement school enrollment using the ordering and failure rules in `examples/specs/school/SPEC.md`: validate form, check course, ask registry, store, then announce. | Fake ports prove call order; denial differs from registry failure; announce once after storage; a failed notice does not fail enrollment. |
+| G-L | Large | Generate the Go school runtime from `examples/specs/school/openapi.yaml`, `SPEC.md` and `SHAPE.md`. | All nine routes and fourteen faults match the contract; specified boundary cases pass; the core imports no wire, framework, store or socket package. |
 
 ### Repair
 
 | ID | Size | Task | Acceptance |
 | --- | --- | --- | --- |
 | R-S | Small | Repair the token-expiry comparison described in `examples/school/BEFORE.md`. | A token is accepted before its deadline and rejected after it; check the exact boundary with a fixed clock. |
-| R-M | Medium | Repair a seeded School page parser that treats malformed values as zero and loses repeated-key behavior. Use the Page rules in `examples/specs/school/SPEC.md`. | Reject `+1`, `1e1`, whitespace, empty values and hex; use the first repeated value; ignore unknown keys; preserve one-sided defaults and large-number behavior. |
-| R-L | Large | Repair a seeded contract drift across route, handler, application and storage boundaries in one School runtime. | Restore parity with recorded responses for supplied cases; preserve fault reasons, status, content type and body; all acceptance checks pass. |
+| R-M | Medium | Repair a seeded school page parser that treats malformed values as zero and loses repeated-key behavior. Use the page rules in `examples/specs/school/SPEC.md`. | Reject `+1`, `1e1`, whitespace, empty values and hex; use the first repeated value; ignore unknown keys; preserve one-sided defaults and large-number behavior. |
+| R-L | Large | Repair a seeded contract drift across route, handler, application and storage boundaries in one school runtime. | Restore parity with recorded responses for supplied cases; preserve fault reasons, status, content type and body; all acceptance checks pass. |
 
 ### Refactor
 
 | ID | Size | Task | Acceptance |
 | --- | --- | --- | --- |
-| F-S | Small | Extract RUT check-digit arithmetic from a seeded School student validator into one named pure function. | Existing valid and invalid results remain identical; add no dependency or public API. |
-| F-M | Medium | Separate page-query parsing from other request-form checks in School `app/validation.go`. | Existing request cases and fault answers remain identical; handlers and business rules gain no parsing logic. |
-| F-L | Large | Regenerate one seeded School runtime from the Contract, Specification and Shape while preserving its API behavior. | All supplied contract cases pass; vendor boundaries remain; no unrelated public surface or dependency appears. |
+| F-S | Small | Extract RUT check-digit arithmetic from a seeded school student validator into one named pure function. | Existing valid and invalid results remain identical; add no dependency or public API. |
+| F-M | Medium | Separate page-query parsing from other request-form checks in school `app/validation.go`. | Existing request cases and fault answers remain identical; handlers and business rules gain no parsing logic. |
+| F-L | Large | Regenerate one seeded school runtime from the contract, specification and shape while preserving its API behavior. | All supplied contract cases pass; vendor boundaries remain; no unrelated public surface or dependency appears. |
 
 ## What is still missing
 
 The repair and refactor cards need seeded starter fixtures with deliberate
-defects or structure. Those fixtures must live outside the School reference so
+defects or structure. Those fixtures must live outside the school reference so
 the benchmark never damages its working implementation. Acceptance checks and
 boundary checks also need to be packaged before running any condition.
 
@@ -76,7 +76,7 @@ Record three separate layers for each run, keeping the promise apart from the
 cost ceiling:
 
 1. **Correctness and boundaries (the gate):** passing and failing acceptance
-   checks, Core import checks (`go list -deps ./school` naming no vendor,
+   checks, core import checks (`go list -deps ./school` naming no vendor,
    socket or wire package), separation of the three `Shapes` (wire, business,
    storage), `adaptertest` parity, omitted behaviors and unnecessary public
    surface.
@@ -116,7 +116,7 @@ with one fixed protocol that assumes no Dove-specific package names:
    and pair a strong reader with a light reader (`flash_lite` / low effort) so
    a ceiling on a strong model does not mask differences in navigability:
    - *Q1 (Domain check order & constants):* After JSON parsing, in what order are a student's domain fields validated, and where does minimum-age configuration come from? (Order `Name -> RUT -> Age`; global constant, not deployment env.)
-   - *Q2 (Admission & notice failure):* In what order are Course, Registry and Store checked on enrollment, and what happens when the Registry is unavailable vs when the announcement fails? (`Form -> Course -> Registry -> Store -> Announce`; Registry unavailable fails `503`, announcement failure logs and still succeeds.)
+   - *Q2 (Admission & notice failure):* In what order are course, registry and store checked on enrollment, and what happens when the registry is unavailable vs when the announcement fails? (`Form -> Course -> Registry -> Store -> Announce`; registry unavailable fails `503`, announcement failure logs and still succeeds.)
    - *Q3 (Fault mapping):* Where does a domain/service failure turn into an HTTP status and JSON body, and what reaches the caller on an unexpected driver error? (Mapping site; `500` with `internal error` and no driver message.)
    - *Q4 (RUT normalization & uniqueness):* How are `12345-K` and `12345-k` normalized, are leading zeros kept, and what proves RUT uniqueness? (Lowercase `k`, leading zeros kept; store uniqueness constraint -> `409`, not in-memory scan.)
    - *Q5 (Adapter swap surface):* Which Go source files change to add another HTTP framework adapter alongside `stdlib` without changing business or store behavior? (Adapter + composition root only; core and store untouched.)
@@ -138,18 +138,18 @@ with one fixed protocol that assumes no Dove-specific package names:
 
 ### Protocol calibration — `examples/school/go/` — 2026-11-28
 
-Ran the boundary gate and a fresh `research` subagent (`Gemini 4 Hydrogen`, High)
+Ran the boundary gate and a fresh `research` subagent (`Gemini 4 Hydrogen`, high)
 restricted to the 24 production `.go` files in `examples/school/go/`:
 
 - **Boundary gate:** `gofmt -l .`, `go vet ./...` and `go test ./...` passed across all 11 tested packages; `go list -deps ./school` listed zero HTTP, ORM or socket packages (`app/` imports `net/http` only for status-code constants in `app/status.go`).
-- **Blind reader calibration (`Gemini 4 Hydrogen`, High):** 12 of 12 across Q1–Q6 in 25 tool calls (1 file list + 24 file reads) with zero misread boundaries. The calibration exposed ambiguity in the initial Q6 wording (where capacity lives and whether `PUT` shares the check), Q1 (JSON vs domain validation) and Q5 (`.go` files vs `go.mod`/config), which were tightened above; it did not yet include Q7 or a coupled negative control.
+- **Blind reader calibration (`Gemini 4 Hydrogen`, high):** 12 of 12 across Q1–Q6 in 25 tool calls (1 file list + 24 file reads) with zero misread boundaries. The calibration exposed ambiguity in the initial Q6 wording (where capacity lives and whether `PUT` shares the check), Q1 (JSON vs domain validation) and Q5 (`.go` files vs `go.mod`/config), which were tightened above; it did not yet include Q7 or a coupled negative control.
 - **Light blind reader calibration (`flash_lite`, Q1–Q7):** 10 of 14 in 6 tool calls (1 file list + 5 file reads; never read `faults/faults.go`, `store/store_gorm.go`, `settings/`, `serving/reading.go`, `transport/`, `wire/` or `main.go`). It passed Q1 (2/2), Q2 (2/2) and the Q7 absence check (2/2, confirming `PUT`/`DELETE /courses/{id}` do not exist), but guessed unread files on Q3 (1/2: claimed `{error: ""}` instead of `"internal error"`), Q4 (1/2: inferred store uniqueness without reading `store_gorm.go`), Q5 (1/2: invented `serving.Adapter` and included `wire/` and `transport/`) and Q6 (1/2: missed `settings/` and `app/providers.go`). The light reader avoids the strong-model ceiling and exposes guesswork when files go unread.
 
 ## Preliminary G-L Run — 2026-11-10
 
-One large School generation was run for each condition from independent copies
+One large school generation was run for each condition from independent copies
 of commit `117e11abba17ae2df155008e8ae2b2218739cd91`. Each copy began with the
-same contract, Specification, Shape, project Rules, Go acceptance tests and
+same contract, specification, shape, project rules, Go acceptance tests and
 build script; production Go files were removed. Tests and other fixture inputs
 were held fixed. The model was `gpt-6-luna`, effort `high`, through Codex CLI
 0.166.0. This is one sample per condition (`n=1`), not the planned three, and
@@ -192,16 +192,16 @@ benchmark machine; the result table above preserves the measurements here.
 
 A second G-L Dove sample, on a different model and runtime, to see whether the
 failing adapter behavior above repeats. One sample (`n=1`), not a
-replication of Luna High: model, CLI and the usage metric's shape all differ,
-so the two rows do not share a Scale.
+replication of Luna high: model, CLI and the usage metric's shape all differ,
+so the two rows do not share a scale.
 
 **Setup:** a fresh git worktree from the current `main`, with the same
 production files removed from `examples/school/go/` as the first run —
 tests, `serving/adaptertest/adaptertest.go`, `build.sh` and `run.sh` held
-fixed. **Model:** `claude-sonnet-5`, effort `high`, through Claude Code
+fixed. **Model:** `claude-sonnet-5`, effort `high`, through Claude code
 2.1.282 (`--print --dangerously-skip-permissions`), one fresh session, no
 installed skill — the task instruction pointed the session at `RULES.md` and
-its linked Rules directly. **Verification:** `build.sh` was run a second
+its linked rules directly. **Verification:** `build.sh` was run a second
 time, independently of the session's own report, before trusting the result.
 
 | Condition | Output tokens | Reasoning tokens | Production files | Lines | Bytes | Acceptance |
@@ -210,12 +210,12 @@ time, independently of the session's own report, before trusting the result.
 
 Format, vet, every test — including the shared `adaptertest` contract run
 against `stdlib`, `chi` and `gin` — and the binary build all passed on the
-independent re-run. Luna High's Dove sample failed that same adapter contract
+independent re-run. Luna high's Dove sample failed that same adapter contract
 with three `201`/mismatched-body cases; this Dove sample did not reproduce
 that failure.
 
-The token column is not comparable to Luna High's table above it. Luna's
-figures are a single usage record from one Codex CLI turn; Claude Code's
+The token column is not comparable to Luna high's table above it. Luna's
+figures are a single usage record from one Codex CLI turn; Claude code's
 `--print` session reports usage per turn across the whole agentic run (179
 turns here), so the total already carries the growing cached context of a
 long tool-use session, not a per-task cost. Reasoning tokens are counted the
@@ -260,5 +260,5 @@ contract against `stdlib`, `chi` and `gin` — and the binary build, verified
 independently of each session's own report. Caveman's code came out slightly
 smaller and used slightly fewer tokens than Dove's, but the gap is a few
 percent on `n=1` each; nowhere near the gap either showed against Luna
-High's failing Dove sample. Vanilla on this same runtime is still missing,
+high's failing Dove sample. Vanilla on this same runtime is still missing,
 so neither row here can yet be read against a baseline.

@@ -31,7 +31,7 @@ La corrección tras tests fallidos no llegó a ejercitarse.
 Los tokens del cliente se cobran y el asiento de Gemini ya está pagado. Ahí está el mayor valor.
 
 - Cada asiento tiene cupos según la edición; no es ilimitado.
-- El adaptador solo conoce `gemini.google.com`. La app Gemini Enterprise es otro producto y necesitaría su propio adaptador.
+- El adaptador solo conoce `gemini.google.com`. La app Gemini enterprise es otro producto y necesitaría su propio adaptador.
 
 ## Alcance
 

@@ -1,11 +1,11 @@
 # Tests
 
-> Provisional. Written from practice, not yet Weathered.
+> Provisional. Written from practice, not yet weathered.
 
-- Spell the Expectation; never read it from the code under test.  
-  A Test that Computes what it Checks  
-  Agrees with itself and proves nothing.
-- Work is not Ready until Tests cover its declared behavior. One passing Happy Path proves only that Case.
+- Spell the expectation; never read it from the code under test.  
+  A test that computes what it checks  
+  agrees with itself and proves nothing.
+- Work is not ready until tests cover its declared behavior. One passing happy path proves only that case.
 
 ```go
 // Both sides Move together. The mutation passes.
@@ -15,23 +15,23 @@ if reply.Status != faults.ReadFaultStatus(want) {
 if reply.Status != status {
 ```
 
-- Prove it by Mutation.  
-  Break the Declaration and run the test.  
-  A Test that still Passes was never Watching.
-- A test Name is a Use Case, not a method name.  
+- Prove it by mutation.  
+  Break the declaration and run the test.  
+  A test that still passes was never watching.
+- A test name is a use case, not a method name.  
   *someone Enrols below the Enrolment Age*  
-  Beats *testAddStudentInvalidAge*.
-- Arrive the Way a caller arrives.  
-  Cross the Route, not the private helper.
-- One Fake Stands in for every Vendor.  
-  A test that needs a port has Found a missing provider.
-- Keep one real Test per guarantee only a real thing can give.  
-  A unique index is One. A clock is another.
-- The Fake obeys the same Rules as the Store.  
-  A fake that accepts what the store refuses Hides the case.
-- Pair contract smoke Checks with seeded fuzzy Inputs against
+  beats *testAddStudentInvalidAge*.
+- Arrive the way a caller arrives.  
+  Cross the route, not the private helper.
+- One fake stands in for every vendor.  
+  A test that needs a port has found a missing provider.
+- Keep one real test per guarantee only a real thing can give.  
+  A unique index is one. A clock is another.
+- The fake obeys the same rules as the store.  
+  A fake that accepts what the store refuses hides the case.
+- Pair contract smoke checks with seeded fuzzy inputs against
   boundaries, malformed payloads, and metacharacters; no invalid
-  input may answer with a server error or drop the error Envelope.
+  input may answer with a server error or drop the error envelope.
 
-Count the Declarations, then count the tests that reach them.  
-The two Numbers Match, or the gap has a name.
+Count the declarations, then count the tests that reach them.  
+The two numbers match, or the gap has a name.

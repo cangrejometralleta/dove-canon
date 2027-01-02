@@ -1,15 +1,15 @@
 # Loud needs Quiet
 
-- The Pixies Wrote the Formula:
+- The Pixies wrote the formula:
   quiet verse, loud chorus, quiet again.
-- Constant loud is not Loud,
+- Constant loud is not loud,
   it is only volume.
-- Contrast is what the ear Remembers,
+- Contrast is what the ear remembers,
   never the level itself.
 - For a reader, contrast makes a change easier to notice;
   constant emphasis loses salience.
-- Silence Frames the Sound.
-  The Verse Frames the Chorus.
-  The short Line Frames the long one.
-- The Count is the Signal,
-  the Contrast is the Cause.
+- Silence frames the sound.
+  The verse frames the chorus.
+  The short line frames the long one.
+- The count is the signal,
+  the contrast is the cause.

@@ -1,24 +1,24 @@
 # Constants
 
-- Global Constants Hold the same Meaning across environments.  
-  Keep shared declarative Values in descriptive files under `constants/`.
-- A Value that changes by Environment is Configuration.  
-  Keep it separately under `config/`, in a descriptive YAML, JSON or TOML File.
-- Name the File after the concern it holds.  
+- Global constants hold the same meaning across environments.  
+  Keep shared declarative values in descriptive files under `constants/`.
+- A value that changes by environment is configuration.  
+  Keep it separately under `config/`, in a descriptive YAML, JSON or TOML file.
+- Name the file after the concern it holds.  
   `enrollment.production.yaml` Says more than `constants.yaml`.
-- Keep algorithmic and protocol Constants beside their logic.  
-  A Deployment must not Redefine what the Algorithm means.
+- Keep algorithmic and protocol constants beside their logic.  
+  A deployment must not redefine what the algorithm means.
 
 ## Global Constants Define shared Meaning
 
-- Separate global Constants from environment defaults.  
-  A Default can be Overridden; a global constant cannot.
-- Load global Constants separately from environment configuration.  
-  Reject environment Files or variables that attempt to override them.
-- Validate both Sets at startup and expose them as separate typed values.  
-  Neither set Changes during execution.
+- Separate global constants from environment defaults.  
+  A default can be overridden; a global constant cannot.
+- Load global constants separately from environment configuration.  
+  Reject environment files or variables that attempt to override them.
+- Validate both sets at startup and expose them as separate typed values.  
+  Neither set changes during execution.
 
-Shared enrollment States in `constants/enrollment.yaml`:
+Shared enrollment states in `constants/enrollment.yaml`:
 
 ```yaml
 enrollmentStates:
@@ -27,23 +27,23 @@ enrollmentStates:
   - rejected
 ```
 
-Development and production Read the same file.  
-Changing these States changes the application Contract,  
-so the change Travels with the code that uses them.
+Development and production read the same file.  
+Changing these states changes the application contract,  
+so the change travels with the code that uses them.
 JSON and TOML equivalents are in
 [Configuration Examples](../references/configuration-examples.md).
 
 ## Files Describe the Values
 
-- Choose one Format per configuration set.  
-  YAML, JSON and TOML below are Alternatives.
-- Give each Key a meaning and each quantity a unit.  
+- Choose one format per configuration set.  
+  YAML, JSON and TOML below are alternatives.
+- Give each key a meaning and each quantity a unit.  
   `requestTimeoutSeconds`, never just `timeout`.
-- Keep Secrets outside versioned files.  
-  Inject them through environment Variables or a secret store.
+- Keep secrets outside versioned files.  
+  Inject them through environment variables or a secret store.
 
 Environment defaults in `config/enrollment.defaults.yaml`.  
-These values are overridable Configuration, never global constants:
+These values are overridable configuration, never global constants:
 
 ```yaml
 requestTimeoutSeconds: 5
@@ -70,32 +70,32 @@ JSON and TOML environment-file examples are in
 
 ## Environments Select the Values
 
-- Select the Environment explicitly at startup.  
-  Reject an unknown Environment or a missing selected file.
-- Apply the Defaults, then the environment file, then declared variables.  
-  Later Values Replace earlier Values for the same key.  
-  Global Constants never Enter this override chain.
-- Load and validate once at Startup; pass typed configuration onward.  
-  Reject unknown Keys, invalid types and missing required values.
+- Select the environment explicitly at startup.  
+  Reject an unknown environment or a missing selected file.
+- Apply the defaults, then the environment file, then declared variables.  
+  Later values replace earlier values for the same key.  
+  Global constants never enter this override chain.
+- Load and validate once at startup; pass typed configuration onward.  
+  Reject unknown keys, invalid types and missing required values.
 
-For this example, files hold flat Keys.  
-An absent Key Inherits its Default; `null` is invalid.
+For this example, files hold flat keys.  
+An absent key inherits its default; `null` is invalid.
 
-The Loader Declares these environment Variables:
+The loader declares these environment variables:
 
 | Variable | Destination | Validation |
 | --- | --- | --- |
-| `APP_ENV` | File Selection | `development` or `production`; Required |
-| `ENROLLMENT_REQUEST_TIMEOUT_SECONDS` | `requestTimeoutSeconds` | Positive Integer |
-| `ENROLLMENT_API_TOKEN` | `apiToken` | Nonempty Secret; Required in Production |
+| `APP_ENV` | File selection | `development` or `production`; required |
+| `ENROLLMENT_REQUEST_TIMEOUT_SECONDS` | `requestTimeoutSeconds` | Positive integer |
+| `ENROLLMENT_API_TOKEN` | `apiToken` | Nonempty secret; required in production |
 
 Validate `serviceUrl` as an HTTP or HTTPS URL,  
-`retryLimit` as a nonnegative Integer,  
+`retryLimit` as a nonnegative integer,  
 and `studentLimit` as a positive integer.
 
 With `APP_ENV=production` and  
 `ENROLLMENT_REQUEST_TIMEOUT_SECONDS=20`,  
-the resolved nonsecret Values are:
+the resolved nonsecret values are:
 
 ```yaml
 requestTimeoutSeconds: 20
@@ -104,25 +104,25 @@ studentLimit: 30
 serviceUrl: https://enrollment.example.com
 ```
 
-The Loader Implements Selection, overrides and validation.  
-YAML, JSON and TOML only describe Data;  
-they do not Expand environment variables on their own.
+The loader implements selection, overrides and validation.  
+YAML, JSON and TOML only describe data;  
+they do not expand environment variables on their own.
 
 ## The Declared Surface
 
-> Proposed. Drawn from one Project, cangrejometralleta/muchi-api,
-> and not yet Weathered by a second.
+> Proposed. Drawn from one project, cangrejometralleta/muchi-api,
+> and not yet weathered by a second.
 
-- A variable nobody declared is a variable nobody Finds.  
-  `.env.example` is the Contract, and it is committed.
-- Required Variables Live uncommented, with a placeholder value.  
-  A reader copies the file and Sees at once what startup wants.
-- Optional Overrides Live commented, showing the default they replace.  
-  The Comment Documents; it never loads.
-- `.env` is Local, and git ignores it.  
-  The Loader Reads it when present and says nothing when absent.
-- An exported Variable Wins. The file fills the gaps it left.  
-  A shell that sets a value Meant it; a file only suggested one.
+- A variable nobody declared is a variable nobody finds.  
+  `.env.example` is the contract, and it is committed.
+- Required variables live uncommented, with a placeholder value.  
+  A reader copies the file and sees at once what startup wants.
+- Optional overrides live commented, showing the default they replace.  
+  The comment documents; it never loads.
+- `.env` is local, and git ignores it.  
+  The loader reads it when present and says nothing when absent.
+- An exported variable wins. The file fills the gaps it left.  
+  A shell that sets a value meant it; a file only suggested one.
 
 ```sh
 # Required. No default Exists, and startup stops without them.
@@ -134,58 +134,58 @@ TOKEN_SECRET=replace-with-a-random-32-byte-secret
 # SERVER=stdlib
 ```
 
-Three sources, and the order never Changes:
+Three sources, and the order never changes:
 the argument, then the environment, then the default.
-Each one is more Explicit than the one behind it.
+Each one is more explicit than the one behind it.
 
 ## Six Kinds, in three Pairs
 
 > Proposed. Four are Canon above. Domain data and deployment topology
-> come from one Project and await a second.
+> come from one project and await a second.
 
-A Value Belongs to exactly one Kind. Asking which one Answers
+A value belongs to exactly one kind. Asking which one answers
 where it lives, who may change it, and what breaks if it moves.
 
-**What the Code Means.** It Changes when the code changes.
+**What the code means.** It changes when the code changes.
 
 | Kind | Lives in |
 | --- | --- |
-| Global Constant | `constants/`, a descriptive File |
-| Algorithmic Constant | beside its Logic |
+| Global constant | `constants/`, a descriptive file |
+| Algorithmic constant | beside its logic |
 
-**What the Deployment Chooses.** It Changes when the deployment changes.
-
-| Kind | Lives in |
-| --- | --- |
-| Environment Configuration | `config/school.production.json` |
-| Deployment Topology | `config/deploy.env` |
-
-**What Comes from outside.** It Changes when the world changes.
+**What the deployment chooses.** It changes when the deployment changes.
 
 | Kind | Lives in |
 | --- | --- |
-| Domain Data | `config/`, its own File |
-| Secret | Injection only, never a File |
+| Environment configuration | `config/school.production.json` |
+| Deployment topology | `config/deploy.env` |
 
-- **Domain Data Changes without a code change and without an environment.**  
-  A per-store scraping Rule, a tax table, a holiday calendar.  
-  It Reads like configuration and deploys like content.
-- **Deployment Topology never Reaches the running program.**  
+**What comes from outside.** It changes when the world changes.
+
+| Kind | Lives in |
+| --- | --- |
+| Domain data | `config/`, its own file |
+| Secret | Injection only, never a file |
+
+- **Domain data changes without a code change and without an environment.**  
+  A per-store scraping rule, a tax table, a holiday calendar.  
+  It reads like configuration and deploys like content.
+- **Deployment topology never reaches the running program.**  
   Region, memory, instance count, service account.  
-  The deploy script Reads it; the application never opens the file.
-- Six kinds do not fit in a Head. Three pairs do.  
-  Ask which Pair first, then which of the two.
+  The deploy script reads it; the application never opens the file.
+- Six kinds do not fit in a head. Three pairs do.  
+  Ask which pair first, then which of the two.
 
 ## Constants Stay with their Meaning
 
-A unit Conversion Belongs beside the Calculation:
+A unit conversion belongs beside the calculation:
 
 ```go
 const secondsPerMinute = 60
 ```
 
-A shared state Catalog Belongs in `constants/`.  
-A Timeout Belongs in `config/`.  
-A conversion Factor Belongs beside its Calculation.
+A shared state catalog belongs in `constants/`.  
+A timeout belongs in `config/`.  
+A conversion factor belongs beside its calculation.
 
-Secrets Enter through injection, never through either directory.
+Secrets enter through injection, never through either directory.

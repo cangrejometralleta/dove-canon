@@ -1,15 +1,15 @@
 # The Geometry of Grouping
 
-- A Count is not neutral.  
-  It Depends on the level you Group at.
+- A count is not neutral.  
+  It depends on the level you group at.
 - Five is two pairs and one loose element.  
-  The loose one Rotates, and each turn shows other pairs.
+  The loose one rotates, and each turn shows other pairs.
 - Seven is three pairs and one loose,  
-  or two threes and one loose. The loose one Chooses the Geometry.
-- Every odd Number Scales the same way: pairs and one loose.  
-  Three, Five and Seven are one Reasoning at different Sizes.
-- The loose element is not a remainder. It is the Perspective,  
-  the Node that Holds a Position no group occupies.
+  or two threes and one loose. The loose one chooses the geometry.
+- Every odd number scales the same way: pairs and one loose.  
+  Three, five and seven are one reasoning at different sizes.
+- The loose element is not a remainder. It is the perspective,  
+  the node that holds a position no group occupies.
 
 ```mermaid
 flowchart LR
@@ -26,8 +26,8 @@ flowchart LR
 ```
 
 - Five travel in a car as one and two pairs.  
-  Each pair Talks within itself, and the one can Ride in Silence.
-- Asked to explain like to a five-year-old, an Agent Chose five stages  
-  on its own; the skill Names no Count.
-- Nobody Searched for either.  
-  The Shape Arrived where nobody Asked for it.
+  Each pair talks within itself, and the one can ride in silence.
+- Asked to explain like to a five-year-old, an agent chose five stages  
+  on its own; the skill names no count.
+- Nobody searched for either.  
+  The shape arrived where nobody asked for it.

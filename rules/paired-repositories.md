@@ -1,21 +1,21 @@
 # Paired Repositories
 
-> Provisional. Written from practice, not yet Weathered.
+> Provisional. Written from practice, not yet weathered.
 
-- Two repositories that change Together Name each other.  
-  Each root `MEMORY.md` Holds a *Paired Repositories* section.
-- The Section Records the Path, never the Story.  
-  One path, one line of Role, and `owner/name` where the path does not say it.
-- The Pair is Symmetric.  
-  If A lists B, B lists A, in the same Words.
-- Write the Path relative to this repository, never from a Home.  
-  A Machine changes, the Layout between the two Checkouts does not.
-- When both Checkouts are Present, do not ask again.  
-  Read the Section, Check the Path Exists, and Work across the Boundary.
-- A Path in Memory is a Claim, not a Fact.  
-  Verify it before Editing another repository, and Fix the Section when it Lies.
-- The Canon Teaches the Habit, never Keeps the Addresses.  
-  A repository that Adopts Dove Canon Records its own Pairs;
+- Two repositories that change together name each other.  
+  Each root `MEMORY.md` holds a *Paired Repositories* section.
+- The section records the path, never the story.  
+  One path, one line of role, and `owner/name` where the path does not say it.
+- The pair is symmetric.  
+  If A lists B, B lists A, in the same words.
+- Write the path relative to this repository, never from a home.  
+  A machine changes, the layout between the two checkouts does not.
+- When both checkouts are present, do not ask again.  
+  Read the section, check the path exists, and work across the boundary.
+- A path in memory is a claim, not a fact.  
+  Verify it before editing another repository, and fix the section when it lies.
+- The Canon teaches the habit, never keeps the addresses.  
+  A repository that adopts Dove Canon records its own pairs;
   this one does not list them.
 
 ## What the Section Looks Like
@@ -36,12 +36,12 @@ are present.
 
 ## Why a Memory and not a Question
 
-The Boundary between two repositories is where a change Breaks.  
-An Agent that does not know where the other Side lives will Edit one half
-and Guess the other.
+The boundary between two repositories is where a change breaks.  
+An agent that does not know where the other side lives will edit one half
+and guess the other.
 
-Asking Costs the person the same Answer, every session.  
-A Line in `MEMORY.md` Costs one Edit, once.
+Asking costs the person the same answer, every session.  
+A line in `MEMORY.md` costs one edit, once.
 
 This rule is *Provisional*.  
-It came from one Pair, and has not yet Survived a second.
+It came from one pair, and has not yet survived a second.

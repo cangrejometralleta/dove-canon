@@ -1,10 +1,10 @@
 # The Node outside your Head
 
-- The Bias is Invisible from inside,
-  which is what Makes it bias.
-- So you Keep one Node outside your own Head
+- The bias is invisible from inside,
+  which is what makes it bias.
+- So you keep one node outside your own head
   and ask it what it sees.
-- The Node is not there to Agree.
-  It Holds a Position you cannot occupy.
-- A Voice that only Confirms
-  Adds no Node, it only adds Volume.
+- The node is not there to agree.
+  It holds a position you cannot occupy.
+- A voice that only confirms
+  adds no node, it only adds volume.

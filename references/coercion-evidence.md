@@ -1,6 +1,6 @@
 # Coercion Evidence
 
-This note collects evidence for the Coercion Rule. It supports the rule's risk model; it is not an instruction set.
+This note collects evidence for the coercion rule. It supports the rule's risk model; it is not an instruction set.
 
 ## Sources and Limits
 

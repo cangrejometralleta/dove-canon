@@ -1,30 +1,30 @@
 # School — the Shape
 
-How the Code is Arranged, in no Language.
-[The Contract](openapi.yaml) and [The Specification](SPEC.md) Say what the Service Does;
-this Page Says how little Architecture it Needs, and why.
-A Rewrite Generated from these Must Keep the Behaviour and the Shape.
+How the code is arranged, in no language.
+[The Contract](openapi.yaml) and [The Specification](SPEC.md) say what the service does;
+this page says how little architecture it needs, and why.
+A rewrite generated from these must keep the behaviour and the shape.
 
-Every Line here Names the Rule that Earns it.
-A Seam with no Rule is a Layer nobody can Delete.
+Every line here names the rule that earns it.
+A seam with no rule is a layer nobody can delete.
 
 ## The Door
 
-A Handler Orchestrates: it Decodes, Calls one Service method, and Answers
-with a Value or Fails. It Reaches no Provider, no Store and no Vendor.
+A handler orchestrates: it decodes, calls one service method, and answers
+with a value or fails. It reaches no provider, no store and no vendor.
 [Layers](../../../rules/layers.md) · [Structure](../../../rules/structure.md)
 
 ## The Service
 
-The Service Joins Providers. Each use case is one Verb the Service Owns,
-and its Body Reads as the Order the Spec Names:
-Form, Course, Registry, Store.
+The service joins providers. Each use case is one verb the service owns,
+and its body reads as the order the spec names:
+Form, course, registry, store.
 
-A Provider is an Interface its Consumer Declares, Named for one Object
-and one Action. A Port is Named for the need, never the Vendor.
+A provider is an interface its consumer declares, named for one object
+and one action. A port is named for the need, never the vendor.
 [Providers](../../../rules/providers.md)
 
-| Port | Object and Action | Fulfilled by |
+| Port | Object and action | Fulfilled by |
 | --- | --- | --- |
 | `StudentStore` | Student, select · insert · update · delete | `store` |
 | `CourseStore` | Course, select · insert | `store` |
@@ -32,41 +32,41 @@ and one Action. A Port is Named for the need, never the Vendor.
 | `RutRegistry` | Rut, confirm | `campus` |
 | `EnrollmentNotifier` | Enrollment, announce | `campus` |
 
-One Adapter may Fill several Ports. The Composition Root Casts it once
-and Hands the same Object to each Port it Fills.
-The Service never Learns that two Questions have one Answerer.
+One adapter may fill several ports. The composition root casts it once
+and hands the same object to each port it fills.
+The service never learns that two questions have one answerer.
 
 ## Explicit Dependency Injection
 
-Every Layer Receives its Dependencies from Outside, through its Constructor
-or Parameters: no global Singleton, no Service Locator and no hidden Container.
-That is what Keeps the Core Testable with Fakes and Portable across Clouds.
+Every layer receives its dependencies from outside, through its constructor
+or parameters: no global singleton, no service locator and no hidden container.
+That is what keeps the core testable with fakes and portable across clouds.
 [Providers](../../../rules/providers.md) · [Layers](../../../rules/layers.md)
 
-- `compose` Holds the pure Composition: it Takes every Port and Returns the
-  `Libretto`, Importing no Cloud SDK, no ORM, no Filesystem and no Socket.
-- Each Runtime Entrypoint (`main` for a Container Server, or a Serverless
-  Entrypoint for Web Fetch or AWS Lambda) Builds its concrete Adapters,
-  Injects them into `compose`, and Mounts the `Libretto`.
-- Swapping a Store, a Registry, a Notifier or a Cloud Runtime Edits only its
-  Adapter and the Composition Root.
+- `compose` Holds the pure composition: it takes every port and returns the
+  `Libretto`, importing no cloud SDK, no ORM, no filesystem and no socket.
+- Each runtime entrypoint (`main` for a container server, or a serverless
+  entrypoint for web fetch or AWS lambda) builds its concrete adapters,
+  Injects them into `compose`, and mounts the `Libretto`.
+- Swapping a store, a registry, a notifier or a cloud runtime edits only its
+  adapter and the composition root.
 
 ## The Failure that Stays Inside
 
-Two Providers Fail in two Ways, and the Spec Tells them Apart.
+Two providers fail in two ways, and the spec tells them apart.
 
-- The Registry Failing is a Controlled Fault: the Caller can Retry,
-  so the Answer Carries it. Registry Unavailable, never a Guess.
-- The Notifier Failing is Kept inside the Answer: the Caller cannot Act on
-  a Notice that did not Leave, so the Service Logs it and Succeeds.
+- The registry failing is a controlled fault: the caller can retry,
+  so the answer carries it. Registry unavailable, never a guess.
+- The notifier failing is kept inside the answer: the caller cannot act on
+  a notice that did not leave, so the service logs it and succeeds.
 
 [Failures](../../../rules/failures.md)
 
 ## The Vendors
 
-Every Vendor Lives in one Package, and the Core Imports none.
-The Compiler Holds the Boundary: `go list -deps ./school` Names no Vendor,
-no Socket and no Wire Package.
+Every vendor lives in one package, and the core imports none.
+The compiler holds the boundary: `go list -deps ./school` names no vendor,
+no socket and no wire package.
 [Layers](../../../rules/layers.md) · [Vendor Integration](../../../rules/vendor-integration.md)
 
 ```text
@@ -87,90 +87,90 @@ main       Casts the concrete Players, Injects them into compose, and Picks an A
 
 ## Other Languages
 
-A Language that is not Go Keeps the same Shape, and Answers these Questions its own Way.
+A language that is not Go keeps the same shape, and answers these questions its own way.
 
-- JSON is a Vendor where the Standard Library has none. It Lives in one Package, `codec`,
-  the only one that Imports the Library; the Core, the Token and the Door Read Plain Values.
-- The Compiler Holds the Boundary where it Can. Where one Module cannot, a Test Reads the
-  Imports of each Package and Fails when the Core Names a Vendor; it Says which Vendor may
-  Live where, and the Build File is Part of the Check.
-- A Driver the Runtime Finds without an Import, as H2 behind Hibernate or JDBC does, still Lives in the Store.
-- Every Runtime Keeps an ORM Isolated inside `store` (GORM in Go, Drizzle in TypeScript, Hibernate / Jakarta Persistence in Java). Annotations such as `@Entity` Live only on Storage Models inside `store`, never on Business Models in `school`.
-- A Store Receives its ORM Session or Database Handle by Constructor Injection, beside a static Factory that Opens the local Store for Startup.
-- A Port is Named for one Object, and its Actions are that Object's: the Token Issuer
-  Mints and Reads.
-- The Door Splits Reading: `serving` Reads Bytes, Method, Path and Headers, and `app`
-  Reads them into Typed Values.
-- A Store Port Answers Absence however its Language Does, and the Service Raises Unknown.
-  The Store alone Raises RUT Taken, because only it Proves it.
-- A Test Name is the Story, in the Language's own Case.
-- The Format Gate is the Language's own Formatter; where none Ships, the Gate Checks what
-  it Can and Says so.
-- A Build Names the Toolchain it Needs, and a Missing one Stops it with the Fix.
+- JSON is a vendor where the standard library has none. It lives in one package, `codec`,
+  the only one that imports the library; the core, the token and the door read plain values.
+- The compiler holds the boundary where it can. Where one module cannot, a test reads the
+  imports of each package and fails when the core names a vendor; it says which vendor may
+  live where, and the build file is part of the check.
+- A driver the runtime finds without an import, as H2 behind Hibernate or JDBC does, still lives in the store.
+- Every runtime keeps an ORM isolated inside `store` (GORM in Go, drizzle in TypeScript, Hibernate / Jakarta persistence in Java). Annotations such as `@Entity` live only on storage models inside `store`, never on business models in `school`.
+- A store receives its ORM session or database handle by constructor injection, beside a static factory that opens the local store for startup.
+- A port is named for one object, and its actions are that object's: the token issuer
+  Mints and reads.
+- The door splits reading: `serving` reads bytes, method, path and headers, and `app`
+  Reads them into typed values.
+- A store port answers absence however its language does, and the service raises unknown.
+  The store alone raises RUT taken, because only it proves it.
+- A test name is the story, in the language's own case.
+- The format gate is the language's own formatter; where none ships, the gate checks what
+  it can and says so.
+- A build names the toolchain it needs, and a missing one stops it with the fix.
 
 ## The Three Shapes
 
-One Student Travels as a Wire Shape, a Business Shape and a Storage Shape.
-The Entity is never the DTO, and the Storage/ORM Model Lives apart from both
-the Domain and the Repository Queries (`wire`, `school`, `store/models`).
+One student travels as a wire shape, a business shape and a storage shape.
+The entity is never the DTO, and the storage/ORM model lives apart from both
+the domain and the repository queries (`wire`, `school`, `store/models`).
 [Shapes](../../../rules/shapes.md)
 
 ## The Answer
 
-A Fault Carries a Kind, not a Number. One Table in `app` Turns a Kind
-into a Status, so the Core stays free of `net/http`.
-A Failure with no Fault Answers five hundred: it is Ours.
+A fault carries a kind, not a number. One table in `app` turns a kind
+into a status, so the core stays free of `net/http`.
+A failure with no fault answers five hundred: it is ours.
 
 ## The Tests
 
-A Unit Test is a Use Case. Its Name Tells the Story the Spec Tells,
-and a Spec Line with no Test that Pins it is a Wish.
+A unit test is a use case. Its name tells the story the spec tells,
+and a spec line with no test that pins it is a wish.
 [Tests](../../../rules/tests.md)
 
-- The Core Tests its Rules, with no Port: Form, Age, RUT.
-- The Service Tests each Use Case through Fakes of its Ports.
-  No Database, no Network, no Port Number: the Providers Allow it.
-  This is where Admission is Proven, step by step and in Order.
-- The Door Tests that each Fault Reaches the Edge Whole, with the Status
-  its Kind Maps to. The Number is Spelled in the Table, never Read from
-  the Fault under Test, so a Declaration that Drifts Fails here.
-- An Adapter Tests its own Contract: what it Refuses to Open, what it Holds.
+- The core tests its rules, with no port: form, age, RUT.
+- The service tests each use case through fakes of its ports.
+  No database, no network, no port number: the providers allow it.
+  This is where admission is proven, step by step and in order.
+- The door tests that each fault reaches the edge whole, with the status
+  its kind maps to. The number is spelled in the table, never read from
+  the fault under test, so a declaration that drifts fails here.
+- An adapter tests its own contract: what it refuses to open, what it holds.
 
-| The Spec Says | The Test that Pins it |
+| The spec says | The test that pins it |
 | --- | --- |
-| A Course needs a Code and a Name | `school`: `TestCheckCourseRecordGuardsEachRule`, `app`: `TestCreateCourseRefusesACourseWithoutCodeOrName`, `handler`: `TestEachFaultReachesTheEdgeWhole` |
-| Name, age and RUT Rules | `school`: `TestCheckStudentRecordGuardsEachRule`, `TestRutLooksValid*` |
-| The Order is Form, Course, Registry, Store | `app`: `TestTheRegistryIsAskedAfterTheFormAndTheCourse` |
-| The Registry Denies | `app`: `TestEnrollStudentRefusesWhatTheRegistryDenies` |
-| An Unknown is never a Yes | `app`: `TestEnrollStudentNeverTreatsAnUnknownAsAYes` |
-| Enrolling Announces once the Store Keeps | `app`: `TestEnrollStudentAnnouncesOnceTheStoreKeeps` |
-| A Failed Notice never Fails the Enrolment | `app`: `TestEnrollStudentKeepsAFailedNoticeInsideTheAnswer`, `handler`: `TestEnrolmentSurvivesAFailedAnnouncement` |
-| A Rewrite Asks and Announces nothing | `app`: `TestSaveStudentAsksTheRegistryAndAnnouncesNothing` |
-| Reading, Listing and Dropping go through the Ports | `app`: `TestReadStudent*`, `TestListStudents*`, `TestDeleteStudent*`, `TestCreateCourse*`, `TestReadCourse*` |
-| Each of the Nine Routes Answers its Success Status | `handler`: `TestEachRouteAnswersWithItsDeclaredStatus` |
-| A Request is Checked in Form: Path, Body, Page | `app`: `TestReadPathNumberWantsAPositiveWholeNumber`, `TestReadJSONBodyRefusesAnythingButOneWholeObject`, `TestReadPageRequest*` |
-| Every Framework and Cloud Adapter Answers the same Way | `serving`: `adaptertest.CheckAdapterAnswersTheSameWay` (Go: stdlib, chi, gin); `adapter-contract.test.ts` (TS: stdlib, express, fetch, lambda); `AdapterContractTest` (Java: stdlib, spring, lambda) |
-| Explicit DI Runs the same Libretto across Cloud Entrypoints | `compose`: `explicitDependencyInjectionRunsTheSameLibrettoThroughWebFetchAndLambda` (TS); `ComposeTest` (Java: stdlib/lambda through `Compose`) |
-| Portable Composition and Cloud Adapters Import no Runtime or Vendor | `boundaries`: `portableCompositionAndCloudAdaptersImportNoNodeOrVendor` (TS); `BoundariesTest` (Java: `Compose`, `Reading`, `LambdaHandler` import no Spring, Servlet, HttpServer, Hibernate or AWS SDK) |
-| The Store Proves the RUT is Unique | `store`: `TestInsertStudentRowRefusesADuplicateRut` |
-| Each Fault Answers its Status | `handler`: `TestEachFaultReachesTheEdgeWhole`, `app`: `TestReadFaultStatus*` |
-| Every Route but the Token Needs a Caller | `handler`: `TestEveryRouteButTheTokenRefusesAnUnnamedCaller` |
-| A Token Dies once, never before | `tokens`: `TestAccessTokenDiesOnlyAfterItsDeadline` |
-| Startup Refuses what it cannot Trust | `settings`: `TestConfigRejectsInvalidInputs`, `campus`: `TestOpenOfficeStopsOnWhatItCannotTrust` |
+| A course needs a code and a name | `school`: `TestCheckCourseRecordGuardsEachRule`, `app`: `TestCreateCourseRefusesACourseWithoutCodeOrName`, `handler`: `TestEachFaultReachesTheEdgeWhole` |
+| Name, age and RUT rules | `school`: `TestCheckStudentRecordGuardsEachRule`, `TestRutLooksValid*` |
+| The order is form, course, registry, store | `app`: `TestTheRegistryIsAskedAfterTheFormAndTheCourse` |
+| The registry denies | `app`: `TestEnrollStudentRefusesWhatTheRegistryDenies` |
+| An unknown is never a yes | `app`: `TestEnrollStudentNeverTreatsAnUnknownAsAYes` |
+| Enrolling announces once the store keeps | `app`: `TestEnrollStudentAnnouncesOnceTheStoreKeeps` |
+| A failed notice never fails the enrolment | `app`: `TestEnrollStudentKeepsAFailedNoticeInsideTheAnswer`, `handler`: `TestEnrolmentSurvivesAFailedAnnouncement` |
+| A rewrite asks and announces nothing | `app`: `TestSaveStudentAsksTheRegistryAndAnnouncesNothing` |
+| Reading, listing and dropping go through the ports | `app`: `TestReadStudent*`, `TestListStudents*`, `TestDeleteStudent*`, `TestCreateCourse*`, `TestReadCourse*` |
+| Each of the nine routes answers its success status | `handler`: `TestEachRouteAnswersWithItsDeclaredStatus` |
+| A request is checked in form: path, body, page | `app`: `TestReadPathNumberWantsAPositiveWholeNumber`, `TestReadJSONBodyRefusesAnythingButOneWholeObject`, `TestReadPageRequest*` |
+| Every framework and cloud adapter answers the same way | `serving`: `adaptertest.CheckAdapterAnswersTheSameWay` (Go: stdlib, chi, gin); `adapter-contract.test.ts` (TS: stdlib, express, fetch, lambda); `AdapterContractTest` (Java: stdlib, spring, lambda) |
+| Explicit DI runs the same libretto across cloud entrypoints | `compose`: `explicitDependencyInjectionRunsTheSameLibrettoThroughWebFetchAndLambda` (TS); `ComposeTest` (Java: stdlib/lambda through `Compose`) |
+| Portable composition and cloud adapters import no runtime or vendor | `boundaries`: `portableCompositionAndCloudAdaptersImportNoNodeOrVendor` (TS); `BoundariesTest` (Java: `Compose`, `Reading`, `LambdaHandler` import no spring, servlet, HttpServer, Hibernate or AWS SDK) |
+| The store proves the RUT is unique | `store`: `TestInsertStudentRowRefusesADuplicateRut` |
+| Each fault answers its status | `handler`: `TestEachFaultReachesTheEdgeWhole`, `app`: `TestReadFaultStatus*` |
+| Every route but the token needs a caller | `handler`: `TestEveryRouteButTheTokenRefusesAnUnnamedCaller` |
+| A token dies once, never before | `tokens`: `TestAccessTokenDiesOnlyAfterItsDeadline` |
+| Startup refuses what it cannot trust | `settings`: `TestConfigRejectsInvalidInputs`, `campus`: `TestOpenOfficeStopsOnWhatItCannotTrust` |
 
-A Regeneration Passes when `build.sh` Passes: the Tests are the Spec, Run.
+A regeneration passes when `build.sh` passes: the tests are the spec, run.
 
 ## Regenerate, never Patch
 
-The Spec and this Shape are the Source. The Code is what they Produce.
+The spec and this shape are the source. The code is what they produce.
 
-1. Change the Spec or the Shape first, with the Rule that Earns the Change.
-2. Delete the generated Code, and Generate it again from both.
-3. Run `build.sh`: it Refuses what does not Pass.
-   Each Line of the Spec has a Test that Pins it.
-4. Compare with the Real Code. When Muchi API Disagrees, the Real Code Wins,
-   and the Shape Changes before School does.
-5. Keep [the Before](../../school/BEFORE.md) as it is. It is History, not Spec.
+1. Change the spec or the shape first, with the rule that earns the change.
+2. Delete the generated code, and generate it again from both.
+3. Run `build.sh`: it refuses what does not pass.
+   Each line of the spec has a test that pins it.
+4. Compare with the real code. When muchi API disagrees, the real code wins,
+   and the shape changes before school does.
+5. Keep [the Before](../../school/BEFORE.md) as it is. It is history, not spec.
 
-Go, Java and TypeScript are Regenerated from these,
-and Answer the same Requests the same Way.
+Go, Java and TypeScript are regenerated from these,
+and answer the same requests the same way.

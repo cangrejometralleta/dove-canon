@@ -1,11 +1,11 @@
 # A Language Already Agreed
 
-- Go Exports a Name by capitalising it.
-- Capital means Public, Lowercase means Private,
-  and the Compiler Enforces the Line.
-- We wrote the same Rule for Prose
+- Go exports a name by capitalising it.
+- Capital means public, lowercase means private,
+  and the compiler enforces the line.
+- We wrote the same rule for prose
   before we noticed a language had it.
-- A Convention two Domains reach Separately
-  is not a Preference.
-- This is why the Examples run in Go.
-  The Rule Compiles there.
+- A convention two domains reach separately
+  is not a preference.
+- This is why the examples run in Go.
+  The rule compiles there.

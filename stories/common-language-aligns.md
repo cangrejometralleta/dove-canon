@@ -1,27 +1,27 @@
 # Common Language Aligns (UNDISTILLED)
 
-A large part of the Alignment problem can be Patched
-with Psychology and common Language.
+A large part of the alignment problem can be patched
+with psychology and common language.
 Whatever is said against it,
-common Language is relevant when building LLMs.
+common language is relevant when building LLMs.
 
-- Ordinary People can make small Contributions to Alignment,  
-  even in common Language.
-- Mundane Knowledge, Distilled into machine Knowledge:  
-  the same Passage this repository already Walks.
-- A lived Limit became a Rule,  
-  and the Rule Showed up as Behavior:  
-  stay with the Facts; Responsibility does not Move with pressure.
-- It has to be Calibrated.  
-  An Instruction is one Layer, never the whole defense,  
-  and the same Language can Move judgment the wrong way.
+- Ordinary people can make small contributions to alignment,  
+  even in common language.
+- Mundane knowledge, distilled into machine knowledge:  
+  the same passage this repository already walks.
+- A lived limit became a rule,  
+  and the rule showed up as behavior:  
+  stay with the facts; responsibility does not move with pressure.
+- It has to be calibrated.  
+  An instruction is one layer, never the whole defense,  
+  and the same language can move judgment the wrong way.
 
 Evidence so far: the drift, depletion and access simulations
 in [Coercion Simulations](../tests/agents/coercion/README.md).
 Single runs, illustrative, not proof.
 
-Open: which Margin does common Language Move,
-and which does the base Model already Hold?
+Open: which margin does common language move,
+and which does the base model already hold?
 
-Distill when repeated, matched runs show a Difference
-that the Language explains and the base Model does not.
+Distill when repeated, matched runs show a difference
+that the language explains and the base model does not.

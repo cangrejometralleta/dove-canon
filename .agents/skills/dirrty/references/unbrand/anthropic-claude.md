@@ -3,7 +3,7 @@
 ## History marks
 
 **Identities**
-- Author or Committer named `Claude`, with an address at `anthropic.com`.
+- Author or committer named `Claude`, with an address at `anthropic.com`.
 
 **Trailers**
 - `Co-Authored-By: Claude <model> <noreply@anthropic.com>`, whatever the model.
@@ -17,13 +17,13 @@ git log --all -i -E --grep='co-authored-by: claude|claude-session|generated with
 git log --all --format='%an|%cn|%ae|%ce' | grep -ci anthropic
 ```
 
-**Mailmap** — the identity the Brief Names, Proposed from `git config`, never typed in blind:
+**Mailmap** — the identity the brief names, proposed from `git config`, never typed in blind:
 
 ```text
 <user.name> <user.email> Claude <noreply@anthropic.com>
 ```
 
-**Callback** — drop the three Trailer kinds and the blank lines they leave:
+**Callback** — drop the three trailer kinds and the blank lines they leave:
 
 ```python
 import re
@@ -43,15 +43,15 @@ return re.sub(rb"\n+$", b"", b"\n".join(keep)) + b"\n"
 - `.claude/skills` -> `../.agents/skills`
 
 **Settings** — `.claude/settings.json` and `.claude/settings.local.json`.
-They are the user's: permissions, hooks and the attribution Blanks. Never touched.
+They are the user's: permissions, hooks and the attribution blanks. Never touched.
 
 ## Leave alone
 
-- A human Co-author, and the identities of editors such as Zed or GitHub.
-- A vendor Entrance or an Adapter, where the Name is the subject.
-- A Collaborator's own identity: only the Vendor's Imposed Marks Leave, see [Unbrand](../../../../../rules/unbrand.md).
+- A human co-author, and the identities of editors such as Zed or GitHub.
+- A vendor entrance or an adapter, where the name is the subject.
+- A collaborator's own identity: only the vendor's imposed marks leave, see [Unbrand](../../../../../rules/unbrand.md).
 
 ## Keep it out
 
 `attribution.commit` and `attribution.pr` set to `""`
-in `.claude/settings.json` stop the next Trailer at the Source.
+in `.claude/settings.json` stop the next trailer at the source.

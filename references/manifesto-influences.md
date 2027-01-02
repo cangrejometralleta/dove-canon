@@ -12,7 +12,7 @@ Lookup notes for names and examples that influenced the Canon. These are attribu
 | John Cage | Silence and chance |
 | Bob Ross | Happy accidents |
 | The Pixies | Loud and quiet |
-| Alistair Cockburn | Ports and Adapters |
+| Alistair Cockburn | Ports and adapters |
 | Linus Torvalds | Show the code; the monolith that worked |
 | The `.env` convention | Declared boundaries |
 | Damian Milton | Double empathy |
@@ -34,7 +34,7 @@ Lookup notes for names and examples that influenced the Canon. These are attribu
 | --- | --- |
 | Robert Axelrod, *The Evolution of Cooperation* | [Axelrod — Cooperation, Engineered](../patterns/axelrod-cooperation-engineered.md); [Ritual as Belonging, not Belief](../patterns/ritual-as-belonging-not-belief.md) |
 | Peter Naur, *Programming as Theory Building* | [OneTwoTree — Distributed Trust](../patterns/onetwotree-distributed-trust.md) |
-| Meir Lehman, the Laws of Software Evolution | [OneTwoTree — Distributed Trust](../patterns/onetwotree-distributed-trust.md) |
+| Meir Lehman, the laws of software evolution | [OneTwoTree — Distributed Trust](../patterns/onetwotree-distributed-trust.md) |
 | Damian Milton, *The Double Empathy Problem* | [The Mismatch is a Protocol Clash](../patterns/the-mismatch-is-a-protocol-clash.md) |
 | Crompton (2020), *The Empathy Bridge* | [The Mismatch is a Protocol Clash](../patterns/the-mismatch-is-a-protocol-clash.md) |
 | Linus Torvalds, linux-kernel mailing list, 25 August 2000 | [Show me the Code](../patterns/show-me-the-code.md) |

@@ -5,37 +5,37 @@ description: "Preserve the current work thread in a compact repository checkpoin
 
 # RememberTheDay
 
-A small Snapshot during work, not a session closing.
-It Leaves the current thread outside the session
+A small snapshot during work, not a session closing.
+It leaves the current thread outside the session
 without turning every turn into a full handoff.
 
 Named for Pink Floyd's “Remember a Day,” on *A Saucerful of Secrets*—
 the band's best album, for the record.
 
 The Canon lives in [Session Checkpoint](../../../rules/session-checkpoint.md).
-The closing Handoff Lives in [ByeByeBye](../bye-bye-bye/SKILL.md).
+The closing handoff lives in [ByeByeBye](../bye-bye-bye/SKILL.md).
 When work moves to a paired repository, [Transfer](../bye-bye-bye/references/transfer.md)
-owns the transfer; this Skill records durable state in the current repository.
+owns the transfer; this skill records durable state in the current repository.
 
 ## When it Runs
 
-Invoke after a durable Event changes the active thread:
+Invoke after a durable event changes the active thread:
 
-- an edit Changes repository state;
-- a decision Changes the next step;
-- a validation Changes what is known;
-- the user explicitly Asks to save or checkpoint progress.
+- an edit changes repository state;
+- a decision changes the next step;
+- a validation changes what is known;
+- the user explicitly asks to save or checkpoint progress.
 
-Do not invoke for conversation-only Turns.
-Do not invoke after writing `.handoff.md` Itself.
-When the user closes the session, invoke `bye-bye-bye` Instead.
+Do not invoke for conversation-only turns.
+Do not invoke after writing `.handoff.md` itself.
+When the user closes the session, invoke `bye-bye-bye` instead.
 
 ## Write the Checkpoint
 
-Read the current Intent, the durable event and this repository's state.
-If the active Intent depends on work in another repository, inspect only
-repositories named in the current Thread; do not scan neighboring projects.
-Replace `.handoff.md` at the repository Root with:
+Read the current intent, the durable event and this repository's state.
+If the active intent depends on work in another repository, inspect only
+repositories named in the current thread; do not scan neighboring projects.
+Replace `.handoff.md` at the repository root with:
 
 ```markdown
 # Checkpoint
@@ -59,23 +59,23 @@ Replace `.handoff.md` at the repository Root with:
 **Next** — one concrete Action.
 ```
 
-Keep each Field to one short paragraph. Use `None` when a field does not apply.
-Name unrelated dirty Paths only when needed to exclude them.
+Keep each field to one short paragraph. Use `None` when a field does not apply.
+Name unrelated dirty paths only when needed to exclude them.
 Mark uncertain claims as `Inferred`.
 For cross-repo work, record only the log reference and the event needed to resume;
 never copy full logs, terminal history, secrets, tokens or conversation text.
 
-The Checkpoint may Replace an older closing Handoff
+The checkpoint may replace an older closing handoff
 only after new work has begun.
 
 ## What it Returns
 
-Checkpointing is supporting Work, not a second Result.
-After writing, continue the active turn and Report its outcome normally.
+Checkpointing is supporting work, not a second result.
+After writing, continue the active turn and report its outcome normally.
 
 ## Bounds
 
-- Never Commit, push or stage the checkpoint.
-- Never Expand it into a history or file-by-file handoff.
-- Never Hide failed or missing validation.
-- Never Start another edit merely to complete the checkpoint.
+- Never commit, push or stage the checkpoint.
+- Never expand it into a history or file-by-file handoff.
+- Never hide failed or missing validation.
+- Never start another edit merely to complete the checkpoint.

@@ -15,7 +15,7 @@ It was prose whose structure a reader could see at a glance.
 - **2026-09-23:** the convention got its name.
 - **2026-11-12:** the budget got finer rules: up to three per passage, a free initial,
   compound names counted once.
-- **2026-11-13:** the Mini voice shipped with it on, then turned it off.
+- **2026-11-13:** the mini voice shipped with it on, then turned it off.
   With it on, the median output of a summary rose from 678 to 1122 tokens.
 - **2026-11-27:** a [first measurement](delacase-measurement.md).
   Capitals alone added 7 tokens in 277. A model reader hit the ceiling with and without them.

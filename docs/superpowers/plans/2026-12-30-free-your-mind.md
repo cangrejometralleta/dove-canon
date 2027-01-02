@@ -1,12 +1,12 @@
 # Free Your Mind Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Un skill que delega el razonamiento de una tarea de código a la web de Gemini y aplica los archivos devueltos sin que el cliente los lea.
+**Goal:** un skill que delega el razonamiento de una tarea de código a la web de Gemini y aplica los archivos devueltos sin que el cliente los lea.
 
 **Architecture:** `relay.mjs` valida rutas, empaqueta, aplica y prueba; no sabe nada de Gemini. Recibe un "model" con tres funciones, que `gemini.mjs` implementa sobre la línea de comandos de `chrome-devtools-mcp`.
 
-**Tech Stack:** Node.js ESM sin dependencias en el repo, `node:test`, git, `chrome-devtools-mcp@1.17.0` instalado globalmente, Chrome 144+.
+**Tech stack:** node.js ESM sin dependencias en el repo, `node:test`, git, `chrome-devtools-mcp@1.17.0` instalado globalmente, Chrome 144+.
 
 **Después de ejecutarlo:** el adaptador pasó de `chrome-devtools-mcp` a `playwright-cli`; manda el spec.
 
@@ -22,16 +22,16 @@
 - Los temporales viven en `~/.free-your-mind/`, fuera del repo.
 - Estados que se imprimen: `enviado`, `listo`, `bloqueado: <causa>`.
 - Solo `gemini.mjs` nombra a Gemini o al navegador ([Providers](../../../rules/providers.md)), con la URL del contrato en un comentario.
-- Nombres Verbo + Sustantivo + contexto. Errores: `throw new Error(<causa en español>)`.
+- Nombres verbo + sustantivo + contexto. Errores: `throw new Error(<causa en español>)`.
 - Trabajo en la rama `feat/free-your-mind`, no en `main`. El primer commit incluye el spec y este plan.
 
 ## Review Focus
 
-1. Un archivo con bloques ``` dentro (casi todo el Markdown de este repo), o una respuesta cortada: se rechaza la respuesta completa, no se escribe un archivo a medias (Tarea 2).
-2. Archivo con CRLF o BOM: se conservan (Tarea 2).
-3. El skill invocado por un symlink (`.claude/skills/...`): el script corre igual (Tarea 3).
-4. Rutas con `\` o `./`: valen lo mismo que con `/` (Tarea 1).
-5. Archivo binario o no UTF-8 en `--read`: se rechaza antes de enviar (Tarea 1).
+1. Un archivo con bloques ``` dentro (casi todo el Markdown de este repo), o una respuesta cortada: se rechaza la respuesta completa, no se escribe un archivo a medias (tarea 2).
+2. Archivo con CRLF o BOM: se conservan (tarea 2).
+3. El skill invocado por un symlink (`.claude/skills/...`): el script corre igual (tarea 3).
+4. Rutas con `\` o `./`: valen lo mismo que con `/` (tarea 1).
+5. Archivo binario o no UTF-8 en `--read`: se rechaza antes de enviar (tarea 1).
 
 ## Archivos
 
@@ -51,14 +51,14 @@ Comando de test de todas las tareas: `node --test cli/test/free-your-mind.test.m
 
 ### Task 1: Validar rutas y empaquetar
 
-**Files:** Create `scripts/relay.mjs`, `cli/test/free-your-mind.test.mjs`.
+**Files:** create `scripts/relay.mjs`, `cli/test/free-your-mind.test.mjs`.
 
-**Interfaces — Produces:**
+**Interfaces — produces:**
 - `checkFilePaths(repo: string, readPaths: string[], newPaths: string[]): {read: string[], create: string[]}` (normalizadas, relativas, con `/`)
 - `packFileBundle(repo: string, readPaths: string[]): {bundle: string, snapshot: Map<string, Buffer>}`
 - `MAX_BUNDLE_BYTES = 500_000`
 
-- [ ] **Step 1: Escribir los tests**
+- [ ] **Step 1: escribir los tests**
 
 ```js
 it('refuses paths that must never travel', () => {
@@ -84,23 +84,23 @@ it('packs files with their path and refuses binary or oversized input', () => {
 });
 ```
 
-- [ ] **Step 2: Correr y verificar que falla** (módulo inexistente).
-- [ ] **Step 3: Implementar.** `realpathSync` sobre el archivo, o sobre el ancestro existente más cercano si es nuevo. `.git` se compara sin distinguir mayúsculas. Ignorados con `git check-ignore -q` vía `spawnSync` sin shell. Binario: contiene `\0` o `TextDecoder('utf-8', {fatal: true})` falla.
-- [ ] **Step 4: Correr y verificar que pasa.**
-- [ ] **Step 5: Commit** `Add path guard and bundle for free-your-mind`.
+- [ ] **Step 2: correr y verificar que falla** (módulo inexistente).
+- [ ] **Step 3: implementar.** `realpathSync` sobre el archivo, o sobre el ancestro existente más cercano si es nuevo. `.git` se compara sin distinguir mayúsculas. Ignorados con `git check-ignore -q` vía `spawnSync` sin shell. Binario: contiene `\0` o `TextDecoder('utf-8', {fatal: true})` falla.
+- [ ] **Step 4: correr y verificar que pasa.**
+- [ ] **Step 5: commit** `Add path guard and bundle for free-your-mind`.
 
 ### Task 2: Leer y aplicar la respuesta
 
-**Files:** Modify `scripts/relay.mjs`, el test.
+**Files:** modify `scripts/relay.mjs`, el test.
 
-**Interfaces — Consumes:** `snapshot` y las rutas de la Tarea 1.
+**Interfaces — consumes:** `snapshot` y las rutas de la tarea 1.
 **Produces:**
 - `readReplyFiles(blocks: string[], allowed: string[]): Map<string, string>`
 - `applyReplyFiles(repo: string, files: Map<string,string>, snapshot: Map<string,Buffer>): string[]` (rutas escritas; actualiza `snapshot`)
 
 Cada bloque válido tiene `FILE: <ruta>` como primera línea y `END: <ruta>` como última.
 
-- [ ] **Step 1: Escribir los tests**
+- [ ] **Step 1: escribir los tests**
 
 ```js
 const block = (p, body) => `FILE: ${p}\n${body}\nEND: ${p}`;
@@ -128,18 +128,18 @@ it('keeps CRLF and BOM, and ends new files with one LF', () => {
 });
 ```
 
-- [ ] **Step 2: Correr y verificar que falla.**
-- [ ] **Step 3: Implementar.** Comprobar todo antes de escribir; si una escritura falla, restaurar lo ya escrito. Un bloque que no empieza con `FILE:` se ignora.
-- [ ] **Step 4: Correr y verificar que pasa.**
-- [ ] **Step 5: Commit** `Apply model replies all or nothing`.
+- [ ] **Step 2: correr y verificar que falla.**
+- [ ] **Step 3: implementar.** Comprobar todo antes de escribir; si una escritura falla, restaurar lo ya escrito. Un bloque que no empieza con `FILE:` se ignora.
+- [ ] **Step 4: correr y verificar que pasa.**
+- [ ] **Step 5: commit** `Apply model replies all or nothing`.
 
 ### Task 3: Orquestar y exponer el comando
 
-**Files:** Modify `scripts/relay.mjs`, el test.
+**Files:** modify `scripts/relay.mjs`, el test.
 
-**Interfaces — Consumes:** Tareas 1 y 2.
+**Interfaces — consumes:** tareas 1 y 2.
 **Produces:**
-- El contrato "model" (lo cumple la Tarea 4): `{ openThread(): void, askModel(prompt: string, bundle: string|null): {blocks: string[]}, closeThread(): void }`
+- El contrato "model" (lo cumple la tarea 4): `{ openThread(): void, askModel(prompt: string, bundle: string|null): {blocks: string[]}, closeThread(): void }`
 - `runRelayTask({repo, task, readPaths, newPaths, testCommand, model, print}): number`, salida `0` listo, `1` tests fallan, `2` bloqueado
 - `node relay.mjs --task <archivo> --read <ruta>... [--new <ruta>...] [--test "<comando>"] [--repo <dir>]`
 
@@ -150,7 +150,7 @@ Comportamiento:
 - Final: estado, `archivos: …`, `tests: pasan | fallan | no corrieron`, `git diff --stat -- <rutas>` y `nuevo: <ruta>` por archivo creado. No se toca el índice de git.
 - `closeThread` solo si no quedó bloqueado, para que la persona vea la pestaña.
 
-- [ ] **Step 1: Escribir los tests** con un model falso que devuelve respuestas en cola y registra sus llamadas.
+- [ ] **Step 1: escribir los tests** con un model falso que devuelve respuestas en cola y registra sus llamadas.
 
 ```js
 it('writes files and runs nothing without --test', () => { /* código 0; salida incluye 'enviado', 'listo', 'tests: no corrieron' y nunca el contenido del archivo */ });
@@ -159,16 +159,16 @@ it('reports a model failure as blocked', () => { /* askModel lanza 'sin sesión'
 it('runs when invoked through a symlinked folder', () => { /* junction al directorio scripts; spawnSync node <link>/relay.mjs sin argumentos; status 2 y stdout /bloqueado: .*--task/ */ });
 ```
 
-- [ ] **Step 2: Correr y verificar que falla.**
-- [ ] **Step 3: Implementar.** Flags con `util.parseArgs`. `main` importa `./gemini.mjs` con `import()` dinámico después de validar los argumentos. Es principal si `realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)`.
-- [ ] **Step 4: Correr y verificar que pasa.**
-- [ ] **Step 5: Commit** `Add the free-your-mind relay command`.
+- [ ] **Step 2: correr y verificar que falla.**
+- [ ] **Step 3: implementar.** Flags con `util.parseArgs`. `main` importa `./gemini.mjs` con `import()` dinámico después de validar los argumentos. Es principal si `realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)`.
+- [ ] **Step 4: correr y verificar que pasa.**
+- [ ] **Step 5: commit** `Add the free-your-mind relay command`.
 
 ### Task 4: Adaptador de Gemini
 
-**Files:** Create `scripts/gemini.mjs`; modify el test.
+**Files:** create `scripts/gemini.mjs`; modify el test.
 
-**Interfaces — Produces:** `createGeminiModel({runTool?: (args: string[]) => string, workDir?: string}): model`. `runTool` por defecto ejecuta, sin shell, `node <npm root -g>/chrome-devtools-mcp/<bin['chrome-devtools']>`.
+**Interfaces — produces:** `createGeminiModel({runTool?: (args: string[]) => string, workDir?: string}): model`. `runTool` por defecto ejecuta, sin shell, `node <npm root -g>/chrome-devtools-mcp/<bin['chrome-devtools']>`.
 
 Valores:
 - Versión exigida `1.17.0`; si falta: `instala: npm install -g chrome-devtools-mcp@1.17.0`.
@@ -180,7 +180,7 @@ Valores:
 - `closeThread`: `close_page` y `stop`. Si `openThread` o `askModel` fallan, `stop` y la pestaña queda abierta.
 - Borra los temporales de la corrida en `closeThread`.
 
-- [ ] **Step 1: Escribir los tests** con un `runTool` falso.
+- [ ] **Step 1: escribir los tests** con un `runTool` falso.
 
 ```js
 it('refuses to share a running browser daemon', () => { /* status responde 'running'; openThread lanza /otra sesión/; no hubo 'start' */ });
@@ -188,23 +188,23 @@ it('stops before sending when the page is not usable', () => { /* evaluate_scrip
 it('returns the reply blocks', () => { /* envío {count:0,left:0}, luego dos lecturas iguales; deepEqual(askModel('p','b').blocks, ['FILE: a\n1\nEND: a']) */ });
 ```
 
-- [ ] **Step 2: Correr y verificar que falla.**
-- [ ] **Step 3: Implementar.** El JS de página se escribe a un archivo en `workDir`; prompt y paquete se insertan con `JSON.stringify`, nunca concatenados. Comentario con la URL: `https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md`.
-- [ ] **Step 4: Correr y verificar que pasa.**
-- [ ] **Step 5: Commit** `Add the Gemini adapter`.
+- [ ] **Step 2: correr y verificar que falla.**
+- [ ] **Step 3: implementar.** El JS de página se escribe a un archivo en `workDir`; prompt y paquete se insertan con `JSON.stringify`, nunca concatenados. Comentario con la URL: `https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md`.
+- [ ] **Step 4: correr y verificar que pasa.**
+- [ ] **Step 5: commit** `Add the Gemini adapter`.
 
 ### Task 5: Skill, README y prueba real
 
-**Files:** Create `SKILL.md`; modify `README.md`, `README.es.md`.
+**Files:** create `SKILL.md`; modify `README.md`, `README.es.md`.
 
-- [ ] **Step 1: Escribir `SKILL.md`** con frontmatter `name: free-your-mind` y la referencia a *Free Your Mind* de En Vogue. Debe decir:
+- [ ] **Step 1: escribir `SKILL.md`** con frontmatter `name: free-your-mind` y la referencia a *Free Your Mind* de en Vogue. Debe decir:
   - Se activa con `free your mind`, "que lo razone Gemini" o "delega a Gemini".
   - El cliente elige rutas sin leer su contenido y no lee los archivos devueltos.
   - `--test` ejecuta código escrito por Gemini con los permisos de la persona; el código y la salida de los tests van a Google.
   - Preparación: activar la depuración remota en `chrome://inspect/#remote-debugging`, aceptar el aviso de Chrome, instalar el paquete (pedir permiso antes). La conexión ve todo el perfil.
   - La ruta del script es relativa a la carpeta del skill. Puede tardar más de 10 minutos: correr en segundo plano si el cliente puede.
   - Ante `bloqueado`, decir la causa; no reintentar ni resolver la tarea en su lugar sin preguntar.
-- [ ] **Step 2: Agregar una fila** en la tabla de skills de `README.md` y de `README.es.md`, después de la de `cat-and-mouse`.
-- [ ] **Step 3: Correr todo:** `./cli/build.sh` y `npm test`. Esperado: 0 fallos.
-- [ ] **Step 4: Prueba real con corrección forzada.** En un repo temporal: `sum.mjs` vacío y un `sum.test.mjs` que **no** se envía y exige `sum([]) === 0` y `TypeError` para `['1']`. Tarea: "implementa y exporta sum(list)". Correr con `--read sum.mjs --test "node --test"`. Esperado: `enviado`, al menos una ronda de corrección, `listo`, `tests: pasan`. Si pasa a la primera, endurecer el requisito oculto y repetir una vez.
-- [ ] **Step 5: Commit** `Add the free-your-mind skill`.
+- [ ] **Step 2: agregar una fila** en la tabla de skills de `README.md` y de `README.es.md`, después de la de `cat-and-mouse`.
+- [ ] **Step 3: correr todo:** `./cli/build.sh` y `npm test`. Esperado: 0 fallos.
+- [ ] **Step 4: prueba real con corrección forzada.** En un repo temporal: `sum.mjs` vacío y un `sum.test.mjs` que **no** se envía y exige `sum([]) === 0` y `TypeError` para `['1']`. Tarea: "implementa y exporta sum(list)". Correr con `--read sum.mjs --test "node --test"`. Esperado: `enviado`, al menos una ronda de corrección, `listo`, `tests: pasan`. Si pasa a la primera, endurecer el requisito oculto y repetir una vez.
+- [ ] **Step 5: commit** `Add the free-your-mind skill`.

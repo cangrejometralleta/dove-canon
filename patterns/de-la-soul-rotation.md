@@ -1,6 +1,6 @@
 # De La Soul RoTaTion
 
-- Three Elements Generate exactly three Pairs.
-- No Pair Holds a fixed Center.
-- Rotation Replaces Hierarchy.
-- Remove the Center and the Shape still Turns.
+- Three elements generate exactly three pairs.
+- No pair holds a fixed center.
+- Rotation replaces hierarchy.
+- Remove the center and the shape still turns.

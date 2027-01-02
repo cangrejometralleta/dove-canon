@@ -1,12 +1,12 @@
 # OneTwoTree — Distributed Trust
 
-- No single Narrator is fully Reliable,
+- No single narrator is fully reliable,
   not even about itself.
-- So Trust is Distributed across many Nodes,
+- So trust is distributed across many nodes,
   never granted to one voice.
-- A commit SHA is an addressable Point of trust.
-- You Trust verified States,
+- A commit SHA is an addressable point of trust.
+- You trust verified states,
   and preserve the delta that explains them.
-- Code is one Part of a product,
-  the Product is a living System.
+- Code is one part of a product,
+  the product is a living system.
 Sources: [Manifesto Influences](../references/manifesto-influences.md#named-sources).

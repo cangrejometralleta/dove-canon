@@ -5,72 +5,72 @@ description: "Assess whether an accumulating change still serves one intent or h
 
 # 2Become1
 
-The Name Recalls *2 Become 1* by the Spice Girls.
-It asks the song backwards: when two Intents have Become one change, say so.
+The name recalls *2 Become 1* by the spice girls.
+It asks the song backwards: when two intents have become one change, say so.
 
-A Reader of Scope, not a reviewer of Code.
-It asks whether one change is still one Change,
-or whether a second Intent has started living inside it.
+A reader of scope, not a reviewer of code.
+It asks whether one change is still one change,
+or whether a second intent has started living inside it.
 
 The Canon lives in [Change Growth](../../../rules/change-growth.md).
 
 ## What it is not
 
-This skill does not find Bugs, rank findings or judge code quality.
-It does not Replace tests, static analysis or a code review.
-It Reads the Growth of the Change: intent, turns and touched paths.
+This skill does not find bugs, rank findings or judge code quality.
+It does not replace tests, static analysis or a code review.
+It reads the growth of the change: intent, turns and touched paths.
 
 ## The Baseline
 
-Before the first edit in a thread, Record:
+Before the first edit in a thread, record:
 
-1. **Intent** — the one change the user Asked for.
-2. **State** — staged, unstaged and untracked Paths already present.
-3. **Count** — zero writing turns and zero Paths touched by the agent.
+1. **Intent** — the one change the user asked for.
+2. **State** — staged, unstaged and untracked paths already present.
+3. **Count** — zero writing turns and zero paths touched by the agent.
 
-Existing dirty Paths belong to the User until the agent edits them.
-Once touched, they Count as attributable paths,
+Existing dirty paths belong to the user until the agent edits them.
+Once touched, they count as attributable paths,
 but their earlier changes remain outside the growth check.
 
 ## When it Triggers
 
-Suggest this Skill when either threshold is reached:
+Suggest this skill when either threshold is reached:
 
-- three turns that wrote or deleted Files;
-- three distinct Files touched by the agent.
+- three turns that wrote or deleted files;
+- three distinct files touched by the agent.
 
-Use whichever Happens first.
-Do not count reads, questions, planning, Commands with no mutation
+Use whichever happens first.
+Do not count reads, questions, planning, commands with no mutation
 or validation-only turns.
 
-Finish the current focused Validation before suggesting the check.
-The Suggestion Opens the next Thread; it never interrupts this one.
+Finish the current focused validation before suggesting the check.
+The suggestion opens the next thread; it never interrupts this one.
 
 ## What it Reads
 
-Read only the Evidence needed to reconstruct growth:
+Read only the evidence needed to reconstruct growth:
 
-1. The original Intent and decisions made since it.
-2. The dirty Baseline captured before editing.
-3. The agent-attributable Paths and writing turns.
-4. The current Diff for those paths.
+1. The original intent and decisions made since it.
+2. The dirty baseline captured before editing.
+3. The agent-attributable paths and writing turns.
+4. The current diff for those paths.
 
-An Intent Owns Deltas, not files.
-Assign by Path first; open the Deltas only of a file
-that Serves more than one Intent. The Threshold still Counts files.
+An intent owns deltas, not files.
+Assign by path first; open the deltas only of a file
+that serves more than one intent. The threshold still counts files.
 
-Do not absorb unrelated dirty Work into the change.
-Do not broaden into a repository-wide Code Review.
+Do not absorb unrelated dirty work into the change.
+Do not broaden into a repository-wide code review.
 
 ## What it Asks
 
-Three Questions:
+Three questions:
 
-1. Does one intent still Explain every attributable edit?
-2. Did a second responsibility, deliverable or boundary Appear?
-3. Can the next step be Named without joining two actions?
+1. Does one intent still explain every attributable edit?
+2. Did a second responsibility, deliverable or boundary appear?
+3. Can the next step be named without joining two actions?
 
-If all Edits still serve one Intent, the change is `Together`.
+If all edits still serve one intent, the change is `Together`.
 If two intents compete, the change is `Split`.
 If the evidence cannot separate them, the change is `Unclear`.
 
@@ -78,40 +78,40 @@ If the evidence cannot separate them, the change is `Unclear`.
 
 ### Together
 
-Name the Intent that still holds the change.
-Reset both threshold Counts and continue from a new baseline.
+Name the intent that still holds the change.
+Reset both threshold counts and continue from a new baseline.
 
 ### Split
 
-Name each Intent and its attributable paths, splitting a shared file by Delta.
-Recommend which one Remains the current thread
+Name each intent and its attributable paths, splitting a shared file by delta.
+Recommend which one remains the current thread
 and which one waits or becomes a separate commit.
-Do not move Hunks, stage files or commit unless separately asked.
+Do not move hunks, stage files or commit unless separately asked.
 
 ### Unclear
 
-Name the one Boundary that prevents separation.
-Ask one Question or inspect one nearby diff that can resolve it.
-Do not continue writing while the change remains Unclear.
+Name the one boundary that prevents separation.
+Ask one question or inspect one nearby diff that can resolve it.
+Do not continue writing while the change remains unclear.
 
 ## Before a Removal
 
-The same Metric, read Forward: files per Intent, before they Leave.
+The same metric, read forward: files per intent, before they leave.
 Use it before removing code, stories or logic, or before a revert.
 
-Deltas are Assigned as above.
-Two Intents in one Removal are a `Split`, Briefed one at a time.
+Deltas are assigned as above.
+Two intents in one removal are a `Split`, briefed one at a time.
 
-Count, for each Intent:
+Count, for each intent:
 
-1. **Goes** — the Paths and Deltas it removes.
+1. **Goes** — the paths and deltas it removes.
 2. **Becomes** — what is left in their place, or nothing.
 3. **Inbound** — imports, links, tests, docs or stories still pointing at them.
 4. **History** — whether Git still keeps it.
 
 One to three files is `Small`. More than three is `Massive`,
-the same Threshold that Triggers a growth check.
-A broken Inbound reference is named at any Scale.
+the same threshold that triggers a growth check.
+A broken inbound reference is named at any scale.
 
 ```text
 ⚠️ Impact: Massive — Remove role coloring
@@ -123,12 +123,12 @@ Files: 9 · Inbound left: 0 · History: kept in bc1f859
 Confirm to proceed.
 ```
 
-Wait for the answer. A yes covers the Brief, nothing beyond it.
-Never delete before the yes, and never merge two Intents to keep the Brief short.
+Wait for the answer. A yes covers the brief, nothing beyond it.
+Never delete before the yes, and never merge two intents to keep the brief short.
 
 ## What it Returns
 
-Keep the Result about growth, never quality:
+Keep the result about growth, never quality:
 
 ```text
 ⚠️ Change Growth: Split
@@ -142,5 +142,5 @@ Intent 2 — Preserve Session continuity
 Continue Intent 1. Leave Intent 2 for its own Thread.
 ```
 
-Never report Findings, severities or code defects.
-Never call this a Code Review.
+Never report findings, severities or code defects.
+Never call this a code review.

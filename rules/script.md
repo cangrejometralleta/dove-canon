@@ -1,14 +1,14 @@
 # Script
 
-- The Program is a Story,  
-  and the Handler is its Script.
-- Main Casts the Players, then steps off the stage.
-- A Handler Speaks Business only.  
-  It names no Driver, no query, no socket.
-- A Provider Holds the Mechanism,  
-  so the Script stays a Story and nothing more.
-- Read a Handler out loud.  
+- The program is a story,  
+  and the handler is its script.
+- Main casts the players, then steps off the stage.
+- A handler speaks business only.  
+  It names no driver, no query, no socket.
+- A provider holds the mechanism,  
+  so the script stays a story and nothing more.
+- Read a handler out loud.  
   If it stops sounding like a sentence,  
-  an abstraction is Missing.
-- Every Endpoint is one small Story:  
+  an abstraction is missing.
+- Every endpoint is one small story:  
   a start, a turn and an end.

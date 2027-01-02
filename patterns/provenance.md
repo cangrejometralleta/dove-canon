@@ -1,6 +1,6 @@
 # Provenance
 
-- Values Holds the Why.
-- Rules Holds the How.
-- Patterns Holds where the Why comes from.
-- Place new Content by its concern.
+- Values holds the why.
+- Rules holds the how.
+- Patterns holds where the why comes from.
+- Place new content by its concern.

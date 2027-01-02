@@ -8,7 +8,7 @@ We search the patterns, out brains are machines buildt for that.
 
 ## Second sighting: a song called 3
 
-An album by Six Sex has a track named 3.
+An album by six sex has a track named 3.
 It arrived by chance, shared in passing, not searched for.
 
 How to deal with these:

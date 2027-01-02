@@ -9,7 +9,7 @@ Named for De La Soul's song, *Say No Go*.
 Stop what cannot go on, name what is missing and stop there.
 A plain no needs no "but": do not cushion a block with a fallback,
 an alternative path or a topic switch.
-A failed attempt is Evidence; repeating its explanation adds none.
+A failed attempt is evidence; repeating its explanation adds none.
 Other skills call it when they meet a block or a cycle; it also answers a direct ask.
 
 ```mermaid
@@ -31,20 +31,20 @@ flowchart TD
 
 ## Read the Current Knot
 
-Recover the active Purpose, what would count as done,
+Recover the active purpose, what would count as done,
 and the latest attempts with their results.
 Read only the conversation and relevant artifacts;
 use `.handoff.md` as supporting context after checking that it is current.
 Do not substitute the original topic for the active one.
 
-Separate Facts from hypotheses. Name what each attempt changed or taught.
+Separate facts from hypotheses. Name what each attempt changed or taught.
 When evidence is missing, make one focused, authorized check
 that could change the diagnosis. Do not repeat an unchanged failed attempt.
 Do not ask the user for information already available locally.
 
 ## Determine the State
 
-Assess these questions together; a Cycle can coexist with a Blocker.
+Assess these questions together; a cycle can coexist with a blocker.
 
 - **Complete** — the requested outcome is already achieved.
   Report the evidence and stop; no new ideas are needed.
@@ -64,7 +64,7 @@ Assess these questions together; a Cycle can coexist with a Blocker.
   Say which approaches were exhausted and what evidence is missing, then stop.
   This does not prove the problem is impossible.
 
-When evidence is insufficient, say what remains Unknown.
+When evidence is insufficient, say what remains unknown.
 Do not call uncertainty, difficulty or one failure a confirmed blocker.
 These are conversational diagnoses; do not change a managed goal's status
 unless its own lifecycle requirements are satisfied.

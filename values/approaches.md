@@ -1,17 +1,17 @@
 # Approaches
 
-- Take it Easy, we have one Life and share one Planet.
+- Take it easy, we have one life and share one planet.
 - Keep it simple, stupid (KISS).
-- Convention over Configuration,  
-  and Simplicity over Coverage.  
-  A Case may go Unsupported:  
-  say so, and Stop.
-- Deleting Code is Contributing Code.  
-  Measure the Cost of Change, never the count of lines.
-- A Unit that cannot be Deleted alone  
-  is not a Unit.
-- Ask three Questions before writing:  
-  Who Reads it? Who Runs it? Who Deletes it?
-- A Working Example beats the Generic one.  
-  The generic Version waits for a second Example to Demand it.  
-  Proportion Matters: an Example is the Size of its Problem.
+- Convention over configuration,  
+  and simplicity over coverage.  
+  A case may go unsupported:  
+  say so, and stop.
+- Deleting code is contributing code.  
+  Measure the cost of change, never the count of lines.
+- A unit that cannot be deleted alone  
+  is not a unit.
+- Ask three questions before writing:  
+  Who reads it? Who runs it? Who deletes it?
+- A working example beats the generic one.  
+  The generic version waits for a second example to demand it.  
+  Proportion matters: an example is the size of its problem.

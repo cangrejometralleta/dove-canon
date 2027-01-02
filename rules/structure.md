@@ -1,20 +1,20 @@
 # Structure
 
 - Three-line functions  
-  are the ideal size Target.
-- Three Lines means three Beats, not three newlines.  
-  A beat is one Thought:  
+  are the ideal size target.
+- Three lines means three beats, not three newlines.  
+  A beat is one thought:  
   receive, transform and return.
-- A language with explicit errors Spends newlines.  
-  Count the Thoughts instead.
-- One Unit Owns one Concern.  
-  A Function Does one Thing.
-- More Lines signal a missing Abstraction Layer.
-- When the Body Earns more Lines,  
-  group them into Three,  
+- A language with explicit errors spends newlines.  
+  Count the thoughts instead.
+- One unit owns one concern.  
+  A function does one thing.
+- More lines signal a missing abstraction layer.
+- When the body earns more lines,  
+  group them into three,  
   one blank line between each section.
-- Three Sections Read like three Lines.  
-  The Rhythm Survives.
+- Three sections read like three lines.  
+  The rhythm survives.
 
 ```go
 // ShowStudentRecord Spends thirteen lines on three beats.
@@ -35,8 +35,8 @@ func (a Handler) ShowStudentRecord(req transport.Request) (any, error) {
 }
 ```
 
-Count the beats and you get Three.
+Count the beats and you get three.
 
-Count the newlines and you get Thirteen.
+Count the newlines and you get thirteen.
 
-Only one of those numbers Means anything.
+Only one of those numbers means anything.

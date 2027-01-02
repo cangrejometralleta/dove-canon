@@ -6,16 +6,16 @@ Do not require the destination path or checkout. The receiver owns the active
 
 The Canon lives in [Paired Repositories](../../../../rules/paired-repositories.md)
 and [Session Checkpoint](../../../../rules/session-checkpoint.md).
-The Checkpoint shape lives in [RememberTheDay](../../remember-the-day/SKILL.md).
+The checkpoint shape lives in [RememberTheDay](../../remember-the-day/SKILL.md).
 
 ## Prepare a Copy-Ready Handoff
 
-By default, make a portable handoff in the response. Read the current Thread
+By default, make a portable handoff in the response. Read the current thread
 and source repository state, then produce a complete `# Checkpoint` in one
 Markdown code block, ready to paste as `.handoff.md` at the destination repo's
 root. The user should not need to provide or recall a path.
 
-Include the active Intent, only the Done/Open/Blockers needed to resume,
+Include the active intent, only the done/open/blockers needed to resume,
 relevant source paths and branch/commit, any essential log reference, and one
 concrete `Next` in the destination. Mark destination branch and state as
 `Not inspected` instead of guessing. Set `Transfer` to `From <source repo>`
@@ -52,6 +52,6 @@ the collision and preserve both threads; never ask them to overwrite it.
 - Never claim the transfer is complete before the user copies the block.
 - Never overwrite a different active receiver handoff.
 - Never create a second active `Next` in the source.
-- Never close the session to transfer the Thread.
+- Never close the session to transfer the thread.
 - Never copy full logs, terminal history, secrets, tokens or conversation text.
 - Never commit, push or stage the source checkpoint.

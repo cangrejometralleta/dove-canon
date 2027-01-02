@@ -5,9 +5,9 @@ description: "Frame up to three grounded ways forward. Use when the user asks â€
 
 # Gimme! Gimme! Gimme!
 
-The Name Recalls *Gimme! Gimme! Gimme! (A Man After Midnight)* by ABBA.
+The name recalls *Gimme! Gimme! Gimme! (A Man After Midnight)* by ABBA.
 
-A Decision Frame, not a session Opening or an execution Step.
+A decision frame, not a session opening or an execution step.
 It shows up to three viable paths from the state already in view,
 then leaves the choice with the user.
 
@@ -23,8 +23,8 @@ flowchart TD
     WAIT --> NEXT["Chosen Step goes to NextEpisode"]
 ```
 
-The session Opening Lives in [YoYoYo](../yo-yo-yo/SKILL.md).
-The chosen Step Lives in [NextEpisode](../next-episode/SKILL.md).
+The session opening lives in [YoYoYo](../yo-yo-yo/SKILL.md).
+The chosen step lives in [NextEpisode](../next-episode/SKILL.md).
 
 ## Find the Current Position
 
@@ -48,7 +48,7 @@ do not disguise the diagnosis as a menu or invent paths to fill one.
 
 Offer one to three numbered choices, only when each is distinct and feasible.
 Use fewer when fewer real paths exist; never pad the list with a redundant,
-unavailable or invented choice. Each choice Names one outcome and the scope
+unavailable or invented choice. Each choice names one outcome and the scope
 it would touch. Keep them at the same level of commitment and detail.
 
 Ground every choice in the current work. When there is one active intent,

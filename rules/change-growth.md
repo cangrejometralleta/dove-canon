@@ -1,19 +1,19 @@
 # Change Growth
 
-- A Change Begins with one Intent.
+- A change begins with one intent.
 - After three writing turns or three files touched,
-  whichever comes first, pause and name what it Became.
-- Count only the Work attributable to the current agent
+  whichever comes first, pause and name what it became.
+- Count only the work attributable to the current agent
   since the last growth check.
-- Record the dirty Baseline before the first edit.
-  Pre-existing changes do not Count until the agent touches them.
-- Prompts without writing do not Count.
-- A growth Check asks whether the Change is still one change.
+- Record the dirty baseline before the first edit.
+  Pre-existing changes do not count until the agent touches them.
+- Prompts without writing do not count.
+- A growth check asks whether the change is still one change.
   It does not review code, find bugs or judge quality.
-- If one Intent still explains every Path, continue and reset the count.
-- If two Intents now Compete, name the Split before another edit.
-- Suggest the Check as the next thread.
-  Never interrupt an unfinished Validation to perform it.
+- If one intent still explains every path, continue and reset the count.
+- If two intents now compete, name the split before another edit.
+- Suggest the check as the next thread.
+  Never interrupt an unfinished validation to perform it.
 
 This rule is *Provisional*.  
-It came from one practice and has not yet Survived a second.
+It came from one practice and has not yet survived a second.

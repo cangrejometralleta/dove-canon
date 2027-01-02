@@ -1,17 +1,17 @@
 # The Even Hand
 
-- A Machine Reaches for Symmetry.
-  It looks Finished.
-- A Human Writes to the Breath,
+- A machine reaches for symmetry.
+  It looks finished.
+- A human writes to the breath,
   and stops where the thought stops,
   which is rarely the same place twice.
-- Balance is not Rhythm.
-  Balance is what Rhythm Looks like
+- Balance is not rhythm.
+  Balance is what rhythm looks like
   when nobody felt it.
-- We Measured this repository.
-  The flattest Sections were the Generated ones.
-- Measure your own Text.
-  The flattest Passage is the one you Assembled
+- We measured this repository.
+  The flattest sections were the generated ones.
+- Measure your own text.
+  The flattest passage is the one you assembled
   instead of hearing.
-- An Author Writes long, then short, then stops.
-  A Generator Writes even.
+- An author writes long, then short, then stops.
+  A generator writes even.

@@ -1,28 +1,28 @@
 # Comments
 
-- The Comment Stops at the Claim.  
-  Say what the Unit does, then stop.
-- A second Clause must Add a Constraint,  
+- The comment stops at the claim.  
+  Say what the unit does, then stop.
+- A second clause must add a constraint,  
   never repeat the first in other words.
 - *Hands out a Token* Says it.  
   *and Guards nothing else* only agrees.
-- Test by Deletion.  
-  Cut the second Clause and read the first alone.  
-  If nothing was Lost, it was never there.
-- Keep the Clause a reader cannot derive.  
+- Test by deletion.  
+  Cut the second clause and read the first alone.  
+  If nothing was lost, it was never there.
+- Keep the clause a reader cannot derive.  
   *the only type that knows GORM exists* Warns.  
-  A warning is not a Repetition.
-- Name the Surprise, never the signature.  
-  The types already say what Enters and leaves.
-- A Comment that needs three Lines  
-  Describes a Function that needs two.
-- The reference Line is not a Clause.  
-  A URL Earns its own line.
+  A warning is not a repetition.
+- Name the surprise, never the signature.  
+  The types already say what enters and leaves.
+- A comment that needs three lines  
+  describes a function that needs two.
+- The reference line is not a clause.  
+  A URL earns its own line.
 
 ```go
 // MintAccessToken Hands out a Token, and Guards nothing else.
 // MintAccessToken Hands out a Token.
 ```
 
-The second Line Survives the Deletion of the first.  
-That is the whole Test.
+The second line survives the deletion of the first.  
+That is the whole test.

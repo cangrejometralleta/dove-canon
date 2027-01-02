@@ -1,19 +1,19 @@
 # Vendor Integration
 
-- Keep shared Instructions in one canonical source.
-  Vendor directories must not Hold independent copies.
-- Expose that Source through relative symbolic links
+- Keep shared instructions in one canonical source.
+  Vendor directories must not hold independent copies.
+- Expose that source through relative symbolic links
   where the tool supports them.
-- Add only the Metadata and format adapter each vendor requires.
-  The Adapter Points to the Instructions; it never repeats them.
-- The same Rule unbrands the Words:
-  [Unbrand](unbrand.md) keeps the Vendor out of the Work.
+- Add only the metadata and format adapter each vendor requires.
+  The adapter points to the instructions; it never repeats them.
+- The same rule unbrands the words:
+  [Unbrand](unbrand.md) keeps the vendor out of the work.
 
 ## One Source, every Entrance
 
-This repository Keeps agent instructions in `.agents/agents/`
+This repository keeps agent instructions in `.agents/agents/`
 and skills in `.agents/skills/`.
-Every vendor Entrance Resolves to one of those two directories:
+Every vendor entrance resolves to one of those two directories:
 
 ```text
 CLAUDE.md      -> AGENTS.md
@@ -26,25 +26,25 @@ GEMINI.md      -> AGENTS.md
 .github/skills -> ../.agents/skills
 ```
 
-Codex Reads `.agents/skills/` where it already lives, and needs no link.
-An entrance that repeats what the client already finds is Clutter,
-so count the missing Entrances, never the symmetrical ones.
+Codex reads `.agents/skills/` where it already lives, and needs no link.
+An entrance that repeats what the client already finds is clutter,
+so count the missing entrances, never the symmetrical ones.
 
-`CLAUDE.md` and `GEMINI.md` are Entrances too. Each client Looks for its name,
-and the link Hands it `AGENTS.md` instead of a second copy to drift.
+`CLAUDE.md` and `GEMINI.md` are entrances too. Each client looks for its name,
+and the link hands it `AGENTS.md` instead of a second copy to drift.
 
-The shared Markdown Defines the agent's Voice and behavior.
-The small TOML Adapter Identifies the Codex agent
+The shared Markdown defines the agent's voice and behavior.
+The small TOML adapter identifies the Codex agent
 and instructs it to read that markdown before it talks.
 
-The workflow songs Mark session operations — open, continue, commit and close —
+The workflow songs mark session operations — open, continue, commit and close —
 so they are easy to recall.
 [yo-yo-yo](../.agents/skills/yo-yo-yo/SKILL.md) Opens the session.
 [next-episode](../.agents/skills/next-episode/SKILL.md) Advances one step.
 [push-it](../.agents/skills/push-it/SKILL.md) Handles commits, the final push and the deploy.
 [bye-bye-bye](../.agents/skills/bye-bye-bye/SKILL.md) Closes with a handoff.
-The Name recalls *Push It* by Salt-N-Pepa: validate each Group,
-then send successful Commits upstream.
+The name recalls *Push It* by Salt-N-Pepa: validate each group,
+then send successful commits upstream.
 
 ```mermaid
 flowchart TD
@@ -56,23 +56,23 @@ flowchart TD
     Adapter -->|Instructs the Agent to Read| Markdown
 ```
 
-A Link Shares Files; it does not convert formats.
-The TOML reference is an Instruction to the agent,
+A link shares files; it does not convert formats.
+The TOML reference is an instruction to the agent,
 not an automatic markdown import.
 
 ## Keep the Boundary small
 
-- Edit shared Behavior in the canonical source only.
-  Vendor adapters Hold discovery metadata and loading instructions.
-- Link only the shared Subdirectory.
-  Keep vendor settings and local Secrets outside it.
-- Validate link Targets and adapter syntax after a change.
-  Verify Discovery in the target tool before claiming runtime support.
+- Edit shared behavior in the canonical source only.
+  Vendor adapters hold discovery metadata and loading instructions.
+- Link only the shared subdirectory.
+  Keep vendor settings and local secrets outside it.
+- Validate link targets and adapter syntax after a change.
+  Verify discovery in the target tool before claiming runtime support.
 
 When a tool cannot follow a link or read the shared source,
-Generate its required file from that source.
-Mark the output as Generated; never maintain a second copy by hand.
+generate its required file from that source.
+Mark the output as generated; never maintain a second copy by hand.
 
-The file Integration follows the same boundary as
-[Providers](providers.md): the shared contract Owns the meaning,
+The file integration follows the same boundary as
+[Providers](providers.md): the shared contract owns the meaning,
 and the vendor addition only adapts the entrance.

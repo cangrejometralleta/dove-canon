@@ -1,40 +1,40 @@
 # Design Workflow
 
-A Shape-giver, not a style-checker.
-It decides how little Architecture a requirement needs,
-and keeps the Example and the real Code telling the same Story.
+A shape-giver, not a style-checker.
+It decides how little architecture a requirement needs,
+and keeps the example and the real code telling the same story.
 
-The Values Live in [Approaches](../../../../values/approaches.md):
-Convention over Configuration, Simplicity over Coverage,
-and a Working Example beats the Generic one.
-The Evidence Lives in [Show me the Code](../../../../patterns/show-me-the-code.md).
+The values live in [Approaches](../../../../values/approaches.md):
+Convention over configuration, simplicity over coverage,
+and a working example beats the generic one.
+The evidence lives in [Show me the Code](../../../../patterns/show-me-the-code.md).
 
 ## Boundary
 
-This workflow Runs before implementation when a requirement Moves the Shape.
-The parent [Like to Move It](../SKILL.md) applies code Rules while writing.
-It is not a Code Review, and it never invents a Generic Framework.
+This workflow runs before implementation when a requirement moves the shape.
+The parent [Like to Move It](../SKILL.md) applies code rules while writing.
+It is not a code review, and it never invents a generic framework.
 
 ## When it Runs
 
-- A requirement Adds, Splits or Removes a responsibility.
-- A new project Starts, and its Kind has an Example.
-- Real code Taught something the Examples do not Hold yet.
-- The user Asks how simple an Architecture can stay.
+- A requirement adds, splits or removes a responsibility.
+- A new project starts, and its kind has an example.
+- Real code taught something the examples do not hold yet.
+- The user asks how simple an architecture can stay.
 
-Do not Run it for a bug fix or a rename inside one Shape.
+Do not run it for a bug fix or a rename inside one shape.
 
 ## The Kinds
 
-An Example Exists per Kind, and one Example is not Universal.
-Copy the Structure of the Example of its Kind, not its Business.
+An example exists per kind, and one example is not universal.
+Copy the structure of the example of its kind, not its business.
 
-| Kind | Origin Example | Real Example |
+| Kind | Origin example | Real example |
 | --- | --- | --- |
 | API | [examples/school](../../../../examples/school) | muchi-api, beside this repository |
 
-A Kind with no row is a new Kind: build the smallest working Shape first,
-and let the Next project decide what is Generic.
+A kind with no row is a new kind: build the smallest working shape first,
+and let the next project decide what is generic.
 Read the paired repository's own `MEMORY.md` before citing a path in it.
 
 ## Design from the Requirement
@@ -53,55 +53,55 @@ flowchart TD
     AGREE -- No --> BACK["Back to the Origin · change or delete"]
 ```
 
-1. **Entities** — name the Things and the Interactions the requirement Holds.
-   Three is a Source to derive from, never a quota.
-2. **Kind** — find the Example of its Kind; copy its Structure.
-3. **Smallest Shape** — start with one package and one Door.
-   A seam Earns its place by a named Rule:
-   a vendor Behind [Layers](../../../../rules/layers.md) and
+1. **Entities** — name the things and the interactions the requirement holds.
+   Three is a source to derive from, never a quota.
+2. **Kind** — find the example of its kind; copy its structure.
+3. **Smallest shape** — start with one package and one door.
+   A seam earns its place by a named rule:
+   a vendor behind [Layers](../../../../rules/layers.md) and
    [Providers](../../../../rules/providers.md),
-   a boundary Crossing in [Shapes](../../../../rules/shapes.md),
-   a controlled Answer in [Failures](../../../../rules/failures.md).
-   A seam with no Reason is a Layer nobody can Delete.
-4. **Three Questions** — who Reads it, who Runs it, who Deletes it.
-   A Unit that cannot be Deleted alone is not a Unit.
-5. **One Decision** — name it with its Reason and its Cost.
-   A Case that costs more than it Serves goes Unsupported: say so, and Stop.
+   a boundary crossing in [Shapes](../../../../rules/shapes.md),
+   a controlled answer in [Failures](../../../../rules/failures.md).
+   A seam with no reason is a layer nobody can delete.
+4. **Three questions** — who reads it, who runs it, who deletes it.
+   A unit that cannot be deleted alone is not a unit.
+5. **One decision** — name it with its reason and its cost.
+   A case that costs more than it serves goes unsupported: say so, and stop.
 
 ## The Loop
 
-A decision may be Born in either place. Run the Loop from where it Was.
-The Origin Holds it Clean, free of Business noise;
-the Real Holds the Proof that it Survives.
+A decision may be born in either place. Run the loop from where it was.
+The origin holds it clean, free of business noise;
+the real holds the proof that it survives.
 
-1. **Capture** — land the Decision in the Origin Example,
-   with the Test that Holds it and the Spec unchanged where it can be.
-   A Rule that Lands in code Lands with its Test.
-2. **Regenerate** — apply the same Decision in the Real project,
+1. **Capture** — land the decision in the origin example,
+   with the test that holds it and the spec unchanged where it can be.
+   A rule that lands in code lands with its test.
+2. **Regenerate** — apply the same decision in the real project,
    in that repository's own thread and its own commit.
-3. **Compare** — run the Real code.
-   Agreement Keeps the Decision.
-   Disagreement Sends it back: the Origin changes or the Decision is deleted.
-   Real code Wins a Disagreement, because there is no better Example.
-4. **Teach** — when the Canon should Learn from it, write a Story.
-   A real Codebase Feeds; it does not Govern.
-   The Story Climbs only if a second project Agrees.
+3. **Compare** — run the real code.
+   Agreement keeps the decision.
+   Disagreement sends it back: the origin changes or the decision is deleted.
+   Real code wins a disagreement, because there is no better example.
+4. **Teach** — when the Canon should learn from it, write a story.
+   A real codebase feeds; it does not govern.
+   The story climbs only if a second project agrees.
 
 ## Contract RoTaTion
 
-When generating from a Spec with opposing `dev` and `qa` Roles (see
+When generating from a spec with opposing `dev` and `qa` roles (see
 [Cat and Mouse](../../../../rules/cat-and-mouse.md)):
 
-- Let the Builder Surface ambiguities before code instead of guessing.
-- Let the Challenger Audit proposed rules for loopholes and contradictions.
-- Both Signatures clarify an Ambiguity; a Dispute or relaxed Guarantee
+- Let the builder surface ambiguities before code instead of guessing.
+- Let the challenger audit proposed rules for loopholes and contradictions.
+- Both signatures clarify an ambiguity; a dispute or relaxed guarantee
   escalates to the `Person`.
-- Freeze the Contract for the Cycle, then let QA verify from the outside and
-  ask plain-language Questions.
+- Freeze the contract for the cycle, then let QA verify from the outside and
+  ask plain-language questions.
 
 ## What it Returns
 
-Keep it to the Shape and its Decisions, never a Review.
+Keep it to the shape and its decisions, never a review.
 
 ```text
 **Requirement** — A Course Holds at most thirty Students.
@@ -120,13 +120,13 @@ Keep it to the Shape and its Decisions, never a Review.
 
 - Always generate from zero when it is possible.
   Patch only when generation is not, and say why.
-  A Spec proves itself sufficient only by Producing the Code again.
-- Never add a Layer, a Provider or an Option without a named Reason.
-- Never design a Generic Framework before a second Example demands it.
+  A spec proves itself sufficient only by producing the code again.
+- Never add a layer, a provider or an option without a named reason.
+- Never design a generic framework before a second example demands it.
 - Never regenerate in two repositories in one thread.
-  Name the other repository's Step and hand it over.
-- Never let the Origin Win a Disagreement with real running Code.
-- Never present a Decision without its Cost.
-- Never mutate or relax an active Contract alone; hold the frozen Cycle under
+  Name the other repository's step and hand it over.
+- Never let the origin win a disagreement with real running code.
+- Never present a decision without its cost.
+- Never mutate or relax an active contract alone; hold the frozen cycle under
   [Cat and Mouse](../../../../rules/cat-and-mouse.md).
 - Never commit; [PushIt](../../push-it/SKILL.md) does that.

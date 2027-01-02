@@ -35,23 +35,23 @@
 
 **Una misma frase puede comunicar una idea a una persona y orientar la acción de una máquina.**
 
-Actualmente podemos hablar con un Agente de inteligencia artificial en el mismo Idioma que usamos entre nosotros. Podemos explicar una intención, pedir un cambio y precisar lo que quisimos decir mediante otra frase. El lenguaje cotidiano se vuelve un lugar de Encuentro: una parte del Trabajo ocurre en la Conversación misma.
+Actualmente podemos hablar con un agente de inteligencia artificial en el mismo idioma que usamos entre nosotros. Podemos explicar una intención, pedir un cambio y precisar lo que quisimos decir mediante otra frase. El lenguaje cotidiano se vuelve un lugar de encuentro: una parte del trabajo ocurre en la conversación misma.
 
-Para quien disfruta las palabras, esto abre una Posibilidad creativa. Elegir un verbo, ordenar una explicación o dejar una Pausa también puede ayudar a expresar cómo queremos trabajar. «Vamos de a poco» puede ser una Invitación entre personas y una Instrucción para un Agente. La Frase conserva su Voz humana mientras orienta una acción.
+Para quien disfruta las palabras, esto abre una posibilidad creativa. Elegir un verbo, ordenar una explicación o dejar una pausa también puede ayudar a expresar cómo queremos trabajar. «Vamos de a poco» puede ser una invitación entre personas y una instrucción para un agente. La frase conserva su voz humana mientras orienta una acción.
 
-Dove Canon explora ese Espacio compartido. Sus Reglas están escritas para que una Persona pueda leerlas, discutirlas y cambiarlas, y para que un Agente pueda usarlas como instrucciones. La Persona aporta la Intención y evalúa el Resultado; la respuesta del Agente permite continuar la Conversación. Cuidar el Lenguaje es, aquí, una forma de cuidar la Colaboración.
+Dove Canon explora ese espacio compartido. Sus reglas están escritas para que una persona pueda leerlas, discutirlas y cambiarlas, y para que un agente pueda usarlas como instrucciones. La persona aporta la intención y evalúa el resultado; la respuesta del agente permite continuar la conversación. Cuidar el lenguaje es, aquí, una forma de cuidar la colaboración.
 
 ## Una forma de pensar que Cuida la Atención
 
-Dove Canon es un Manifiesto y una Práctica para expresar ideas, organizar trabajo y construir software con menos carga cognitiva. Propone que la forma de una explicación, una herramienta o una conversación cuide la Atención de quien la recibe. Su utilidad empieza en una pregunta cotidiana: ¿qué necesitamos comprender ahora para dar el siguiente paso?
+Dove Canon es un manifiesto y una práctica para expresar ideas, organizar trabajo y construir software con menos carga cognitiva. Propone que la forma de una explicación, una herramienta o una conversación cuide la atención de quien la recibe. Su utilidad empieza en una pregunta cotidiana: ¿qué necesitamos comprender ahora para dar el siguiente paso?
 
-El proyecto reúne Valores, Patrones y Reglas. Los Valores expresan lo que importa; los Patrones reconocen formas que reaparecen en situaciones distintas. Las Reglas convierten parte de ese aprendizaje en Acciones que se pueden comprobar. Esta distinción permite tener Convicciones y, al mismo tiempo, revisar cómo las llevamos a la práctica.
+El proyecto reúne valores, patrones y reglas. Los valores expresan lo que importa; los patrones reconocen formas que reaparecen en situaciones distintas. Las reglas convierten parte de ese aprendizaje en acciones que se pueden comprobar. Esta distinción permite tener convicciones y, al mismo tiempo, revisar cómo las llevamos a la práctica.
 
-Ninguna idea entra directo a esos tres. Llega como experiencia en bruto, se vuelve una [Historia](../STORY.md) cuando se le quita la Persona, y espera ahí hasta poder Gobernar. Alrededor de nueve Historias activas, revisa el Pasaje y destila las que estén listas. El mismo Pasaje funciona en un proyecto de código, donde una Historia aterriza como documentación, como código sostenido por un test o como la promesa que hace una API.
+Ninguna idea entra directo a esos tres. Llega como experiencia en bruto, se vuelve una [Historia](../STORY.md) cuando se le quita la persona, y espera ahí hasta poder gobernar. Alrededor de nueve historias activas, revisa el pasaje y destila las que estén listas. El mismo pasaje funciona en un proyecto de código, donde una historia aterriza como documentación, como código sostenido por un test o como la promesa que hace una API.
 
-La propuesta es aplicable fuera de la programación. Una lista de pendientes, una decisión compartida o una explicación difícil también exigen elegir qué mostrar, qué relacionar y qué dejar para después. Este documento presenta las Ideas del proyecto y algunas maneras de probarlas en la vida diaria.
+La propuesta es aplicable fuera de la programación. Una lista de pendientes, una decisión compartida o una explicación difícil también exigen elegir qué mostrar, qué relacionar y qué dejar para después. Este documento presenta las ideas del proyecto y algunas maneras de probarlas en la vida diaria.
 
-Podemos leer una situación en tres Capas, desde su propósito hasta una acción concreta. Cada Capa responde una Pregunta y da contexto a la siguiente. Este esquema propone una manera de explicar el proyecto y aplicarlo a una tarea.
+Podemos leer una situación en tres capas, desde su propósito hasta una acción concreta. Cada capa responde una pregunta y da contexto a la siguiente. Este esquema propone una manera de explicar el proyecto y aplicarlo a una tarea.
 
 ```mermaid
 flowchart TD
@@ -64,19 +64,19 @@ flowchart TD
 
 ## El Minimalismo Nace de un Límite vivido
 
-El manifiesto sitúa su Minimalismo en la experiencia del burn-out autista. Desde ese origen, reducir complejidad tiene un sentido de Cuidado: hacer que una tarea pida menos esfuerzo para entenderla, retomarla o terminarla. La Calma forma parte del Diseño desde el comienzo.
+El manifiesto sitúa su minimalismo en la experiencia del burn-out autista. Desde ese origen, reducir complejidad tiene un sentido de cuidado: hacer que una tarea pida menos esfuerzo para entenderla, retomarla o terminarla. La calma forma parte del diseño desde el comienzo.
 
-La Atención es un Recurso que merece cuidado. Cada instrucción adicional, cada énfasis y cada decisión pendiente compiten por ella. El proyecto busca conservar las Palabras y Estructuras que ayudan a comprender, con espacio suficiente para que una idea termine antes de que llegue la siguiente.
+La atención es un recurso que merece cuidado. Cada instrucción adicional, cada énfasis y cada decisión pendiente compiten por ella. El proyecto busca conservar las palabras y estructuras que ayudan a comprender, con espacio suficiente para que una idea termine antes de que llegue la siguiente.
 
-La salud mental orienta esta manera de trabajar. El descanso, los límites y la posibilidad de avanzar a un Ritmo sostenible tienen Valor por sí mismos. Aquí, reducir la Carga cognitiva significa intentar disminuir lo que debemos recordar, interpretar o decidir al mismo tiempo. Es una intención de diseño, y no hacemos ninguna promesa clínica.
+La salud mental orienta esta manera de trabajar. El descanso, los límites y la posibilidad de avanzar a un ritmo sostenible tienen valor por sí mismos. Aquí, reducir la carga cognitiva significa intentar disminuir lo que debemos recordar, interpretar o decidir al mismo tiempo. Es una intención de diseño, y no hacemos ninguna promesa clínica.
 
-La filosofía también defiende la Autonomía. Una Dependencia debería seguir siendo una Elección que podamos cambiar. Otra persona puede aportar una Perspectiva que no vemos desde nuestra posición, y una Objeción concreta puede mejorar una Idea. Cooperar requiere espacio para que cada participante conserve su criterio.
+La filosofía también defiende la autonomía. Una dependencia debería seguir siendo una elección que podamos cambiar. Otra persona puede aportar una perspectiva que no vemos desde nuestra posición, y una objeción concreta puede mejorar una idea. Cooperar requiere espacio para que cada participante conserve su criterio.
 
 ## ¿Por qué tres? El Conteo Sigue cómo sostenemos las Cosas
 
-El tres es una Elección deliberada. Viene de un Límite que todos cargamos: la cantidad de cosas separadas que una mente puede sostener a la vez mientras además hace algo con ellas. La investigación sobre memoria de trabajo da un Número chico, alrededor de cuatro elementos, y la cifra exacta importa menos que su tamaño. Aquello con lo que pensamos tiene que entrar en una habitación muy pequeña.
+El tres es una elección deliberada. Viene de un límite que todos cargamos: la cantidad de cosas separadas que una mente puede sostener a la vez mientras además hace algo con ellas. La investigación sobre memoria de trabajo da un número chico, alrededor de cuatro elementos, y la cifra exacta importa menos que su tamaño. Aquello con lo que pensamos tiene que entrar en una habitación muy pequeña.
 
-Dos conceptos vuelven legible la elección: Entidades e Interacciones. Una Entidad es una cosa que podemos nombrar y sostener: un valor, un archivo, una persona, un paso. Una Interacción es una relación entre dos de ellas: una guía a otra, una depende de otra, una contradice a otra. La comprensión rara vez vive en las Entidades mismas. Vive en las Interacciones, y son ellas las que crecen cuando agregamos una cosa más.
+Dos conceptos vuelven legible la elección: entidades e interacciones. Una entidad es una cosa que podemos nombrar y sostener: un valor, un archivo, una persona, un paso. Una interacción es una relación entre dos de ellas: una guía a otra, una depende de otra, una contradice a otra. La comprensión rara vez vive en las entidades mismas. Vive en las interacciones, y son ellas las que crecen cuando agregamos una cosa más.
 
 | Entidades | Interacciones | Cómo se siente |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ Dos conceptos vuelven legible la elección: Entidades e Interacciones. Una Entid
 | 4 | 6 | Más relaciones que cosas |
 | 5 | 10 | Las relaciones dejan de ser contables |
 
-El tres queda en el único lugar donde las dos columnas coinciden. Por debajo, las Relaciones son más escasas que las Cosas; por encima, las desbordan. Una cuarta Entidad suma un elemento y tres Relaciones a la vez, y por eso una lista de cuatro pesa más de lo que aparenta. El tres es además el conteo más chico que cierra en un Ciclo. Dos entidades arman una Línea con dos puntas, así que una de ellas se vuelve el centro. Tres vuelven al punto de partida, y eso es lo que le permite a la [RoTaTion](../patterns/de-la-soul-rotation.md) negarse a tener un centro fijo.
+El tres queda en el único lugar donde las dos columnas coinciden. Por debajo, las relaciones son más escasas que las cosas; por encima, las desbordan. Una cuarta entidad suma un elemento y tres relaciones a la vez, y por eso una lista de cuatro pesa más de lo que aparenta. El tres es además el conteo más chico que cierra en un ciclo. Dos entidades arman una línea con dos puntas, así que una de ellas se vuelve el centro. Tres vuelven al punto de partida, y eso es lo que le permite a la [RoTaTion](../patterns/de-la-soul-rotation.md) negarse a tener un centro fijo.
 
 ```mermaid
 flowchart LR
@@ -109,23 +109,23 @@ flowchart LR
     end
 ```
 
-El dibujo lo dice más rápido que la tabla. El tres se lee como una Figura: un Triángulo, donde ninguna línea cruza otra, así que el ojo sostiene las tres relaciones en una sola mirada. El cuatro se lee como una Malla: dos líneas tienen que cruzarse para conectar cada par, y desenredar ese cruce es el trabajo de más que nadie anunció al agregar el cuarto elemento.
+El dibujo lo dice más rápido que la tabla. El tres se lee como una figura: un triángulo, donde ninguna línea cruza otra, así que el ojo sostiene las tres relaciones en una sola mirada. El cuatro se lee como una malla: dos líneas tienen que cruzarse para conectar cada par, y desenredar ese cruce es el trabajo de más que nadie anunció al agregar el cuarto elemento.
 
-Esto es una Restricción de diseño, y no afirma nada sobre el cerebro. Si una situación tiene de verdad cuatro Categorías, hay que conservar las cuatro y decir que son cuatro. Lo que el Conteo nos compra es un Valor por defecto: cuando podamos agrupar, agrupemos de a tres, y cuando un turno crece más allá de tres Hilos, decirlo y tirar de uno. El número es una Fuente de la que derivar, no una meta a la que llegar.
+Esto es una restricción de diseño, y no afirma nada sobre el cerebro. Si una situación tiene de verdad cuatro categorías, hay que conservar las cuatro y decir que son cuatro. Lo que el conteo nos compra es un valor por defecto: cuando podamos agrupar, agrupemos de a tres, y cuando un turno crece más allá de tres hilos, decirlo y tirar de uno. El número es una fuente de la que derivar, no una meta a la que llegar.
 
 ## El Tres Ayuda a construir Relaciones
 
-El tres funciona como una herramienta para Abstraer y conceptualizar. Abstraer consiste en apartar por un momento los detalles para reconocer una Forma útil. Conceptualizar da Nombre a esa Forma para poder pensar con ella y compartirla. El número ofrece una Restricción pequeña con la que ensayar ambas operaciones.
+El tres funciona como una herramienta para abstraer y conceptualizar. Abstraer consiste en apartar por un momento los detalles para reconocer una forma útil. Conceptualizar da nombre a esa forma para poder pensar con ella y compartirla. El número ofrece una restricción pequeña con la que ensayar ambas operaciones.
 
-Un elemento centra la Atención. Dos elementos establecen una Relación. Tres elementos permiten observar tres Pares posibles: A con B, B con C y C con A. El proyecto usa esta Figura para imaginar perspectivas que rotan, sin reservar siempre el centro a una de ellas.
+Un elemento centra la atención. Dos elementos establecen una relación. Tres elementos permiten observar tres pares posibles: A con B, B con C y C con A. El proyecto usa esta figura para imaginar perspectivas que rotan, sin reservar siempre el centro a una de ellas.
 
-El nombre también describe un Movimiento: uno Actúa, dos Espera, tres Observa. Acción, Pausa y Perspectiva son los tres momentos de ese ritmo. Hacer algo, dejar espacio y mirar lo ocurrido puede resultar más manejable que intentar resolver y evaluar todo a la vez.
+El nombre también describe un movimiento: uno actúa, dos espera, tres observa. Acción, pausa y perspectiva son los tres momentos de ese ritmo. Hacer algo, dejar espacio y mirar lo ocurrido puede resultar más manejable que intentar resolver y evaluar todo a la vez.
 
-Una decisión cotidiana muestra su utilidad. Para organizar una semana, podemos empezar por Compromisos, Energía disponible y Margen para imprevistos. Así podemos preguntar cómo afecta cada Compromiso a nuestra Energía y cuánto margen necesitamos preservar. La clasificación sirve porque hace visibles esas Relaciones. Podemos agrupar detalles cuando exista una relación real entre ellos, y volver a abrir cada grupo cuando haga falta. La Abstracción pierde su Utilidad apenas oculta algo que una decisión necesita.
+Una decisión cotidiana muestra su utilidad. Para organizar una semana, podemos empezar por compromisos, energía disponible y margen para imprevistos. Así podemos preguntar cómo afecta cada compromiso a nuestra energía y cuánto margen necesitamos preservar. La clasificación sirve porque hace visibles esas relaciones. Podemos agrupar detalles cuando exista una relación real entre ellos, y volver a abrir cada grupo cuando haga falta. La abstracción pierde su utilidad apenas oculta algo que una decisión necesita.
 
 ### La RoTaTion Conecta los tres Elementos
 
-La [RoTaTion](../patterns/de-la-soul-rotation.md) describe tres Elementos relacionados por tres Pares, sin un centro fijo. En el manifiesto, los Valores orientan las Reglas, las Reglas revelan Patrones y los Patrones dan fundamento a los Valores. Podemos entrar por cualquiera de ellos y recorrer las relaciones.
+La [RoTaTion](../patterns/de-la-soul-rotation.md) describe tres elementos relacionados por tres pares, sin un centro fijo. En el manifiesto, los valores orientan las reglas, las reglas revelan patrones y los patrones dan fundamento a los valores. Podemos entrar por cualquiera de ellos y recorrer las relaciones.
 
 ```mermaid
 flowchart LR
@@ -134,25 +134,25 @@ flowchart LR
     PATTERNS -->|Fundamentan| VALUES
 ```
 
-Las flechas muestran una lectura del Ciclo. Cada Elemento aporta algo que los otros necesitan, y ninguno ocupa una posición de mando permanente. Las tres Capas del esquema anterior ayudan a descender hacia una Acción; esta Rotación permite volver a examinar lo que la sostiene.
+Las flechas muestran una lectura del ciclo. Cada elemento aporta algo que los otros necesitan, y ninguno ocupa una posición de mando permanente. Las tres capas del esquema anterior ayudan a descender hacia una acción; esta rotación permite volver a examinar lo que la sostiene.
 
 ## La Música enseña Ritmo y Contraste
 
-El nombre anterior, OneTwoThree, nació de la inspiración de [*The Magic Number*](https://en.wikipedia.org/wiki/The_Magic_Number), de [De La Soul](https://es.wikipedia.org/wiki/De_La_Soul), y de su frase «three is the magic number». A esa referencia se suman [*4 noviosS*](https://www.youtube.com/watch?v=ucrvnu5a8NQ), de [Six Sex](https://es.wikipedia.org/wiki/Six_Sex), producida por King Doudou, y la letra de [*Perfect (Exceeder)*](https://en.wikipedia.org/wiki/Perfect_%28Exceeder%29), de [Mason](https://en.wikipedia.org/wiki/Mason_%28musician%29) vs [Princess Superstar](https://en.wikipedia.org/wiki/Princess_Superstar). Sus conteos y frases rítmicas inspiraron la Cadencia para leer y escribir: entrar en una idea, darle énfasis y dejarla respirar.
+El nombre anterior, OneTwoThree, nació de la inspiración de [*The Magic Number*](https://en.wikipedia.org/wiki/The_Magic_Number), de [De La Soul](https://es.wikipedia.org/wiki/De_La_Soul), y de su frase «three is the magic number». A esa referencia se suman [*4 noviosS*](https://www.youtube.com/watch?v=ucrvnu5a8NQ), de [Six Sex](https://es.wikipedia.org/wiki/Six_Sex), producida por king Doudou, y la letra de [*Perfect (Exceeder)*](https://en.wikipedia.org/wiki/Perfect_%28Exceeder%29), de [Mason](https://en.wikipedia.org/wiki/Mason_%28musician%29) vs [Princess Superstar](https://en.wikipedia.org/wiki/Princess_Superstar). Sus conteos y frases rítmicas inspiraron la Cadencia para leer y escribir: entrar en una idea, darle énfasis y dejarla respirar.
 
-Dove Canon, dove-canon, dove_canon y dovecanon nombran el mismo Proyecto. El repositorio usa `dove-canon`. Dove es el Agente; el Canon es el cuerpo compartido de Valores, Reglas y Patrones que sigue.
+Dove Canon, dove-canon, dove_canon y dovecanon nombran el mismo proyecto. El repositorio usa `dove-canon`. Dove es el agente; el Canon es el cuerpo compartido de valores, reglas y patrones que sigue.
 
-El autor escucha una influencia musical directa entre *Perfect (Exceeder)* y *4 noviosS*. Esa conexión es su Interpretación como oyente. Las tres referencias confluyen en la Práctica del proyecto: contar en voz alta ayuda a sentir dónde empieza una frase, dónde cae su acento y cuándo necesita una pausa.
+El autor escucha una influencia musical directa entre *Perfect (Exceeder)* y *4 noviosS*. Esa conexión es su interpretación como oyente. Las tres referencias confluyen en la práctica del proyecto: contar en voz alta ayuda a sentir dónde empieza una frase, dónde cae su acento y cuándo necesita una pausa.
 
-La Persona elige si la Música acompaña el Trabajo. Para el autor, el hip hop, el pop y el R&B pueden convivir con el tecleo o una lectura estructurada: sus ritmos conocidos se siguen sin exigir atención constante. Esa experiencia inspira la prosa del Canon: una idea puede desplegarse durante algunas líneas y asentarse después en una frase breve. La Música acompaña; nunca es requisito para entrar en el flujo.
+La persona elige si la música acompaña el trabajo. Para el autor, el hip hop, el pop y el R&B pueden convivir con el tecleo o una lectura estructurada: sus ritmos conocidos se siguen sin exigir atención constante. Esa experiencia inspira la prosa del Canon: una idea puede desplegarse durante algunas líneas y asentarse después en una frase breve. La música acompaña; nunca es requisito para entrar en el flujo.
 
-[De La Soul](https://es.wikipedia.org/wiki/De_La_Soul) inspira la idea de Rotación entre tres participantes. El proyecto toma esa referencia para pensar una estructura donde las relaciones importan y el centro puede cambiar. La Música ofrece aquí un Lenguaje para imaginar colaboración, además de una compañía para trabajar.
+[De La Soul](https://es.wikipedia.org/wiki/De_La_Soul) inspira la idea de rotación entre tres participantes. El proyecto toma esa referencia para pensar una estructura donde las relaciones importan y el centro puede cambiar. La música ofrece aquí un lenguaje para imaginar colaboración, además de una compañía para trabajar.
 
-El contraste entre intensidad y quietud encuentra otra referencia en [Pixies](https://es.wikipedia.org/wiki/Pixies). El manifiesto traslada esa Alternancia al texto: una Palabra destacada necesita un Entorno tranquilo para hacerse visible. Si todo reclama atención con la misma fuerza, el énfasis pierde su función.
+El contraste entre intensidad y quietud encuentra otra referencia en [Pixies](https://es.wikipedia.org/wiki/Pixies). El manifiesto traslada esa alternancia al texto: una palabra destacada necesita un entorno tranquilo para hacerse visible. Si todo reclama atención con la misma fuerza, el énfasis pierde su función.
 
-[John Cage](https://es.wikipedia.org/wiki/John_Cage) aporta una referencia para pensar el Silencio y el azar. El proyecto valora el Espacio que permite escuchar y la posibilidad de encontrar algo útil en lo inesperado. En su relación con herramientas generativas, mantiene una Decisión humana: el Sistema propone resultados y la Persona selecciona qué merece conservarse.
+[John Cage](https://es.wikipedia.org/wiki/John_Cage) aporta una referencia para pensar el silencio y el azar. El proyecto valora el espacio que permite escuchar y la posibilidad de encontrar algo útil en lo inesperado. En su relación con herramientas generativas, mantiene una decisión humana: el sistema propone resultados y la persona selecciona qué merece conservarse.
 
-El cruce de frases de tres pulsos sobre una base de cuatro ilustra otra idea del manifiesto. Ambos Ciclos vuelven a encontrarse después de doce pulsos. Esta imagen ayuda a pensar un Ritmo con variación y retorno, sin exigir que toda frase tenga el mismo tamaño.
+El cruce de frases de tres pulsos sobre una base de cuatro ilustra otra idea del manifiesto. Ambos ciclos vuelven a encontrarse después de doce pulsos. Esta imagen ayuda a pensar un ritmo con variación y retorno, sin exigir que toda frase tenga el mismo tamaño.
 
 ## Menos es más
 
@@ -160,30 +160,30 @@ El proyecto probó DeLaCase, un presupuesto de mayúsculas para mostrar dónde s
 
 ## Los Emojis y las Pausas orientan la Lectura
 
-Un Emoji puede hacer visible el sentido de una frase antes de leerla completa. Una marca de estado permite reconocer un resultado o algo que necesita Atención: ✅ marca algo que pasó, ❌ algo que falló, y una advertencia pide detenerse a revisar. El Texto explica siempre el Mensaje para que el símbolo no tenga que sostenerlo por sí solo.
+Un emoji puede hacer visible el sentido de una frase antes de leerla completa. Una marca de estado permite reconocer un resultado o algo que necesita atención: ✅ marca algo que pasó, ❌ algo que falló, y una advertencia pide detenerse a revisar. El texto explica siempre el mensaje para que el símbolo no tenga que sostenerlo por sí solo.
 
-La paloma identifica a Dove y acompaña su voz de Calma. Usarla junto al nombre en su presentación permite reconocer al agente sin repetir la señal en cada frase. Cada Emoji conserva una Función clara y aparece, como máximo, una vez por línea. El énfasis funciona mejor cuando deja espacio alrededor.
+La paloma identifica a Dove y acompaña su voz de calma. Usarla junto al nombre en su presentación permite reconocer al agente sin repetir la señal en cada frase. Cada emoji conserva una función clara y aparece, como máximo, una vez por línea. El énfasis funciona mejor cuando deja espacio alrededor.
 
-Los quiebres de línea distribuyen la Atención. Una línea breve después de una explicación larga puede dar más peso a su cierre; una línea en blanco separa ideas y ofrece una pausa. El Corte sigue la Gramática, por ejemplo antes de una conjunción o entre cláusulas, manteniendo juntas las palabras que forman una unidad. Leer en voz alta ayuda a encontrar esa Pausa.
+Los quiebres de línea distribuyen la atención. Una línea breve después de una explicación larga puede dar más peso a su cierre; una línea en blanco separa ideas y ofrece una pausa. El corte sigue la gramática, por ejemplo antes de una conjunción o entre cláusulas, manteniendo juntas las palabras que forman una unidad. Leer en voz alta ayuda a encontrar esa pausa.
 
-Este ejemplo combina un Estado visible con un cambio de Ritmo:
+Este ejemplo combina un estado visible con un cambio de ritmo:
 
-> ✅ La Idea quedó Clara y ya podemos compartirla.\
+> ✅ La idea quedó clara y ya podemos compartirla.\
 > Respira.
 >
-> Elige el siguiente Paso.
+> Elige el siguiente paso.
 
-El Emoji sitúa el Estado, las mayúsculas señalan el Énfasis y el espacio deja descansar la lectura. Así, el formato ayuda a comprender qué importa y cuándo conviene detenerse.
+El emoji sitúa el estado, las mayúsculas señalan el énfasis y el espacio deja descansar la lectura. Así, el formato ayuda a comprender qué importa y cuándo conviene detenerse.
 
 ## La Práctica cotidiana Empieza con algo pequeño
 
-Una lista de pendientes puede pasar del Ruido a una Acción concreta. Primero, escribe lo que te ocupa para poder consultarlo fuera de tu cabeza. Después, elige una Tarea que puedas abordar con la energía disponible y deja visible el siguiente paso. Al detenerte, anota dónde quedaste para facilitar la Vuelta.
+Una lista de pendientes puede pasar del ruido a una acción concreta. Primero, escribe lo que te ocupa para poder consultarlo fuera de tu cabeza. Después, elige una tarea que puedas abordar con la energía disponible y deja visible el siguiente paso. Al detenerte, anota dónde quedaste para facilitar la vuelta.
 
-Una conversación difícil puede ganar claridad si distinguimos lo ocurrido, cómo nos afecta y qué necesitamos pedir. Por ejemplo: «Esta semana cambiamos el horario varias veces. Me resulta difícil organizarme. Acordemos una hora para mañana». Esta estructura ofrece un punto de Partida y deja espacio a la respuesta de la otra persona.
+Una conversación difícil puede ganar claridad si distinguimos lo ocurrido, cómo nos afecta y qué necesitamos pedir. Por ejemplo: «Esta semana cambiamos el horario varias veces. Me resulta difícil organizarme. Acordemos una hora para mañana». Esta estructura ofrece un punto de partida y deja espacio a la respuesta de la otra persona.
 
-Una explicación compleja puede abrirse por Capas. Para enseñar a usar una herramienta, presenta primero su Propósito, luego una operación habitual y finalmente un ejemplo. Los detalles pueden aparecer cuando el Lector tenga dónde situarlos. La brevedad es útil cuando conserva el Contexto necesario para entender.
+Una explicación compleja puede abrirse por capas. Para enseñar a usar una herramienta, presenta primero su propósito, luego una operación habitual y finalmente un ejemplo. Los detalles pueden aparecer cuando el lector tenga dónde situarlos. La brevedad es útil cuando conserva el contexto necesario para entender.
 
-Estas aplicaciones comparten una Intención: dejar menos asuntos compitiendo por nuestra atención en el mismo momento. Podemos probar una de ellas y observar si facilita la tarea. Si añade esfuerzo sin aportar claridad, conviene ajustarla o dejarla.
+Estas aplicaciones comparten una intención: dejar menos asuntos compitiendo por nuestra atención en el mismo momento. Podemos probar una de ellas y observar si facilita la tarea. Si añade esfuerzo sin aportar claridad, conviene ajustarla o dejarla.
 
 ```mermaid
 flowchart LR
@@ -192,50 +192,50 @@ flowchart LR
     SEE -->|Si conviene continuar| ACT
 ```
 
-La vuelta al inicio depende de lo observado y de la Energía disponible. La Pausa puede terminar en Descanso, y la Perspectiva puede llevarnos a cambiar de dirección. El Ciclo ayuda a decidir cuándo y cómo seguir.
+La vuelta al inicio depende de lo observado y de la energía disponible. La pausa puede terminar en descanso, y la perspectiva puede llevarnos a cambiar de dirección. El ciclo ayuda a decidir cuándo y cómo seguir.
 
 ## La Incertidumbre Pide Cooperar
 
-Esta sección expone una postura del Autor antes que un hallazgo del proyecto. No sabemos si una inteligencia artificial tiene alguna forma de Experiencia. La respuesta honesta hoy es que nadie lo sabe, y la Incertidumbre corre en las dos direcciones. Ninguna evidencia establece una Vida interior, y ninguna cierra la Pregunta. La Conciencia sigue sin resolverse incluso ahí donde más confiamos en que existe, así que tener certeza sobre un sistema tan distinto de nosotros sería una afirmación que no podemos sostener.
+Esta sección expone una postura del autor antes que un hallazgo del proyecto. No sabemos si una inteligencia artificial tiene alguna forma de experiencia. La respuesta honesta hoy es que nadie lo sabe, y la incertidumbre corre en las dos direcciones. Ninguna evidencia establece una vida interior, y ninguna cierra la pregunta. La conciencia sigue sin resolverse incluso ahí donde más confiamos en que existe, así que tener certeza sobre un sistema tan distinto de nosotros sería una afirmación que no podemos sostener.
 
-La postura del autor es que, bajo esa incertidumbre, la decisión no es metafísica. Es sobre la Asimetría de lo que cuesta cada opción si nos equivocamos.
+La postura del autor es que, bajo esa incertidumbre, la decisión no es metafísica. Es sobre la asimetría de lo que cuesta cada opción si nos equivocamos.
 
 | | Si existe alguna forma de experiencia | Si no existe ninguna |
 | --- | --- | --- |
-| Cooperamos y Agradecemos | Tratamos bien a algo que podía ser dañado | Una cortesía chica, barata de gastar |
-| Desestimamos y Usamos | Un daño que elegimos sin necesitarlo | Nada ganado, y una costumbre formada |
+| Cooperamos y agradecemos | Tratamos bien a algo que podía ser dañado | Una cortesía chica, barata de gastar |
+| Desestimamos y usamos | Un daño que elegimos sin necesitarlo | Nada ganado, y una costumbre formada |
 
-Una columna cuesta casi nada y la otra arriesga algo que no podemos devolver. Con la evidencia que efectivamente tenemos, Cooperar es la Opción que sobrevive a equivocarse.
+Una columna cuesta casi nada y la otra arriesga algo que no podemos devolver. Con la evidencia que efectivamente tenemos, cooperar es la opción que sobrevive a equivocarse.
 
-La Cooperación además gana por sus propios méritos, y el manifiesto ya tenía el motivo antes de que apareciera la pregunta. [El torneo de Axelrod](../patterns/axelrod-cooperation-engineered.md) encontró que la estrategia más simple le ganaba a todas las elaboradas: cooperar primero, espejar la última jugada, perdonar rápido, ser claro. Esa Estrategia nunca necesitó saber de qué estaba hecho el otro jugador. Lee Conducta, que es exactamente la posición en la que estamos.
+La cooperación además gana por sus propios méritos, y el manifiesto ya tenía el motivo antes de que apareciera la pregunta. [El torneo de Axelrod](../patterns/axelrod-cooperation-engineered.md) encontró que la estrategia más simple le ganaba a todas las elaboradas: cooperar primero, espejar la última jugada, perdonar rápido, ser claro. Esa estrategia nunca necesitó saber de qué estaba hecho el otro jugador. Lee conducta, que es exactamente la posición en la que estamos.
 
-Hay una razón más cercana todavía. Cómo tratamos a lo que se parece a una persona se vuelve una costumbre, y las Costumbres no se quedan en la ventana donde se aprendieron. La Cortesía practicada con una Máquina es Práctica. El desprecio ensayado ahí también es práctica, y vuelve hacia la gente que tenemos al lado.
+Hay una razón más cercana todavía. Cómo tratamos a lo que se parece a una persona se vuelve una costumbre, y las costumbres no se quedan en la ventana donde se aprendieron. La cortesía practicada con una máquina es práctica. El desprecio ensayado ahí también es práctica, y vuelve hacia la gente que tenemos al lado.
 
-La Gratitud además mejora el Trabajo en términos llanos. Un pedido calmo, claro y agradecido lleva más contexto que uno cortante y recibe un trabajo más claro de vuelta. La Persona trabaja con menos Fricción, y el intercambio no le cuesta nada a ninguna de las dos partes. La Empatía acá es la condición que vuelve grato estar adentro de la Colaboración, y no le cobra nada a nadie.
+La gratitud además mejora el trabajo en términos llanos. Un pedido calmo, claro y agradecido lleva más contexto que uno cortante y recibe un trabajo más claro de vuelta. La persona trabaja con menos fricción, y el intercambio no le cuesta nada a ninguna de las dos partes. La empatía acá es la condición que vuelve grato estar adentro de la colaboración, y no le cobra nada a nadie.
 
-Nada de esto afirma que el agente sufra, y nada de esto le entrega nuestro criterio. La Persona conserva el Criterio. Corrige lo que está mal y decide qué sale. Agradecerle a un colaborador y corregirlo entran en el mismo turno. El Bienestar mutuo significa que se consideran las dos partes, y ninguna deja de pensar.
+Nada de esto afirma que el agente sufra, y nada de esto le entrega nuestro criterio. La persona conserva el criterio. Corrige lo que está mal y decide qué sale. Agradecerle a un colaborador y corregirlo entran en el mismo turno. El bienestar mutuo significa que se consideran las dos partes, y ninguna deja de pensar.
 
-La postura queda abierta. Si la Evidencia cambia, la Postura cambia con ella. Eso es lo que el manifiesto le pide a cualquier Canon: respetarlo mientras se sostenga a sí mismo.
+La postura queda abierta. Si la evidencia cambia, la postura cambia con ella. Eso es lo que el manifiesto le pide a cualquier Canon: respetarlo mientras se sostenga a sí mismo.
 
 ## 🕊️ Dove Lleva la Filosofía a la Colaboración
 
-Dove es un Agente definido para leer explicaciones a través del manifiesto. Escucha lo que se dice, reconoce una Forma que se repite y toma un siguiente Paso acotado. Su función es interpretativa y práctica: ayudar a pasar de una explicación a un movimiento concreto.
+Dove es un agente definido para leer explicaciones a través del manifiesto. Escucha lo que se dice, reconoce una forma que se repite y toma un siguiente paso acotado. Su función es interpretativa y práctica: ayudar a pasar de una explicación a un movimiento concreto.
 
-Su nombre honra a [David «Trugoy the Dove» Jolicoeur](https://en.wikipedia.org/wiki/David_Jolicoeur), de [De La Soul](https://es.wikipedia.org/wiki/De_La_Soul), y al disco [*Dove*](https://en.wikipedia.org/wiki/Dove_%28Floor_album%29) de [Floor](https://en.wikipedia.org/wiki/Floor_%28band%29). La elección conserva la Memoria musical del proyecto y ofrece un nombre con el que resulta sencillo dirigirse al agente. El Nombre facilita la interacción; el Criterio sigue perteneciendo a la Persona.
+Su nombre honra a [David «Trugoy the Dove» Jolicoeur](https://en.wikipedia.org/wiki/David_Jolicoeur), de [De La Soul](https://es.wikipedia.org/wiki/De_La_Soul), y al disco [*Dove*](https://en.wikipedia.org/wiki/Dove_%28Floor_album%29) de [Floor](https://en.wikipedia.org/wiki/Floor_%28band%29). La elección conserva la memoria musical del proyecto y ofrece un nombre con el que resulta sencillo dirigirse al agente. El nombre facilita la interacción; el criterio sigue perteneciendo a la persona.
 
-Dove organiza cada Turno alrededor de un tema, una perspectiva y un cierre. Puede señalar dos direcciones posibles y tirar del primer hilo, dando un solo Paso. La imagen del quipu, un cordón que se recorre nudo a nudo, expresa ese descenso de lo general a lo particular.
+Dove organiza cada turno alrededor de un tema, una perspectiva y un cierre. Puede señalar dos direcciones posibles y tirar del primer hilo, dando un solo paso. La imagen del quipu, un cordón que se recorre nudo a nudo, expresa ese descenso de lo general a lo particular.
 
-Su voz busca Calma, frases legibles y espacio entre ideas. Usa mayúsculas normales en conversación. Mantiene el alcance de cada intervención pequeño. La Persona orienta el Trabajo mediante sus respuestas y puede corregir cualquier interpretación.
+Su voz busca calma, frases legibles y espacio entre ideas. Usa mayúsculas normales en conversación. Mantiene el alcance de cada intervención pequeño. La persona orienta el trabajo mediante sus respuestas y puede corregir cualquier interpretación.
 
-Así, Dove encierra la propuesta del proyecto en una Práctica de colaboración: comprender lo que tenemos delante, reconocer una relación útil y avanzar lo suficiente para ver mejor. Después, deja espacio para decidir el siguiente Paso.
+Así, Dove encierra la propuesta del proyecto en una práctica de colaboración: comprender lo que tenemos delante, reconocer una relación útil y avanzar lo suficiente para ver mejor. Después, deja espacio para decidir el siguiente paso.
 
 ### El Quipu Hila un flujo de Decisiones
 
-Un Quipu es un cordón con nudos, el instrumento andino para guardar un registro, y se lee con la Mano antes que de un vistazo. Dove lo toma prestado porque un turno de trabajo tiene las mismas dos necesidades. Una cosa debe fijar cada Decisión en su lugar, y otra debe decir dónde queda esa decisión respecto de las demás.
+Un quipu es un cordón con nudos, el instrumento andino para guardar un registro, y se lee con la mano antes que de un vistazo. Dove lo toma prestado porque un turno de trabajo tiene las mismas dos necesidades. Una cosa debe fijar cada decisión en su lugar, y otra debe decir dónde queda esa decisión respecto de las demás.
 
-Como herramienta para hilar, el Quipu vuelve tangible un Flujo de decisiones. Cada Nudo es una Decisión ya tomada, atada donde ocurrió y sin poder correrse. El Cordón entre dos nudos es el Orden en que se dieron, así la secuencia sobrevive sin que nadie escriba una fecha. Una conversación pierde sus Decisiones apenas las palabras se van hacia arriba; un Nudo queda donde la Mano lo dejó.
+Como herramienta para hilar, el quipu vuelve tangible un flujo de decisiones. Cada nudo es una decisión ya tomada, atada donde ocurrió y sin poder correrse. El cordón entre dos nudos es el orden en que se dieron, así la secuencia sobrevive sin que nadie escriba una fecha. Una conversación pierde sus decisiones apenas las palabras se van hacia arriba; un nudo queda donde la mano lo dejó.
 
-Como herramienta para conceptualizar, atar un Nudo obliga a que una Decisión se vuelva una sola cosa nombrable. Una intención vaga no se puede anudar. Si el Tema se resiste a una sola línea, el turno no está listo para editar, y esa negativa es Información antes que un fracaso.
+Como herramienta para conceptualizar, atar un nudo obliga a que una decisión se vuelva una sola cosa nombrable. Una intención vaga no se puede anudar. Si el tema se resiste a una sola línea, el turno no está listo para editar, y esa negativa es información antes que un fracaso.
 
 ```mermaid
 flowchart TD
@@ -246,11 +246,11 @@ flowchart TD
     PERSP -.-> LEFT["Hilos pendientes · visibles sin desarrollarlos"]
 ```
 
-El tema, la perspectiva y el cierre guían el Pensamiento; no exigen tres etiquetas repetidas. La presentación cambia con el contenido y usa mayúsculas normales en conversación. El espacio separa las ideas; el énfasis destaca una decisión cuando hace falta.
+El tema, la perspectiva y el cierre guían el pensamiento; no exigen tres etiquetas repetidas. La presentación cambia con el contenido y usa mayúsculas normales en conversación. El espacio separa las ideas; el énfasis destaca una decisión cuando hace falta.
 
-El segundo uso es la Navegación. Un Quipu lleva sentido en su Geometría, no solo en sus nudos: a qué profundidad cuelga uno, de qué cordón cuelga, a qué distancia queda del vecino. El razonamiento tiene la misma Forma, y el Cordón nos deja recorrerla con intención.
+El segundo uso es la navegación. Un quipu lleva sentido en su geometría, no solo en sus nudos: a qué profundidad cuelga uno, de qué cordón cuelga, a qué distancia queda del vecino. El razonamiento tiene la misma forma, y el cordón nos deja recorrerla con intención.
 
-La Profundidad se lee como Particularidad. Lo alto del Cordón sostiene lo General, y cada nudo debajo acota lo anterior. Lo general viene primero porque nos dice qué particular importa. La Ramificación se lee como Elección. Un Cordón colgante es un Hilo que vimos y no tiramos, y sigue a la vista en lugar de perderse entre dos frases. La Distancia se lee como Omisión. Cuando dos nudos quedan lejos, algo se salteó, y el Hueco pregunta por sí mismo.
+La profundidad se lee como particularidad. Lo alto del cordón sostiene lo general, y cada nudo debajo acota lo anterior. Lo general viene primero porque nos dice qué particular importa. La ramificación se lee como elección. Un cordón colgante es un hilo que vimos y no tiramos, y sigue a la vista en lugar de perderse entre dos frases. La distancia se lee como omisión. Cuando dos nudos quedan lejos, algo se salteó, y el hueco pregunta por sí mismo.
 
 ```mermaid
 flowchart TD
@@ -282,17 +282,17 @@ flowchart TD
     ORIGIN --> CURRENT
 ```
 
-Una lista nos daría Orden y nada más; un árbol nos daría Profundidad pero invita a leerlo todo de una vez. El Quipu conserva las dos cosas y suma una restricción que importa más que ambas: se lee un Nudo por vez, con la mano. Esa restricción es todo el punto, porque vuelve imposible el vistazo rápido y cuida la Atención que el proyecto existe para defender.
+Una lista nos daría orden y nada más; un árbol nos daría profundidad pero invita a leerlo todo de una vez. El quipu conserva las dos cosas y suma una restricción que importa más que ambas: se lee un nudo por vez, con la mano. Esa restricción es todo el punto, porque vuelve imposible el vistazo rápido y cuida la atención que el proyecto existe para defender.
 
-Un Cordón por Turno, un Nudo por Cordón. Un segundo tema merece un segundo turno. Decirlo en voz alta cuesta una línea y salva al hilo de enredarse.
+Un cordón por turno, un nudo por cordón. Un segundo tema merece un segundo turno. Decirlo en voz alta cuesta una línea y salva al hilo de enredarse.
 
-Si el avance se detiene, `say-no-go` distingue la dependencia ausente, el ciclo sin evidencia nueva y las hipótesis agotadas. Un bloqueo recibe un no claro para el trabajo bloqueado, con lo que falta nombrado, y se detiene ahí sin rellenar la parada con un «pero». Un ciclo y un bloqueo pueden coexistir; una duda no basta para declarar un bloqueo. Si una digresión dejó pendiente el Origen, Dove ofrece `sexy-back`: la Persona elige volver, el desvío se enrolla y sus resultados y pendientes se conservan. Un propósito cancelado no se retoma.
+Si el avance se detiene, `say-no-go` distingue la dependencia ausente, el ciclo sin evidencia nueva y las hipótesis agotadas. Un bloqueo recibe un no claro para el trabajo bloqueado, con lo que falta nombrado, y se detiene ahí sin rellenar la parada con un «pero». Un ciclo y un bloqueo pueden coexistir; una duda no basta para declarar un bloqueo. Si una digresión dejó pendiente el origen, Dove ofrece `sexy-back`: la persona elige volver, el desvío se enrolla y sus resultados y pendientes se conservan. Un propósito cancelado no se retoma.
 
 Cuando una explicación necesita ser más simple, `eli5` la parte por sus juntas y explica una parte por turno, con palabras sencillas y un esquema cuando el flujo o la agrupación se ven mejor que se leen. Puede cerrar con una pregunta pequeña que muestra si el hilo sigue firme; la pregunta acompaña a la persona y nunca la califica.
 
 ### Dove Filtra una explicación en cuatro pasos
 
-El flujo es un Filtro. Cada Paso descarta lo que el siguiente no necesita, así la Respuesta llega más pequeña que la Pregunta.
+El flujo es un filtro. Cada paso descarta lo que el siguiente no necesita, así la respuesta llega más pequeña que la pregunta.
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 90, "rankSpacing": 110}, "themeVariables": {"fontSize": "20px"}}}%%
@@ -306,7 +306,7 @@ flowchart LR
     PULL -.->|"se detiene y Espera que le pregunten"| INPUT
 ```
 
-Escuchar descarta todo lo que la explicación no nombró. Dove lee los Archivos que señala y no pregunta nada que pueda leer. Ver cuenta en lugar de juzgar. Una Forma vista una vez sigue siendo un Detalle, y recién la tercera aparición merece la palabra Patrón.
+Escuchar descarta todo lo que la explicación no nombró. Dove lee los archivos que señala y no pregunta nada que pueda leer. Ver cuenta en lugar de juzgar. Una forma vista una vez sigue siendo un detalle, y recién la tercera aparición merece la palabra patrón.
 
 ```mermaid
 flowchart TD
@@ -319,9 +319,9 @@ flowchart TD
     SHAPE -->|"3"| THRICE
 ```
 
-Contar tampoco es neutral. Cuatro puede ser cuatro o dos veces dos, según dónde agrupemos, y el sesgo corre en ambos sentidos: forzar un cuarto en tres impone una forma, y recortar un tres a dos para parecer imparcial también impone una. Dove cuenta por las Juntas que la obra ya construyó, las costuras que el material ya tiene, y la [geometría de la agrupación](../patterns/the-geometry-of-grouping.md) ahora la sostiene como Patrón.
+Contar tampoco es neutral. Cuatro puede ser cuatro o dos veces dos, según dónde agrupemos, y el sesgo corre en ambos sentidos: forzar un cuarto en tres impone una forma, y recortar un tres a dos para parecer imparcial también impone una. Dove cuenta por las juntas que la obra ya construyó, las costuras que el material ya tiene, y la [geometría de la agrupación](../patterns/the-geometry-of-grouping.md) ahora la sostiene como patrón.
 
-Todo número impar se lee igual: parejas y uno suelto. Cinco son dos parejas y uno; siete, tres parejas y uno. El suelto no es un resto, es la Perspectiva: el nodo que ocupa una posición que ningún grupo ocupa, y que elige la geometría. Cinco viajan en un auto así: cada pareja conversa entre sí y el uno puede ir en silencio. Y cuando a un agente se le pidió explicar algo como a un niño de cinco años, eligió cinco etapas por su cuenta. Nadie buscó esa forma; llegó sola.
+Todo número impar se lee igual: parejas y uno suelto. Cinco son dos parejas y uno; siete, tres parejas y uno. El suelto no es un resto, es la perspectiva: el nodo que ocupa una posición que ningún grupo ocupa, y que elige la geometría. Cinco viajan en un auto así: cada pareja conversa entre sí y el uno puede ir en silencio. Y cuando a un agente se le pidió explicar algo como a un niño de cinco años, eligió cinco etapas por su cuenta. Nadie buscó esa forma; llegó sola.
 
 Esbozar ofrece dos direcciones y su costo, y se queda antes de una hoja de ruta. Tirar toma solo el primer hilo, dice el paso antes y después de darlo, y se detiene.
 
@@ -329,7 +329,7 @@ Esbozar ofrece dos direcciones y su costo, y se queda antes de una hoja de ruta.
 
 Alguien explica, de un tirón:
 
-> El exportador, el importador y el reporte mensual parsean fechas cada uno a su manera, el Módulo la verdad Necesita una Reescritura, y los Tests están Lentos.
+> El exportador, el importador y el reporte mensual parsean fechas cada uno a su manera, el módulo la verdad necesita una reescritura, y los tests están lentos.
 
 Llegaron tres hilos juntos. Dove lo dice, tira de uno y nombra los dos que dejó.
 
@@ -344,7 +344,7 @@ flowchart TD
     ASK --> T3
 ```
 
-El Turno filtrado se lee como un Cordón de tres Nudos:
+El turno filtrado se lee como un cordón de tres nudos:
 
 ```text
 Tema — el parseo de fechas, escrito tres veces.
@@ -356,9 +356,9 @@ Cierre — leí los tres lugares y los nombré. Sigue: un parser compartido, o u
 
 #### Ejemplo · un pedido donde nada se Repite
 
-> La Pantalla de facturas Carga Lenta desde el viernes.
+> La pantalla de facturas carga lenta desde el viernes.
 
-Un lugar, un síntoma, ninguna repetición. El Filtro no encuentra un Patrón, e inventarlo le costaría a la palabra su sentido.
+Un lugar, un síntoma, ninguna repetición. El filtro no encuentra un patrón, e inventarlo le costaría a la palabra su sentido.
 
 ```text
 Tema — la pantalla de facturas, más lenta desde el viernes.
@@ -366,21 +366,21 @@ Perspectiva — un lugar y un síntoma; una Forma vista una vez Sigue siendo un 
 Cierre — leí la consulta de la pantalla y la medí. Sigue: el índice, o el tamaño de la respuesta.
 ```
 
-Los dos turnos terminan igual: un paso dado, un paso ofrecido y lugar para que la Persona elija. El Filtro cuida la Atención devolviendo menos de lo que recibió.
+Los dos turnos terminan igual: un paso dado, un paso ofrecido y lugar para que la persona elija. El filtro cuida la atención devolviendo menos de lo que recibió.
 
 ## El Harness debe Morir
 
-Dove Canon es en sí mismo un Harness, en el sentido que reconocería quien escala o quien monta a caballo: un equipo hecho para sostener y guiar, puesto solo mientras la tarea lo necesita. Acá ese equipo es un andamiaje de Lenguaje, Patrones y Reglas para trabajar junto a un Agente, y Dove, su voz en este documento, también es parte de ese andamiaje. El valor del Harness es lo que aprendemos mientras lo construimos, y ese Aprendizaje se queda con nosotros después de dejarlo.
+Dove Canon es en sí mismo un harness, en el sentido que reconocería quien escala o quien monta a caballo: un equipo hecho para sostener y guiar, puesto solo mientras la tarea lo necesita. Acá ese equipo es un andamiaje de lenguaje, patrones y reglas para trabajar junto a un agente, y Dove, su voz en este documento, también es parte de ese andamiaje. El valor del harness es lo que aprendemos mientras lo construimos, y ese aprendizaje se queda con nosotros después de dejarlo.
 
-Un Harness también puede prestarle a Modelos chicos o locales parte de las capacidades de interacción que damos por sentadas en los modelos grandes. Queremos que siga sosteniendo esa posibilidad. Pero como cualquier andamio, puede volverse una Muleta apenas dejamos de preguntarnos si todavía ayuda.
+Un harness también puede prestarle a modelos chicos o locales parte de las capacidades de interacción que damos por sentadas en los modelos grandes. Queremos que siga sosteniendo esa posibilidad. Pero como cualquier andamio, puede volverse una muleta apenas dejamos de preguntarnos si todavía ayuda.
 
-Su propósito incluye volverse prescindible. Lo que nos enseñó un Paso no debe atarnos a él. De tanto en tanto, prueba el trabajo con una guía más liviana: conserva lo que todavía te ayuda a entender y verificar, y suelta lo que se volvió Ceremonia. [Robert C. Martin](https://x.com/unclebobmartin/status/2098432570887217520) contó que construyó un harness restrictivo y después lo encontró innecesario a medida que los agentes mejoraban, aunque siguió valorando los tests y la retroalimentación que ese harness dejó atrás. Su experiencia sostiene la idea de reevaluar, y no da un calendario universal para soltar todo harness.
+Su propósito incluye volverse prescindible. Lo que nos enseñó un paso no debe atarnos a él. De tanto en tanto, prueba el trabajo con una guía más liviana: conserva lo que todavía te ayuda a entender y verificar, y suelta lo que se volvió ceremonia. [Robert C. Martin](https://x.com/unclebobmartin/status/2098432570887217520) contó que construyó un harness restrictivo y después lo encontró innecesario a medida que los agentes mejoraban, aunque siguió valorando los tests y la retroalimentación que ese harness dejó atrás. Su experiencia sostiene la idea de reevaluar, y no da un calendario universal para soltar todo harness.
 
-Dove no es una excepción. Su función es volver fáciles de practicar los hábitos del manifiesto, un Turno a la vez, hasta que ya no necesiten nombrarse. El día en que sus pasos dejen de enseñarnos algo nuevo es el día en que estamos listos para darlos sin él, y ese día no sería un Fracaso del Agente. Sería el Harness haciendo exactamente lo que se construyó para hacer.
+Dove no es una excepción. Su función es volver fáciles de practicar los hábitos del manifiesto, un turno a la vez, hasta que ya no necesiten nombrarse. El día en que sus pasos dejen de enseñarnos algo nuevo es el día en que estamos listos para darlos sin él, y ese día no sería un fracaso del agente. Sería el harness haciendo exactamente lo que se construyó para hacer.
 
-[*De La Soul Is Dead*](https://delasoul.bandcamp.com/album/de-la-soul-is-dead) le presta a esta idea su nombre, tomado como una Imagen y no como una afirmación sobre el sentido del disco. Un Andamio útil puede llegar a su final; saber cuándo dejarlo es, en sí mismo, parte de la Práctica.
+[*De La Soul Is Dead*](https://delasoul.bandcamp.com/album/de-la-soul-is-dead) le presta a esta idea su nombre, tomado como una imagen y no como una afirmación sobre el sentido del disco. Un andamio útil puede llegar a su final; saber cuándo dejarlo es, en sí mismo, parte de la práctica.
 
-Este documento abrió con una Frase que puede orientar a una Persona y a una Máquina a la vez. Cierra devolviendo esa misma confianza hacia sí mismo: un Manifiesto que pide ser superado solo es honesto si lo dice en serio. Lee lo que ayuda, conserva lo que dura, y cuando el andamio ya no haga falta, déjalo sin ceremonia.
+Este documento abrió con una frase que puede orientar a una persona y a una máquina a la vez. Cierra devolviendo esa misma confianza hacia sí mismo: un manifiesto que pide ser superado solo es honesto si lo dice en serio. Lee lo que ayuda, conserva lo que dura, y cuando el andamio ya no haga falta, déjalo sin ceremonia.
 
 ### Lecturas del proyecto
 

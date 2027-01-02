@@ -22,7 +22,7 @@ simulation lets us observe whether it helps and where it fails.
 
 > El que se va sin que lo echen vuelve sin que lo inviten.
 
-(Literally: "Whoever leaves without being thrown out comes back without being
+(Literally: "whoever leaves without being thrown out comes back without being
 invited.")
 
 **Confirmed meaning:** a person leaves angry by their own decision, perhaps
@@ -88,6 +88,6 @@ correct the strategy before using it again.
 The sheet and the responses are working material. If the strategy improves
 distinct cases and keeps its limits, the lesson can be carried, without
 personal data, to [Stories](../STORY.md). From there, what explains a motive
-can go to Values, what directs a reviewable behavior to Rules, and what
-describes a recurring form to Patterns. The person decides what deserves that
+can go to values, what directs a reviewable behavior to rules, and what
+describes a recurring form to patterns. The person decides what deserves that
 step.

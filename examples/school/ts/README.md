@@ -1,48 +1,48 @@
 # School — TypeScript
 
-The School Service in TypeScript, Regenerated from zero against
+The school service in TypeScript, regenerated from zero against
 [the Contract](../../specs/school/openapi.yaml),
 [the Specification](../../specs/school/SPEC.md) and
 [the Shape](../../specs/school/SHAPE.md).
 
-It Runs directly on Node 24+ (native Type Stripping, `erasableSyntaxOnly: true`),
-with zero Build Step for Runtime execution.
+It runs directly on node 24+ (native type stripping, `erasableSyntaxOnly: true`),
+with zero build step for runtime execution.
 
 ## Layout
 
 | Path | Responsibility |
 | --- | --- |
-| `main.ts` | Composition Root for Container and Socket Runtimes (`stdlib`, `express`) |
-| `src/compose.ts` | Pure Explicit Dependency Injection (`composeSchool`) with zero Node or Vendor Imports |
-| `src/transport/` | Shared Request, Response, Route and Server Shapes; imports nothing |
+| `main.ts` | Composition root for container and socket runtimes (`stdlib`, `express`) |
+| `src/compose.ts` | Pure explicit dependency injection (`composeSchool`) with zero node or vendor imports |
+| `src/transport/` | Shared request, response, route and server shapes; imports nothing |
 | `src/wire/` | Wire DTOs (`StudentBody`, `StudentView`, `CourseBody`, `CourseView`, `TokenView`, `FailureView`); imports nothing |
-| `src/faults/` | Controlled Failures carrying a `Kind` and Reason; imports nothing |
-| `src/codec/` | Strict UTF-8, 64-bit `bigint`, no-duplicate-key JSON Reader and Compact Writer; imports nothing |
-| `src/school/` | Core Business Models, Branded Types, RUT Modulo-11 Check and Business Faults; imports only `faults` |
-| `src/app/` | Consumer-Declared Async Ports, Service Orchestration, Single Status Table, Validation and Caller Guard |
-| `src/handler/` | Nine-Route `Libretto`, Three-Beat Handlers and explicit Wire <-> Business Crossings |
-| `src/campus/` | One Office fulfilling both `RutRegistry` and `EnrollmentNotifier` |
-| `src/tokens/` | Standard-Library HMAC-SHA256 Bearer Tokens (`node:crypto` only) |
-| `src/store/` | Drizzle ORM Storage Models (`models.ts`) isolated from Repository Queries (`school-store.ts`) |
-| `src/serving/` | Pure `dispatch.ts` plus Adapters for Node `stdlib`, Express 5, Web Standard Fetch and AWS Lambda HTTP API v2 |
-| `src/settings/` | Strict Startup Constants and Configuration Loader; names no Concrete Adapter |
+| `src/faults/` | Controlled failures carrying a `Kind` and reason; imports nothing |
+| `src/codec/` | Strict UTF-8, 64-bit `bigint`, no-duplicate-key JSON reader and compact writer; imports nothing |
+| `src/school/` | Core business models, branded types, RUT modulo-11 check and business faults; imports only `faults` |
+| `src/app/` | Consumer-declared async ports, service orchestration, single status table, validation and caller guard |
+| `src/handler/` | Nine-route `Libretto`, three-beat handlers and explicit wire <-> business crossings |
+| `src/campus/` | One office fulfilling both `RutRegistry` and `EnrollmentNotifier` |
+| `src/tokens/` | Standard-library HMAC-SHA256 bearer tokens (`node:crypto` only) |
+| `src/store/` | Drizzle ORM storage models (`models.ts`) isolated from repository queries (`school-store.ts`) |
+| `src/serving/` | Pure `dispatch.ts` plus adapters for node `stdlib`, express 5, web standard fetch and AWS lambda HTTP API v2 |
+| `src/settings/` | Strict startup constants and configuration loader; names no concrete adapter |
 
 ## Verify and Run
 
-Check Types and run the full Test Suite:
+Check types and run the full test suite:
 
 ```sh
 ./build.sh
 ```
 
-Or run each Gate directly:
+Or run each gate directly:
 
 ```sh
 ./node_modules/.bin/tsc --project tsconfig.json
 node --test 'src/**/*.test.ts'
 ```
 
-Start the Service locally (`stdlib` is the default Adapter; pass `express` to switch):
+Start the service locally (`stdlib` is the default adapter; pass `express` to switch):
 
 ```sh
 cp ../.env.example .env
