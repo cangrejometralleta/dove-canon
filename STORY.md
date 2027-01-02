@@ -8,15 +8,15 @@ It is the second of three stages:
 
 ```mermaid
 flowchart LR
-    Chaos["chaos/<br/>raw Life<br/>private"]
-    Stories["stories/<br/>Person Removed<br/>review around 9"]
-    Values["Values<br/>a Belief"]
-    Rules["Rules<br/>a Rule"]
-    Patterns["Patterns<br/>a Root"]
-    Chaos -->|"Strip the Person"| Stories
-    Stories -->|"a Belief"| Values
-    Stories -->|"a Rule"| Rules
-    Stories -->|"a Root"| Patterns
+    Chaos["chaos/<br/>raw life<br/>private"]
+    Stories["stories/<br/>Person removed<br/>review around 9"]
+    Values["Values<br/>a belief"]
+    Rules["Rules<br/>a rule"]
+    Patterns["Patterns<br/>a root"]
+    Chaos -->|"Strip the person"| Stories
+    Stories -->|"a belief"| Values
+    Stories -->|"a rule"| Rules
+    Stories -->|"a root"| Patterns
 ```
 
 - chaos/ holds the whole experience,
@@ -51,11 +51,12 @@ AGENTS.md stays free for the short pointer to canon.
 
 ## Undistilled Context
 
-8 active stories.
+9 active stories.
 
 - [Roadmap](stories/roadmap.md) — own linter and modular cluster with LiteLLM
 - [Another three showing up on its own](stories/another-three-showing-up.md) (SPECULATIVE)
 - [The Distance the User Opens](stories/the-distance-the-user-opens.md) (SPECULATIVE)
+- [Thinking with the Fingers](stories/thinking-with-the-fingers.md) (SPECULATIVE) — chat reads like talk, and it changed how we read
 - [A Memory at the Root](stories/memory-index.md)
 - [A Channel for Design](stories/a-channel-for-design.md) (BLOCKED: second working kind) — the value landed and the catalog in `like-to-move-it` has its API entry
 - [Common Language Aligns](stories/common-language-aligns.md) — psychology and common language as small, calibrated contributions to alignment
