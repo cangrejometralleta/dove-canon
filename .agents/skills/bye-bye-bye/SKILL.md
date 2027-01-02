@@ -12,7 +12,6 @@ It leaves the next session one durable thread to pick up.
 
 The next turn lives in [YoYoYo](../yo-yo-yo/SKILL.md).
 The Canon lives in [Change Growth](../../../rules/change-growth.md).
-The working snapshot lives in [RememberTheDay](../remember-the-day/SKILL.md).
 The closing recap lives in [TIL](../til/SKILL.md).
 Moving a thread to another repository lives in [Transfer](references/transfer.md).
 The shape lives in [The Lever and the Tape](../../../patterns/the-lever-and-the-tape.md).
@@ -43,7 +42,7 @@ and continues in the same conversation; use [Transfer](../bye-bye-bye/references
 
 Read only the current thread and current repository state:
 
-1. **Checkpoint** — `.handoff.md` when it holds the current working snapshot.
+1. **Handoff** — an existing `.handoff.md`, when present.
    Confirm it against the thread and repository state; never trust stale claims.
 2. **Intent** — the ask that still explains the work.
 3. **Changes** — staged, unstaged and untracked paths,
@@ -60,7 +59,6 @@ Do not review the code or invent work that was not discussed.
 Write `.handoff.md` at the repository root.
 Replace its content when it already exists;
 one repository holds one active handoff.
-Expand a compact checkpoint into this full closing shape.
 
 Use this shape:
 

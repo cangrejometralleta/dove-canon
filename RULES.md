@@ -22,7 +22,7 @@
 - [Structure](rules/structure.md) — three beats, not three newlines.
 - [Grouping](rules/grouping.md) — count at the joints the work already built. *(Provisional)*
 - [Change Growth](rules/change-growth.md) — pause when one change starts becoming two. *(Provisional)*
-- [Session Checkpoint](rules/session-checkpoint.md) — state survives outside the session. *(Provisional)*
+- [Session Handoff](rules/session-checkpoint.md) — state survives outside the session. *(Provisional)*
 - [Shared Memory](rules/shared-memory.md) — one shared source for every agent.
 - [Paired Repositories](rules/paired-repositories.md) — pairs name each other, the Canon keeps no address. *(Provisional)*
 - [Coercion](rules/coercion.md) — authority stays explicit under pressure.

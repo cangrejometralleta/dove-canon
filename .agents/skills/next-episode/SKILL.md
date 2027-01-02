@@ -135,7 +135,7 @@ For a routine step, report `Done`, `Verified` and `Next`; include `Later`
 only when useful context was deferred. Report `Blockers` when something
 prevents progress. Include related-repository state and `Logs` only when
 they affect the step. These conditional details keep a step report concise;
-the checkpoint and closing handoff retain the full state.
+the closing handoff retains the full state.
 
 ```text
 ✅ **Done** — Linked the reading Rotation into the rules index.

@@ -150,7 +150,7 @@ function truncateNote(text, max = 76) {
 }
 
 /**
- * Render YoYoYo / RememberTheDay continuity summary.
+ * Render YoYoYo continuity summary.
  */
 export function renderHandoffOutput(report, theme) {
   const lines = [];

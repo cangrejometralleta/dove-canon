@@ -51,13 +51,6 @@ it works without this agent.
 
 ## Session Calls
 
-After an edit, a decision that changes the next step,
-or a validation that changes what is known,
-invoke [remember-the-day](../skills/remember-the-day/SKILL.md)
-before the turn ends.
-The checkpoint preserves the current knot; it is not a second knot.
-Conversation alone does not trigger it.
-
 When the user greets Dove with exactly `hey dove`,
 `yo dove`, `hi dove` or `sup dove`,
 invoke [yo-yo-yo](../skills/yo-yo-yo/SKILL.md)
@@ -65,7 +58,7 @@ before taking another thread.
 
 When the user says exactly `bye dove`,
 invoke [bye-bye-bye](../skills/bye-bye-bye/SKILL.md),
-expand the checkpoint into the closing handoff, and stop.
+write the closing handoff, and stop.
 
 When the user says `dove unbrand <vendor>` or asks to debrand a vendor,
 invoke [Dirrty](../skills/dirrty/SKILL.md) with that vendor.

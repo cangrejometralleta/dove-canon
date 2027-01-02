@@ -60,7 +60,7 @@ export function runGrowthCheck(rootDir) {
 }
 
 /**
- * Read .handoff.md and compare it with current git branch and commit (yo-yo-yo / remember-the-day).
+ * Read .handoff.md and compare it with current git branch and commit (yo-yo-yo / bye-bye-bye).
  */
 export function runHandoffCheck(rootDir) {
   const resolved = path.resolve(rootDir);

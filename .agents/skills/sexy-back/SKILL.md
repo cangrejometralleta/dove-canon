@@ -26,10 +26,7 @@ Never invent it from the skill's name or the most recent recommendation.
 Briefly name the original topic and where it stands.
 Preserve any unresolved decision or useful result from the digression
 in a short note; do not copy the conversation or undo completed work.
-If returning changes the durable working state,
-use [RememberTheDay](../remember-the-day/SKILL.md)
-to record the resumed intent and the pending detour.
-Conversation alone needs no checkpoint.
+Returning writes no handoff; the next close or transfer records it.
 
 ## Resume
 

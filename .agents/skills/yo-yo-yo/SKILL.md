@@ -81,7 +81,7 @@ after autostash restoration, stop and report the exact Git state.
 Read the smallest recent window that explains the current state:
 
 1. **Continuity** — `.handoff.md` at the repository root, when present.
-   It may hold a compact working checkpoint or a full closing handoff.
+   It may hold a closing or a transferred handoff.
    Treat either as the previous session's explicit state,
    then confirm its claims against current repository state.
    If `Transfer` says `To`, read only that named receiver handoff and resume

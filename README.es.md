@@ -83,7 +83,6 @@ Una sesión normal es corta a propósito:
 ```text
 yo-yo-yo          reconstruye el Contexto y nombra un siguiente Paso
 next-episode      toma y verifica un Paso; si no hay uno nombrado, ofrece caminos
-remember-the-day  persiste el Estado mientras el Trabajo avanza
 til               resume la sesión en tres actos breves
 bye-bye-bye       deja un handoff y termina con un resumen TIL
 ```
@@ -323,8 +322,7 @@ Sus límites son explícitos:
 - Sin revisión, sin reescribir un archivo completo en la respuesta, y sin normalizar las mayúsculas que recibió.
 - Tras tres turnos de escritura o tres archivos tocados, considera [2-become-1](.agents/skills/2-become-1/SKILL.md).
 
-También se enlaza al ciclo de vida de la sesión. Una edición duradera llama a
-`remember-the-day`. Los saludos `hey dove`, `yo dove`, `hi dove` y
+También se enlaza al ciclo de vida de la sesión. Los saludos `hey dove`, `yo dove`, `hi dove` y
 `sup dove` llaman a `yo-yo-yo`. Pide `til` para
 resumir la sesión desde el TIL o recap de YoYoYo anterior. La despedida
 `bye dove` llama a `bye-bye-bye`, que escribe el handoff y termina con ese
@@ -387,7 +385,6 @@ Cada skill es una operación, y su archivo enlazado guarda los detalles.
 | `next`, `go`, `vamos`, `sigues`, `let's go`, `come on`, `sigue`, `continue`, `go on`, `go ahead`, `carry on`, `proceed`, `do the next step`, `do it`, `siguiente`, `adelante`, `hazlo` u opción elegida | [next-episode](.agents/skills/next-episode/SKILL.md) | Da un paso recomendado, lo verifica y nombra el siguiente; si no hay uno nombrado, ofrece hasta tres caminos y espera tu elección. |
 | `sexy back`, `back on track`, `vuelve al origen`, `volvamos al tema original`, `retoma el hilo` o volver a donde empezó la conversación | [sexy-back](.agents/skills/sexy-back/SKILL.md) | Enrolla la digresión, conserva lo pendiente y retoma el propósito original. |
 | `explain`, `ELI5`, `explain me like I'm five`, `explain it simply`, `break it down`, `I don't get it`, `explícamelo simple`, `paso a paso`, `no entiendo` o pedir una explicación más simple | [eli5](.agents/skills/eli5/SKILL.md) | Explica en tres a cinco pasos, uno por turno; `next` y `back` avanzan o retroceden un paso. |
-| Una edición o decisión durable; `save progress`, `record where we are`, `guarda el progreso` o `anota dónde vamos` | [remember-the-day](.agents/skills/remember-the-day/SKILL.md) | Guarda el hilo en `.handoff.md` durante el trabajo. |
 | `til`, `TIL`, `what did we learn today?`, `what did we figure out?` o pedir un resumen de la sesión | [til](.agents/skills/til/SKILL.md) | Resume la sesión desde el último recap TIL o YoYoYo, en tres actos breves. |
 | `move this thread to another repo` o `carry this work over` | [bye-bye-bye](.agents/skills/bye-bye-bye/references/transfer.md) | Entrega un `.handoff.md` listo para copiar; no hace falta la ruta de destino. |
 | Cambia el código o un requisito cambia la forma de una app | [like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) | Aplica las rules de código (`dev`) y lee el flujo de diseño si el requisito cambia la forma de la app. |
@@ -396,7 +393,7 @@ Cada skill es una operación, y su archivo enlazado guarda los detalles.
 | Un cambio empieza a crecer | [2-become-1](.agents/skills/2-become-1/SKILL.md) | Revisa si una sola intención aún sostiene el cambio. |
 | Pedir las stories pendientes | [long-story-short](.agents/skills/long-story-short/SKILL.md) | Ordena las stories por lo que esperan y destila la que elijas. |
 | Organizar cambios en commits por feature, separar el trabajo en commits o commitear y pushear | [push-it-to-the-limit](.agents/skills/push-it-to-the-limit/SKILL.md) | Agrupa y valida cada feature, la commitea y luego pushea una vez al upstream configurado en cualquier rama, sin confirmación adicional si Git lo acepta, y luego hace deploy o publica con el mecanismo que el proyecto ya tiene configurado (p. ej. GitHub pages); avisa el destino y el resultado del deploy como advertencias. |
-| `bye dove`, `chao dove`, `I'm done for now`, `let's wrap up`, `hasta aquí por hoy`, `lo dejamos aquí` o pedir un handoff | [bye-bye-bye](.agents/skills/bye-bye-bye/SKILL.md) | Expande el checkpoint, termina con un resumen TIL de tres actos y se detiene. |
+| `bye dove`, `chao dove`, `I'm done for now`, `let's wrap up`, `hasta aquí por hoy`, `lo dejamos aquí` o pedir un handoff | [bye-bye-bye](.agents/skills/bye-bye-bye/SKILL.md) | Escribe el handoff de cierre, termina con un resumen TIL de tres actos y se detiene. |
 | Un secreto pudo entrar al historial, como una API key commiteada por error, o hay que quitar la marca de un vendor | [dirrty](.agents/skills/dirrty/SKILL.md) | Detecta, confirma y purga un valor exacto de archivos e historial; también quita la autoría de vendors como último recurso. |
 
 Las skills de apoyo dan forma al trabajo mientras ocurre:

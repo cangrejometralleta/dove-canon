@@ -15,7 +15,6 @@ flowchart TD
 
     BACK["sexy-back<br/>Roll up the detour · Return to the origin"]
     UNBLOCK["Blocked<br/>Say no · Name the block or cycle · Stop"]
-    CHECKPOINT["remember-the-day<br/>Save the current Thread"]
     TRANSFER["bye-bye-bye<br/>Pass the Thread to a paired repository"]
     PAYLOAD["Build a small context graph"]
     H_INTENT["Intent · root"]
@@ -36,9 +35,7 @@ flowchart TD
     HEY -- "Name one next Step" --> WAIT
     NEXT -- "No step named · Offer up to three paths" --> WAIT
     WAIT -- "next · go · vamos · sigues · let's go · come on · selected Option" --> NEXT
-    NEXT -- "Durable edit, decision or Validation" --> CHECKPOINT
-    CHECKPOINT -- "Write .handoff.md" --> WAIT
-    NEXT -- "No durable Change" --> WAIT
+    NEXT -- "Step verified" --> WAIT
     NEXT -- "Next action belongs in a paired repo" --> TRANSFER
     TRANSFER --> PAYLOAD
     PAYLOAD --> COPY
@@ -56,17 +53,15 @@ flowchart TD
     WAIT -- "Request return to the origin" --> BACK
     WAIT -- "Ask for a TIL" --> TIL
     TIL --> WAIT
-    BACK -- "Durable change or Decision" --> CHECKPOINT
-    BACK -- "No durable change" --> WAIT
+    BACK -- "Origin recovered" --> WAIT
     WAIT -- "Ask about blockers or repeated reasoning" --> UNBLOCK
     NEXT -- "Before an unchanged retry" --> UNBLOCK
-    UNBLOCK -- "Diagnosis changes the next step" --> CHECKPOINT
-    UNBLOCK -- "Conversation only · Blocked or stopped" --> WAIT
+    UNBLOCK -- "Blocked or stopped" --> WAIT
     WAIT -- "Request commit and Push" --> COMMIT
     COMMIT --> PUSH_CHECK
     PUSH_CHECK -- Yes --> PUSH
     PUSH --> PUSHED
-    PUSHED -- "Record the durable Result" --> CHECKPOINT
+    PUSHED --> WAIT
     PUSH_CHECK -- "Destination unclear or Git rejects" --> PUSH_STOP
     WAIT -- "bye dove · request Handoff" --> BYE
     BYE -- "Write Handoff, then recap" --> CLOSE_TIL
@@ -94,9 +89,8 @@ condition for entering the flow.
   The selected path returns to `next-episode`;
   showing options takes no step by itself.
   When progress is blocked, name what is missing and stop.
-- [RememberTheDay](../.agents/skills/remember-the-day/SKILL.md) Saves a durable change during work.
-  [ByeByeBye](../.agents/skills/bye-bye-bye/SKILL.md) Expands that state when the session closes.
-  Both write `.handoff.md`; the next opening reads it.
+- [ByeByeBye](../.agents/skills/bye-bye-bye/SKILL.md) Writes `.handoff.md` when the session closes;
+  the next opening reads it.
 - [Transfer](../.agents/skills/bye-bye-bye/references/transfer.md) passes the active thread between paired repositories without closing the session.
   It returns a copy-ready `.handoff.md` whose intent connects the evidence, open work, references and one `Next`.
 - [PushItToTheLimit](../.agents/skills/push-it-to-the-limit/SKILL.md) Publishes when requested.
