@@ -37,7 +37,7 @@ export function renderStatusOutput(state, theme) {
       clientLines.push(`  ${padVisible(link.link, 22)} ${formatLinkStatus(link, theme)}${targetText}`);
     }
     if (client.hasMini && state.canon.kind === 'mini') {
-      clientLines.push(`  ${padVisible(`${id}:mini`, 22)} ${theme.ok('✔ cadencia-dove-mini')}`);
+      clientLines.push(`  ${padVisible(`${id}:mini`, 22)} ${theme.ok('✔ dove-voice-mini')}`);
     }
   }
 

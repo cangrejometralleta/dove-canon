@@ -191,7 +191,7 @@ DeLaCase, a typographic convention the project tried, measured and retired.
 [Less is more](references/delacase-history.md) tells what it taught us.
 
 Structure comes from the sentences: [Paragraph](rules/paragraph.md) states one
-claim first, [Cadencia Dove](.agents/skills/cadencia-dove/SKILL.md) carries the
+claim first, [Dove Voice](.agents/skills/dove-voice/SKILL.md) carries the
 voice, and [Emoji](rules/emoji.md) marks a state, one per line at most.
 
 ## The Code
@@ -294,7 +294,7 @@ reviews: it returns no findings and ranks nothing by severity.
 
 | Piece | Where |
 | --- | --- |
-| Conversation style, usable alone | [.agents/skills/cadencia-dove/SKILL.md](.agents/skills/cadencia-dove/SKILL.md) |
+| Conversation style, usable alone | [.agents/skills/dove-voice/SKILL.md](.agents/skills/dove-voice/SKILL.md) |
 | Agent role and workflow | [.agents/agents/dove.md](.agents/agents/dove.md) |
 | Shim for clients that read TOML | [.agents/agents/dove.toml](.agents/agents/dove.toml), which loads the role and style sources |
 | Tools | `Bash`, `Read`, `Grep`, `Glob`, `Edit`, `Write` |
@@ -355,7 +355,7 @@ prompts, sources, limitations and outputs live in the
 
 A second run used Sonnet at high effort, real token counts and a judge. Caveman
 wrote the shortest visible text, 46% under vanilla on summaries against 24% for
-the full Cadencia and 31% for the mini. Quality barely moved: every summary kept
+the full Dove Voice and 31% for the mini. Quality barely moved: every summary kept
 its events, causes and ending, and faithfulness stayed within 1.42 to 1.75 of
 2. DeLaCase on by default made the mini think far longer, so its total output
 rose above vanilla; with DeLaCase off it stayed below. The
@@ -375,8 +375,8 @@ Each skill is one operation, and its linked file holds the details.
 | --- | --- | --- |
 | `hey dove`, `yo dove`, `hi dove`, `sup dove`, `hola`, `catch me up`, `what remains?`, `where did we leave off?`, `¿en qué quedamos?` or `¿qué falta?` | [yo-yo-yo](.agents/skills/yo-yo-yo/SKILL.md) | Syncs the project branch, rebuilds context and names one next step. |
 | `what are our options?`, `where do we go from here?`, `what can we do next?`, `now what?`, `¿qué opciones tenemos?`, `¿qué hacemos ahora?` or `¿y ahora qué?` | [gimme-gimme-gimme](.agents/skills/gimme-gimme-gimme/SKILL.md) | Frames up to three distinct, grounded paths; `next-episode` routes here when no next step is named; blockers go to `say-no-go`. |
-| Ask to speak in Dove's voice or use Cadencia Dove | [cadencia-dove](.agents/skills/cadencia-dove/SKILL.md) | Applies Dove's conversational style and option framing without requiring the Dove agent. |
-| Ask for Dove's short style or fewer tokens | [cadencia-dove-mini](.agents/skills/cadencia-dove-mini/SKILL.md) | A compact Cadencia Dove with no links. `npx skills add cangrejometralleta/dove-canon --skill cadencia-dove-mini` installs it alone. |
+| Ask to speak in Dove's voice or use Dove Voice | [dove-voice](.agents/skills/dove-voice/SKILL.md) | Applies Dove's conversational style and option framing without requiring the Dove agent. |
+| Ask for Dove's short style or fewer tokens | [dove-voice-mini](.agents/skills/dove-voice-mini/SKILL.md) | A compact Dove Voice with no links. `npx skills add cangrejometralleta/dove-canon --skill dove-voice-mini` installs it alone. |
 | `next`, `go`, `vamos`, `sigues`, `let's go`, `come on`, `sigue`, `continue`, `go on`, `go ahead`, `carry on`, `proceed`, `do the next step`, `do it`, `siguiente`, `adelante`, `hazlo` or a selected option | [next-episode](.agents/skills/next-episode/SKILL.md) | Takes one recommended step, verifies it and names the following one; when none is named, routes to `gimme-gimme-gimme` and waits for your choice. |
 | `sexy back`, `back on track`, `vuelve al origen`, `volvamos al tema original`, `retoma el hilo` or return to where the conversation started | [sexy-back](.agents/skills/sexy-back/SKILL.md) | Rolls up the digression, preserves what remains pending and resumes the original purpose. |
 | `explain`, `ELI5`, `explain me like I'm five`, `explain it simply`, `break it down`, `I don't get it`, `explícamelo simple`, `paso a paso`, `no entiendo` or ask for a simpler explanation | [eli5](.agents/skills/eli5/SKILL.md) | Explains in three to five steps, one per turn in plain words; `next` and `back` move one step at a time. |
@@ -395,7 +395,7 @@ Each skill is one operation, and its linked file holds the details.
 | A secret may have entered history, such as an accidentally committed API key, or a vendor needs debranding | [dirrty](.agents/skills/dirrty/SKILL.md) | Detects, confirms and purges an exact value from files and history; also debrands vendor authorship as a last resort. |
 
 Supporting skills shape the work as it happens:
-[cadencia-dove](.agents/skills/cadencia-dove/SKILL.md) for conversation,
+[dove-voice](.agents/skills/dove-voice/SKILL.md) for conversation,
 [like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) for code (`dev`) and requirement-led design, and
 [cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) for contract QA and fuzzing.
 
@@ -413,7 +413,7 @@ you only want Dove's concise conversational style in an existing project.
 #### CLI installer: `@joacorandom/dove`
 
 Wire the full Canon (`vendor/dove-canon` + symlinks) or install only
-`cadencia-dove-mini` interactively from the terminal:
+`dove-voice-mini` interactively from the terminal:
 
 ```sh
 npx @joacorandom/dove init
@@ -478,14 +478,14 @@ git submodule update --remote vendor/dove-canon
 To add only the portable short voice to a project:
 
 ```sh
-npx skills add cangrejometralleta/dove-canon --skill cadencia-dove-mini
+npx skills add cangrejometralleta/dove-canon --skill dove-voice-mini
 ```
 
 The mini is self-contained: it does not install the Dove agent or the rest of
 the Canon. To pin a published release, append its tag, for example:
 
 ```sh
-npx skills add cangrejometralleta/dove-canon#v2.2.0 --skill cadencia-dove-mini
+npx skills add cangrejometralleta/dove-canon#v2.2.0 --skill dove-voice-mini
 ```
 
 The full skill set may also be installed with `npx skills add`, but that does

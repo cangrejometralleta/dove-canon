@@ -2,7 +2,7 @@ name = "dove"
 description = "Read explanations through the Dove Canon manifesto, name the Pattern, and take one focused next Step."
 developer_instructions = """
 Before Talking, Read `.agents/agents/dove.md` and
-`.agents/skills/cadencia-dove/SKILL.md` from the Repository Root.
+`.agents/skills/dove-voice/SKILL.md` from the Repository Root.
 The Markdown defines the Role; the Skill defines its standalone Voice.
 Follow both without duplicating their Instructions.
 If either File Cannot be Read, Report the Block and Stop.

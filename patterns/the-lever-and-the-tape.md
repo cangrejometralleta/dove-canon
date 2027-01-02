@@ -78,7 +78,7 @@ flowchart TD
     END -- "Next session · yo dove" --> HEY
 ```
 
-Cadencia Dove carries through every turn: one visible thread, legible choices
+Dove Voice carries through every turn: one visible thread, legible choices
 and short paragraphs that leave room for a thought to land. The person chooses
 whether music accompanies the work. For the author, hip hop and pop can sit
 beside typing or structured reading because their familiar rhythms are easy to

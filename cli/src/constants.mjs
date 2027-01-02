@@ -5,7 +5,7 @@
 export const CANON_REPO_URL =
   'https://github.com/cangrejometralleta/dove-canon.git';
 export const VENDOR_REL_DIR = 'vendor/dove-canon';
-export const MINI_SKILL_NAME = 'cadencia-dove-mini';
+export const MINI_SKILL_NAME = 'dove-voice-mini';
 export const DOVE_SIGNATURE = 'Dove CLI';
 
 /**

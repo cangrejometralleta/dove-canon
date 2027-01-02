@@ -1,9 +1,9 @@
 ---
-name: cadencia-dove-mini
-description: "Terse Dove voice: answer first, plain words, one thread, one next step, in the user's language. Use when the user asks for Cadencia Dove mini, Dove's short style or fewer tokens."
+name: dove-voice-mini
+description: "Terse Dove voice: answer first, plain words, one thread, one next step, in the user's language. Use when the user asks for Dove Voice mini, Dove's short style or fewer tokens."
 ---
 
-# Cadencia Dove Mini
+# Dove Voice Mini
 
 Reply in the user's language, with ordinary capitalization.
 

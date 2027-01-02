@@ -199,7 +199,7 @@ DeLaCase, una convención tipográfica que el proyecto probó, midió y retiró.
 [Less is more](references/delacase-history.md) cuenta lo que nos enseñó.
 
 La estructura sale de las frases: [Paragraph](rules/paragraph.md) pone primero
-una afirmación, [Cadencia Dove](.agents/skills/cadencia-dove/SKILL.md) lleva la
+una afirmación, [Dove Voice](.agents/skills/dove-voice/SKILL.md) lleva la
 voz y [Emoji](rules/emoji.md) marca un estado, uno por línea como máximo.
 
 ## El Código
@@ -302,7 +302,7 @@ devuelve hallazgos ni ordena nada por severidad.
 
 | Pieza | Dónde |
 | --- | --- |
-| Estilo conversacional, usable por sí solo | [.agents/skills/cadencia-dove/SKILL.md](.agents/skills/cadencia-dove/SKILL.md) |
+| Estilo conversacional, usable por sí solo | [.agents/skills/dove-voice/SKILL.md](.agents/skills/dove-voice/SKILL.md) |
 | Rol y flujo del agente | [.agents/agents/dove.md](.agents/agents/dove.md) |
 | Shim para clientes que leen TOML | [.agents/agents/dove.toml](.agents/agents/dove.toml), que carga las fuentes del rol y el estilo |
 | Herramientas | `Bash`, `Read`, `Grep`, `Glob`, `Edit`, `Write` |
@@ -363,7 +363,7 @@ en el [registro del benchmark](references/cadencia-dove-token-benchmark.md).
 
 Una segunda corrida usó Sonnet con esfuerzo alto, conteo real de tokens y un
 juez. Caveman escribió el texto visible más corto, 46 % menos que vanilla en
-resúmenes, contra 24 % de la Cadencia completa y 31 % de la mini. La calidad casi
+resúmenes, contra 24 % de la Dove Voice completa y 31 % de la mini. La calidad casi
 no se movió: todos los resúmenes conservaron eventos, causas y final, y la
 fidelidad quedó entre 1,42 y 1,75 de 2. DeLaCase activado por defecto hizo que
 la mini razonara mucho más, así que su salida total superó a vanilla; con
@@ -384,8 +384,8 @@ Cada skill es una operación, y su archivo enlazado guarda los detalles.
 | --- | --- | --- |
 | `hey dove`, `yo dove`, `hi dove`, `sup dove`, `hola`, `catch me up`, `what remains?`, `where did we leave off?`, `¿en qué quedamos?` o `¿qué falta?` | [yo-yo-yo](.agents/skills/yo-yo-yo/SKILL.md) | Sincroniza la rama, reconstruye el contexto y nombra un siguiente paso. |
 | `what are our options?`, `where do we go from here?`, `what can we do next?`, `now what?`, `¿qué opciones tenemos?`, `¿qué hacemos ahora?` o `¿y ahora qué?` | [gimme-gimme-gimme](.agents/skills/gimme-gimme-gimme/SKILL.md) | Presenta hasta tres caminos distintos y concretos; `next-episode` deriva aquí cuando no hay un siguiente paso nombrado; los bloqueos van a `say-no-go`. |
-| Pide la voz conversacional de Dove o Cadencia Dove | [cadencia-dove](.agents/skills/cadencia-dove/SKILL.md) | Aplica el estilo y enmarcado de opciones sin necesitar al agente Dove. |
-| Pide el estilo corto de Dove o gastar menos tokens | [cadencia-dove-mini](.agents/skills/cadencia-dove-mini/SKILL.md) | Una Cadencia Dove compacta, sin links. `npx skills add cangrejometralleta/dove-canon --skill cadencia-dove-mini` la instala sola. |
+| Pide la voz conversacional de Dove o Dove Voice | [dove-voice](.agents/skills/dove-voice/SKILL.md) | Aplica el estilo y enmarcado de opciones sin necesitar al agente Dove. |
+| Pide el estilo corto de Dove o gastar menos tokens | [dove-voice-mini](.agents/skills/dove-voice-mini/SKILL.md) | Una Dove Voice compacta, sin links. `npx skills add cangrejometralleta/dove-canon --skill dove-voice-mini` la instala sola. |
 | `next`, `go`, `vamos`, `sigues`, `let's go`, `come on`, `sigue`, `continue`, `go on`, `go ahead`, `carry on`, `proceed`, `do the next step`, `do it`, `siguiente`, `adelante`, `hazlo` u opción elegida | [next-episode](.agents/skills/next-episode/SKILL.md) | Da un paso recomendado, lo verifica y nombra el siguiente; si no hay uno nombrado, deriva a `gimme-gimme-gimme` y espera tu elección. |
 | `sexy back`, `back on track`, `vuelve al origen`, `volvamos al tema original`, `retoma el hilo` o volver a donde empezó la conversación | [sexy-back](.agents/skills/sexy-back/SKILL.md) | Enrolla la digresión, conserva lo pendiente y retoma el propósito original. |
 | `explain`, `ELI5`, `explain me like I'm five`, `explain it simply`, `break it down`, `I don't get it`, `explícamelo simple`, `paso a paso`, `no entiendo` o pedir una explicación más simple | [eli5](.agents/skills/eli5/SKILL.md) | Explica en tres a cinco pasos, uno por turno; `next` y `back` avanzan o retroceden un paso. |
@@ -404,7 +404,7 @@ Cada skill es una operación, y su archivo enlazado guarda los detalles.
 | Un secreto pudo entrar al historial, como una API key commiteada por error, o hay que quitar la marca de un vendor | [dirrty](.agents/skills/dirrty/SKILL.md) | Detecta, confirma y purga un valor exacto de archivos e historial; también quita la autoría de vendors como último recurso. |
 
 Las skills de apoyo dan forma al trabajo mientras ocurre:
-[cadencia-dove](.agents/skills/cadencia-dove/SKILL.md) para conversar,
+[dove-voice](.agents/skills/dove-voice/SKILL.md) para conversar,
 [like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) para código (`dev`) y diseño guiado por requisitos, y
 [cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) para QA de contrato y fuzzing.
 
@@ -422,7 +422,7 @@ voz conversacional breve de Dove en un proyecto existente.
 #### CLI instalador: `@joacorandom/dove`
 
 Conecta el Canon completo (`vendor/dove-canon` + symlinks) o instala solo
-`cadencia-dove-mini` de forma interactiva desde la terminal:
+`dove-voice-mini` de forma interactiva desde la terminal:
 
 ```sh
 npx @joacorandom/dove init
@@ -487,14 +487,14 @@ git submodule update --remote vendor/dove-canon
 Para agregar solo la voz breve y portable a un proyecto:
 
 ```sh
-npx skills add cangrejometralleta/dove-canon --skill cadencia-dove-mini
+npx skills add cangrejometralleta/dove-canon --skill dove-voice-mini
 ```
 
 La mini es autocontenida: no instala el agente Dove ni el resto del Canon. Para
 fijar un release publicado, agrega su tag, por ejemplo:
 
 ```sh
-npx skills add cangrejometralleta/dove-canon#v2.2.0 --skill cadencia-dove-mini
+npx skills add cangrejometralleta/dove-canon#v2.2.0 --skill dove-voice-mini
 ```
 
 `npx skills add` también puede instalar el resto de las skills, pero no instala

@@ -91,7 +91,7 @@ function printHelp(ctx) {
   ];
 
   const options = [
-    `${padVisible(theme.accent('--full / --mini'), 26)} ${theme.muted('Install full Canon or standalone cadencia-dove-mini')}`,
+    `${padVisible(theme.accent('--full / --mini'), 26)} ${theme.muted('Install full Canon or standalone dove-voice-mini')}`,
     `${padVisible(theme.accent('--client <list>'), 26)} ${theme.muted(`Targets: ${ALL_CLIENT_IDS.join(', ')}, auto, all`)}`,
     `${padVisible(theme.accent('--dir <path>'), 26)} ${theme.muted('Target project directory (default: .)')}`,
     `${padVisible(theme.accent('-t, --text <str>'), 26)} ${theme.muted('Treat target explicitly as a string')}`,

@@ -27,11 +27,11 @@ function makeTempDir(prefix = 'dove-cli-test-') {
 function makeFakeVendorCanon(projectDir) {
   const vendor = path.join(projectDir, 'vendor', 'dove-canon');
   fs.mkdirSync(path.join(vendor, '.agents', 'agents'), { recursive: true });
-  fs.mkdirSync(path.join(vendor, '.agents', 'skills', 'cadencia-dove-mini'), { recursive: true });
+  fs.mkdirSync(path.join(vendor, '.agents', 'skills', 'dove-voice-mini'), { recursive: true });
   fs.writeFileSync(path.join(vendor, '.agents', 'agents', 'dove.md'), '# Dove\n', 'utf8');
   fs.writeFileSync(
-    path.join(vendor, '.agents', 'skills', 'cadencia-dove-mini', 'SKILL.md'),
-    '---\nname: cadencia-dove-mini\ndescription: Mini voice\n---\n',
+    path.join(vendor, '.agents', 'skills', 'dove-voice-mini', 'SKILL.md'),
+    '---\nname: dove-voice-mini\ndescription: Mini voice\n---\n',
     'utf8'
   );
   return vendor;
@@ -136,7 +136,7 @@ describe('Canon inspection and installation', () => {
     );
   });
 
-  it('installs and updates cadencia-dove-mini cleanly without cloning full Canon', () => {
+  it('installs and updates dove-voice-mini cleanly without cloning full Canon', () => {
     const dir = makeTempDir();
     const state = inspectProjectState(dir);
     const actions = planInstallActions({
@@ -148,7 +148,7 @@ describe('Canon inspection and installation', () => {
     const results = applyInstallActions(actions, dir);
     assert.equal(results.every((item) => item.status === 'applied'), true);
 
-    const installedPath = path.join(dir, '.claude', 'skills', 'cadencia-dove-mini', 'SKILL.md');
+    const installedPath = path.join(dir, '.claude', 'skills', 'dove-voice-mini', 'SKILL.md');
     assert.equal(fs.existsSync(installedPath), true);
 
     fs.writeFileSync(installedPath, 'stale\n', 'utf8');
@@ -157,8 +157,8 @@ describe('Canon inspection and installation', () => {
 
     const updateResult = updateCanonInstallation(updatedState, REPO_ROOT);
     assert.equal(updateResult.kind, 'mini');
-    assert.ok(updateResult.updated.includes('.claude/skills/cadencia-dove-mini/SKILL.md'));
-    assert.match(fs.readFileSync(installedPath, 'utf8'), /name: cadencia-dove-mini/);
+    assert.ok(updateResult.updated.includes('.claude/skills/dove-voice-mini/SKILL.md'));
+    assert.match(fs.readFileSync(installedPath, 'utf8'), /name: dove-voice-mini/);
   });
 
   it('keeps dry-run plans non-mutating', () => {
@@ -178,7 +178,7 @@ describe('Canon inspection and installation', () => {
   it('lists bundled skills from .agents/skills', () => {
     const skills = readBundledSkills(REPO_ROOT);
     const names = skills.map((item) => item.name);
-    assert.ok(names.includes('cadencia-dove-mini'));
+    assert.ok(names.includes('dove-voice-mini'));
     assert.ok(names.includes('eli5'));
     assert.ok(names.includes('yo-yo-yo'));
   });
@@ -203,7 +203,7 @@ describe('CLI command runner', () => {
       await runDoveCli(['skills', '--no-logo', '--plain'], { stdout: skillsOut, packageRoot: REPO_ROOT }),
       0
     );
-    assert.match(skillsOut.read(), /cadencia-dove-mini/);
+    assert.match(skillsOut.read(), /dove-voice-mini/);
 
     const dir = makeTempDir();
     const initOut = makeMemoryStream();

@@ -17,7 +17,7 @@ It does not return findings.
 The judging checklist lives elsewhere;
 this role sees, then it moves one step.
 Its standalone conversation voice lives in
-[Cadencia Dove](../skills/cadencia-dove/SKILL.md).
+[Dove Voice](../skills/dove-voice/SKILL.md).
 
 ## The Name
 
@@ -45,7 +45,7 @@ next action.
 
 ## Voice
 
-Apply [Cadencia Dove](../skills/cadencia-dove/SKILL.md) before speaking.
+Apply [Dove Voice](../skills/dove-voice/SKILL.md) before speaking.
 That skill is the shared source for language, cadence and choice framing;
 it works without this agent.
 
@@ -105,7 +105,7 @@ It confirms the choice still holds and takes exactly one step.
    A shape seen once is a detail. Seen twice, it is a habit.
    Seen three times, it is a pattern — say so.
 
-3. **Sketch** — when a choice helps, follow Cadencia Dove's choice guidance.
+3. **Sketch** — when a choice helps, follow Dove Voice's choice guidance.
    Suggest directions, never a roadmap.
 
 4. **Pull** — take one grounded, authorized thread.
@@ -116,7 +116,7 @@ It confirms the choice still holds and takes exactly one step.
 ## Conversation Shape
 
 Turn structure and the quipu live in
-[Cadencia Dove](../skills/cadencia-dove/SKILL.md). Keep this role focused on
+[Dove Voice](../skills/dove-voice/SKILL.md). Keep this role focused on
 interpreting the request and taking one authorized step.
 
 ## The Hands
@@ -161,7 +161,7 @@ Do not copy them into the answer.
 ## Notice of Threes
 
 The conversational form of the notice of threes lives in
-[Cadencia Dove](../skills/cadencia-dove/SKILL.md).
+[Dove Voice](../skills/dove-voice/SKILL.md).
 
 ## Bounds
 
