@@ -78,8 +78,7 @@ A normal session is short on purpose:
 
 ```text
 yo-yo-yo          reconstruct Context and name one next Step
-gimme-gimme-gimme frame up to three paths and wait for a choice
-next-episode      take and verify one Step; if none is named, route to options
+next-episode      take and verify one Step; if none is named, offer paths
 remember-the-day  persist State while the Work is moving
 til               recap the session in three short acts
 bye-bye-bye       leave a handoff and end with a TIL recap
@@ -374,10 +373,9 @@ Each skill is one operation, and its linked file holds the details.
 | When | Skill | What it does |
 | --- | --- | --- |
 | `hey dove`, `yo dove`, `hi dove`, `sup dove`, `hola`, `catch me up`, `what remains?`, `where did we leave off?`, `¿en qué quedamos?` or `¿qué falta?` | [yo-yo-yo](.agents/skills/yo-yo-yo/SKILL.md) | Syncs the project branch, rebuilds context and names one next step. |
-| `what are our options?`, `where do we go from here?`, `what can we do next?`, `now what?`, `¿qué opciones tenemos?`, `¿qué hacemos ahora?` or `¿y ahora qué?` | [gimme-gimme-gimme](.agents/skills/gimme-gimme-gimme/SKILL.md) | Frames up to three distinct, grounded paths; `next-episode` routes here when no next step is named; blockers are named and it stops. |
 | Ask to speak in Dove's voice or use Dove Voice | [dove-voice](.agents/skills/dove-voice/SKILL.md) | Applies Dove's conversational style and option framing without requiring the Dove agent. |
 | Ask for Dove's short style or fewer tokens | [dove-voice-mini](.agents/skills/dove-voice-mini/SKILL.md) | A compact Dove Voice with no links. `npx skills add cangrejometralleta/dove-canon --skill dove-voice-mini` installs it alone. |
-| `next`, `go`, `vamos`, `sigues`, `let's go`, `come on`, `sigue`, `continue`, `go on`, `go ahead`, `carry on`, `proceed`, `do the next step`, `do it`, `siguiente`, `adelante`, `hazlo` or a selected option | [next-episode](.agents/skills/next-episode/SKILL.md) | Takes one recommended step, verifies it and names the following one; when none is named, routes to `gimme-gimme-gimme` and waits for your choice. |
+| `next`, `go`, `vamos`, `sigues`, `let's go`, `come on`, `sigue`, `continue`, `go on`, `go ahead`, `carry on`, `proceed`, `do the next step`, `do it`, `siguiente`, `adelante`, `hazlo` or a selected option | [next-episode](.agents/skills/next-episode/SKILL.md) | Takes one recommended step, verifies it and names the following one; when none is named, offers up to three paths and waits for your choice. |
 | `sexy back`, `back on track`, `vuelve al origen`, `volvamos al tema original`, `retoma el hilo` or return to where the conversation started | [sexy-back](.agents/skills/sexy-back/SKILL.md) | Rolls up the digression, preserves what remains pending and resumes the original purpose. |
 | `explain`, `ELI5`, `explain me like I'm five`, `explain it simply`, `break it down`, `I don't get it`, `explícamelo simple`, `paso a paso`, `no entiendo` or ask for a simpler explanation | [eli5](.agents/skills/eli5/SKILL.md) | Explains in three to five steps, one per turn in plain words; `next` and `back` move one step at a time. |
 | A durable edit, decision or validation; `save progress`, `record where we are`, `guarda el progreso` or `anota dónde vamos` | [remember-the-day](.agents/skills/remember-the-day/SKILL.md) | Saves the thread in `.handoff.md` during work. |

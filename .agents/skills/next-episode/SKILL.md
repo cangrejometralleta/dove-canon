@@ -20,7 +20,7 @@ The shape lives in [The Lever and the Tape](../../../patterns/the-lever-and-the-
 ```mermaid
 flowchart TD
     START["next · go · vamos · sigues · let's go · come on<br/>sigue · continue · go on · 1/2/3"] --> FIND{"Recommendation Found?"}
-    FIND -- No --> OPTIONS["Defer to GimmeGimmeGimme · Frame grounded paths · Wait"]
+    FIND -- No --> OPTIONS["Offer up to three grounded paths · Wait"]
     FIND -- Yes --> HOLDS{"Still Holds?"}
     HOLDS -- No --> RENAME["Name what Changed · Restate one Step"]
     HOLDS -- Yes --> REPEAT{"Same outcome-level Step<br/>in 3 consecutive invocations?"}
@@ -71,9 +71,9 @@ The thread wins over the handoff when both speak.
 `Now` names the current scope. `Later` preserves context.
 Neither is a recommendation.
 When no source names a step, do not invent one.
-Defer to [GimmeGimmeGimme](../gimme-gimme-gimme/SKILL.md) to frame grounded
-ways forward from the current intent and evidence, then wait for the user's
-choice. If the current position is unclear, gimme asks one focused question.
+Offer up to three numbered paths, each distinct and grounded in the current
+intent and evidence, then wait for the user's choice.
+If the current position is unclear, ask one focused question instead.
 Do not send the user back to YoYoYo just because no next step was named.
 
 ## Confirm it Holds
@@ -149,7 +149,7 @@ When nothing holds:
 
 ```text
 ⚠️ No standing Recommendation found.
-Defer to GimmeGimmeGimme to frame grounded options and wait for the user's choice.
+Offer up to three grounded paths and wait for the user's choice.
 ```
 
 ## Bounds

@@ -7,7 +7,6 @@
 ```mermaid
 flowchart TD
     HEY["yo-yo-yo<br/>Open · Read the Tape"]
-    OPTIONS["gimme-gimme-gimme<br/>Frame up to three paths · Wait for choice"]
     NEXT["next-episode<br/>Advance · Move one Cell"]
     BYE["bye-bye-bye<br/>Close · Write the Tape"]
     TIL["til<br/>Recap since the latest TIL or YoYoYo"]
@@ -35,9 +34,7 @@ flowchart TD
     PUSH_STOP["Report the exact blocker<br/>and stop"]
 
     HEY -- "Name one next Step" --> WAIT
-    WAIT -- "Ask for paths from the current state" --> OPTIONS
-    OPTIONS -- "Numbered choice" --> NEXT
-    OPTIONS -- "No choice yet · Wait" --> WAIT
+    NEXT -- "No step named · Offer up to three paths" --> WAIT
     WAIT -- "next · go · vamos · sigues · let's go · come on · selected Option" --> NEXT
     NEXT -- "Durable edit, decision or Validation" --> CHECKPOINT
     CHECKPOINT -- "Write .handoff.md" --> WAIT
@@ -63,7 +60,6 @@ flowchart TD
     BACK -- "No durable change" --> WAIT
     WAIT -- "Ask about blockers or repeated reasoning" --> UNBLOCK
     NEXT -- "Before an unchanged retry" --> UNBLOCK
-    OPTIONS -- "Progress blocked" --> UNBLOCK
     UNBLOCK -- "Diagnosis changes the next step" --> CHECKPOINT
     UNBLOCK -- "Conversation only · Blocked or stopped" --> WAIT
     WAIT -- "Request commit and Push" --> COMMIT
@@ -94,10 +90,10 @@ condition for entering the flow.
 - Opening, advancing and closing form a ring across sessions.
   The next request chooses the transition.
   A halt after one step leaves the session open.
-- [GimmeGimmeGimme](../.agents/skills/gimme-gimme-gimme/SKILL.md) frames up to three
-  distinct, grounded paths at a decision point. If progress is blocked, it
-  names the blocker and stops. The selected path returns to
-  `next-episode`; showing options takes no step by itself.
+- At a decision point, offer up to three distinct, grounded paths and wait.
+  The selected path returns to `next-episode`;
+  showing options takes no step by itself.
+  When progress is blocked, name what is missing and stop.
 - [RememberTheDay](../.agents/skills/remember-the-day/SKILL.md) Saves a durable change during work.
   [ByeByeBye](../.agents/skills/bye-bye-bye/SKILL.md) Expands that state when the session closes.
   Both write `.handoff.md`; the next opening reads it.

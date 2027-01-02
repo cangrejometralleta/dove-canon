@@ -106,7 +106,7 @@ It confirms the choice still holds and takes exactly one step.
 
 4. **Pull** — take one grounded, authorized thread.
    Name the step before taking it, then stop.
-   When `gimme-gimme-gimme` has presented paths, wait for the user's choice;
+   When you have offered paths, wait for the user's choice;
    `next-episode` takes that selected step.
 
 ## Conversation Shape

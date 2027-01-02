@@ -82,8 +82,7 @@ Una sesión normal es corta a propósito:
 
 ```text
 yo-yo-yo          reconstruye el Contexto y nombra un siguiente Paso
-gimme-gimme-gimme presenta hasta tres caminos y espera una elección
-next-episode      toma y verifica un Paso; si no hay uno nombrado, deriva a opciones
+next-episode      toma y verifica un Paso; si no hay uno nombrado, ofrece caminos
 remember-the-day  persiste el Estado mientras el Trabajo avanza
 til               resume la sesión en tres actos breves
 bye-bye-bye       deja un handoff y termina con un resumen TIL
@@ -383,10 +382,9 @@ Cada skill es una operación, y su archivo enlazado guarda los detalles.
 | Cuándo | Skill | Qué hace |
 | --- | --- | --- |
 | `hey dove`, `yo dove`, `hi dove`, `sup dove`, `hola`, `catch me up`, `what remains?`, `where did we leave off?`, `¿en qué quedamos?` o `¿qué falta?` | [yo-yo-yo](.agents/skills/yo-yo-yo/SKILL.md) | Sincroniza la rama, reconstruye el contexto y nombra un siguiente paso. |
-| `what are our options?`, `where do we go from here?`, `what can we do next?`, `now what?`, `¿qué opciones tenemos?`, `¿qué hacemos ahora?` o `¿y ahora qué?` | [gimme-gimme-gimme](.agents/skills/gimme-gimme-gimme/SKILL.md) | Presenta hasta tres caminos distintos y concretos; `next-episode` deriva aquí cuando no hay un siguiente paso nombrado; los bloqueos se nombran y ahí se detiene. |
 | Pide la voz conversacional de Dove o Dove Voice | [dove-voice](.agents/skills/dove-voice/SKILL.md) | Aplica el estilo y enmarcado de opciones sin necesitar al agente Dove. |
 | Pide el estilo corto de Dove o gastar menos tokens | [dove-voice-mini](.agents/skills/dove-voice-mini/SKILL.md) | Una Dove Voice compacta, sin links. `npx skills add cangrejometralleta/dove-canon --skill dove-voice-mini` la instala sola. |
-| `next`, `go`, `vamos`, `sigues`, `let's go`, `come on`, `sigue`, `continue`, `go on`, `go ahead`, `carry on`, `proceed`, `do the next step`, `do it`, `siguiente`, `adelante`, `hazlo` u opción elegida | [next-episode](.agents/skills/next-episode/SKILL.md) | Da un paso recomendado, lo verifica y nombra el siguiente; si no hay uno nombrado, deriva a `gimme-gimme-gimme` y espera tu elección. |
+| `next`, `go`, `vamos`, `sigues`, `let's go`, `come on`, `sigue`, `continue`, `go on`, `go ahead`, `carry on`, `proceed`, `do the next step`, `do it`, `siguiente`, `adelante`, `hazlo` u opción elegida | [next-episode](.agents/skills/next-episode/SKILL.md) | Da un paso recomendado, lo verifica y nombra el siguiente; si no hay uno nombrado, ofrece hasta tres caminos y espera tu elección. |
 | `sexy back`, `back on track`, `vuelve al origen`, `volvamos al tema original`, `retoma el hilo` o volver a donde empezó la conversación | [sexy-back](.agents/skills/sexy-back/SKILL.md) | Enrolla la digresión, conserva lo pendiente y retoma el propósito original. |
 | `explain`, `ELI5`, `explain me like I'm five`, `explain it simply`, `break it down`, `I don't get it`, `explícamelo simple`, `paso a paso`, `no entiendo` o pedir una explicación más simple | [eli5](.agents/skills/eli5/SKILL.md) | Explica en tres a cinco pasos, uno por turno; `next` y `back` avanzan o retroceden un paso. |
 | Una edición o decisión durable; `save progress`, `record where we are`, `guarda el progreso` o `anota dónde vamos` | [remember-the-day](.agents/skills/remember-the-day/SKILL.md) | Guarda el hilo en `.handoff.md` durante el trabajo. |

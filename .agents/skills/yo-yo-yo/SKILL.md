@@ -165,9 +165,8 @@ Do not edit, stage, commit or start a second part during this opening.
 When the state is `Together`, name one next step.
 When it is `Unclear`, name one focused check that can decide.
 
-When the user must choose, invoke
-[GimmeGimmeGimme](../gimme-gimme-gimme/SKILL.md) to present up to three numbered
-options. Do not name a `Next` until the user answers.
+When the user must choose, present up to three numbered options.
+Do not name a `Next` until the user answers.
 The chosen number becomes the selected step for
 [NextEpisode](../next-episode/SKILL.md).
 
