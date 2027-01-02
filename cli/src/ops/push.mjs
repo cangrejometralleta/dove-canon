@@ -125,7 +125,7 @@ function detectPublishTarget(rootDir, branch) {
 }
 
 /**
- * Inspect local Git state, safety gates, feature groups, and publish target for push-it.
+ * Inspect local Git state, safety gates, feature groups, and publish target for push-it-to-the-limit.
  */
 export function inspectPushPlan(rootDir) {
   const resolved = path.resolve(rootDir);

@@ -150,7 +150,7 @@ describe('Greeting aliases', () => {
   });
 });
 
-describe('PushIt inspection and execution', () => {
+describe('PushItToTheLimit inspection and execution', () => {
   it('inspects repository push plan and runs dry-run without mutating Git', async () => {
     const plan = inspectPushPlan(REPO_ROOT);
     assert.equal(plan.isGitRepo, true);
@@ -165,7 +165,7 @@ describe('PushIt inspection and execution', () => {
       packageRoot: REPO_ROOT,
     });
     assert.equal(code, 0);
-    assert.match(out.read(), /PushIt/);
+    assert.match(out.read(), /PushItToTheLimit/);
   });
 
   it('refuses executePushPlan when credential warnings, attribution marks, or missing upstream exist', () => {

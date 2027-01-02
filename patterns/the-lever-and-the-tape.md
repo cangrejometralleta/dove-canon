@@ -28,7 +28,7 @@ flowchart TD
     PASTE["User copies it to destination root"]
     OPEN["yo-yo-yo reads the handoff<br/>Receiver owns active Next"]
     WAIT["Wait for the next Request"]
-    COMMIT["Push It<br/>Group · Validate · Commit"]
+    COMMIT["Push It to the Limit<br/>Group · Validate · Commit"]
     PUSH_CHECK{"Requested or configured destination<br/>and Git permits push?"}
     PUSH["Push to that destination<br/>without asking again"]
     PUSHED["Report the pushed branch<br/>as a warning"]
@@ -103,7 +103,7 @@ condition for entering the flow.
   Both write `.handoff.md`; the next opening reads it.
 - [Transfer](../.agents/skills/bye-bye-bye/references/transfer.md) passes the active thread between paired repositories without closing the session.
   It returns a copy-ready `.handoff.md` whose intent connects the evidence, open work, references and one `Next`.
-- [PushIt](../.agents/skills/push-it/SKILL.md) Publishes when requested.
+- [PushItToTheLimit](../.agents/skills/push-it-to-the-limit/SKILL.md) Publishes when requested.
   Feature commits come first; one push follows successful validation and commits,
   then the project's own configured deploy.
   Publication does not close the session.

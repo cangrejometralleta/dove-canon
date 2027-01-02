@@ -129,4 +129,4 @@ Keep it to the shape and its decisions, never a review.
 - Never present a decision without its cost.
 - Never mutate or relax an active contract alone; hold the frozen cycle under
   [Cat and Mouse](../../../../rules/cat-and-mouse.md).
-- Never commit; [PushIt](../../push-it/SKILL.md) does that.
+- Never commit; [PushItToTheLimit](../../push-it-to-the-limit/SKILL.md) does that.

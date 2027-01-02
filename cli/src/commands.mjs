@@ -87,7 +87,7 @@ function printHelp(ctx) {
     `${padVisible(theme.ivory('dove stories [dir]'), 26)} ${theme.muted('Rank pending Stories from STORY.md (stories-mini)')}`,
     `${padVisible(theme.ivory('dove growth [dir]'), 26)} ${theme.muted('Assess Git change growth (2-become-1)')}`,
     `${padVisible(theme.ivory('dove yo [dir]'), 26)} ${theme.muted('Compare .handoff.md with live Git state (yo-yo-yo)')}`,
-    `${padVisible(theme.ivory('dove push [dir]'), 26)} ${theme.muted('Group, validate, commit, and push changes (push-it)')}`,
+    `${padVisible(theme.ivory('dove push [dir]'), 26)} ${theme.muted('Group, validate, commit, and push changes (push-it-to-the-limit)')}`,
   ];
 
   const options = [
@@ -273,7 +273,7 @@ async function promptPushMessages(ctx, plan) {
 async function runPushCommand(ctx, values, target) {
   const { theme, stdout } = ctx;
   const plan = inspectPushPlan(target);
-  printBanner(ctx, `PushIt: ${path.basename(target)}`);
+  printBanner(ctx, `PushItToTheLimit: ${path.basename(target)}`);
   stdout.write(`${renderPushPlanOutput(plan, theme)}\n`);
 
   if (!plan.isGitRepo) return 1;
@@ -311,7 +311,7 @@ async function runPushCommand(ctx, values, target) {
     spinner.succeed(`Pushed ${result.commits.length} commit(s) to ${result.upstream}`);
     const summary = result.commits.map((c) => `${theme.ok('✔')} ${theme.accent(c.sha)} ${theme.ivory(c.message)}`);
     summary.push(`${theme.muted('Publish:')} ${result.publish.detail}`);
-    stdout.write(`\n${renderBox(summary, theme, { title: theme.accent('PushIt Result') })}\n`);
+    stdout.write(`\n${renderBox(summary, theme, { title: theme.accent('PushItToTheLimit Result') })}\n`);
     return 0;
   } catch (err) {
     spinner.fail(err.message);
@@ -399,7 +399,7 @@ export async function runDoveCli(argv, io = {}) {
       stdout.write(`${renderHandoffOutput(runHandoffCheck(target), ctx.theme)}\n`);
       return 0;
     }
-    if (command === 'push' || command === 'push-it') {
+    if (command === 'push' || command === 'push-it-to-the-limit') {
       const target = path.resolve(baseDir, positionals[1] || '.');
       return await runPushCommand(ctx, values, target);
     }

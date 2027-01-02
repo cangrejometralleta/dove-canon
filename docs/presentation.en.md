@@ -259,7 +259,7 @@ flowchart TD
     AUTH -- Yes --> STEP["Take one authorized step"]
     AUTH -- "No · boundary unclear" --> ASK["Ask only for the missing authority or destination"]
     ASK --> WAIT
-    CURRENT -- "User requests PushIt" --> PUSH_CHECK{"Requested or configured destination<br/>and Git permits push?"}
+    CURRENT -- "User requests PushItToTheLimit" --> PUSH_CHECK{"Requested or configured destination<br/>and Git permits push?"}
     PUSH_CHECK -- Yes --> PUSH["Push without asking again"]
     PUSH --> REPORT["Report the branch and result as a warning"]
     PUSH_CHECK -- "Destination missing or Git rejects" --> STOP["Ask for missing destination or report rejection"]

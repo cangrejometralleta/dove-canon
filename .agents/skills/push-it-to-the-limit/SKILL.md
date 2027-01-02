@@ -1,11 +1,11 @@
 ---
-name: push-it
-description: Analyze local Git changes, explain the features they implement, separate them into coherent commits, commit each feature, push after every commit succeeds, then deploy or publish through the project's own configured mechanism. Use when the user asks to organize local changes into feature commits, split the work into separate commits, or commit and push the changes.
+name: push-it-to-the-limit
+description: Analyze local Git changes, explain the features they implement, separate them into coherent commits, commit each feature, push after every commit succeeds, then deploy or publish through the project's own configured mechanism. Use when the user asks to organize local changes into feature commits, split the work into separate commits, or commit and push the changes, or says ‘push it’.
 ---
 
-# PushIt
+# PushItToTheLimit
 
-The name recalls *Push It* by Salt-N-Pepa.
+The name recalls *Push It to the Limit* by Paul Engemann.
 A curator, not a commit message generator.
 It reads the local changes, finds the features inside them,
 explains the separation, then commits, pushes and publishes the work.

@@ -172,5 +172,5 @@ Next — commit the merge.
   and then name what the project loses by taking it early.
 - Never land two stories in one turn.
 - Never rewrite a human's rhythm to make it fit.
-- Never commit; [PushIt](../push-it/SKILL.md) does that.
+- Never commit; [PushItToTheLimit](../push-it-to-the-limit/SKILL.md) does that.
 - Never do another repository's work from here; name it and hand it over.

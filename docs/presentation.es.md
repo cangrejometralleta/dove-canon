@@ -259,7 +259,7 @@ flowchart TD
     AUTH -- Sí --> STEP["Tomar un paso autorizado"]
     AUTH -- "No · límite incierto" --> ASK["Pedir solo la autoridad o el destino que falta"]
     ASK --> WAIT
-    CURRENT -- "La persona pide PushIt" --> PUSH_CHECK{"¿Destino pedido o configurado<br/>y Git permite pushear?"}
+    CURRENT -- "La persona pide PushItToTheLimit" --> PUSH_CHECK{"¿Destino pedido o configurado<br/>y Git permite pushear?"}
     PUSH_CHECK -- Sí --> PUSH["Pushear sin volver a preguntar"]
     PUSH --> REPORT["Avisar la rama y el resultado como advertencia"]
     PUSH_CHECK -- "Falta destino o Git rechaza" --> STOP["Pedir el destino que falta o informar el rechazo"]

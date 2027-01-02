@@ -41,9 +41,9 @@ The workflow songs mark session operations — open, continue, commit and close 
 so they are easy to recall.
 [yo-yo-yo](../.agents/skills/yo-yo-yo/SKILL.md) Opens the session.
 [next-episode](../.agents/skills/next-episode/SKILL.md) Advances one step.
-[push-it](../.agents/skills/push-it/SKILL.md) Handles commits, the final push and the deploy.
+[push-it-to-the-limit](../.agents/skills/push-it-to-the-limit/SKILL.md) Handles commits, the final push and the deploy.
 [bye-bye-bye](../.agents/skills/bye-bye-bye/SKILL.md) Closes with a handoff.
-The name recalls *Push It* by Salt-N-Pepa: validate each group,
+The name recalls *Push It to the Limit* by Paul Engemann: validate each group,
 then send successful commits upstream.
 
 ```mermaid

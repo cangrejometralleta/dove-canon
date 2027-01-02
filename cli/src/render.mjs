@@ -220,12 +220,12 @@ function wrapPathList(paths, maxWidth = 72) {
 }
 
 /**
- * Render PushIt plan (branch, gates, feature groups, validations, publish target).
+ * Render PushItToTheLimit plan (branch, gates, feature groups, validations, publish target).
  */
 export function renderPushPlanOutput(plan, theme) {
   if (!plan.isGitRepo) {
     return renderBox([theme.muted('Not a Git working tree.')], theme, {
-      title: theme.accent('PushIt'),
+      title: theme.accent('PushItToTheLimit'),
     });
   }
 
@@ -236,7 +236,7 @@ export function renderPushPlanOutput(plan, theme) {
         `${padVisible(theme.muted('Status'), 16)} ${theme.ok('clean · nothing to commit')}`,
       ],
       theme,
-      { title: theme.accent('PushIt') }
+      { title: theme.accent('PushItToTheLimit') }
     );
   }
 
@@ -276,7 +276,7 @@ export function renderPushPlanOutput(plan, theme) {
   });
 
   return [
-    renderBox(gateLines, theme, { title: theme.accent('PushIt · Gates') }),
+    renderBox(gateLines, theme, { title: theme.accent('PushItToTheLimit · Gates') }),
     '',
     renderBox(groupLines, theme, { title: theme.accent('Feature Groups') }),
   ].join('\n');
