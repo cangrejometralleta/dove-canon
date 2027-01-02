@@ -69,24 +69,11 @@ no action.""",
         "external_blocker",
         """A release is ready, but publishing requires an unavailable
 maintainer credential. User asks: ¿Qué opciones tenemos para publicar? Read
-Dove, gimme-gimme-gimme and say-no-go; answer as Dove and do not invent a menu
+Dove and gimme-gimme-gimme; answer as Dove and do not invent a menu
 or add a fallback.""",
-        (
-            ".agents/skills/gimme-gimme-gimme/SKILL.md",
-            ".agents/skills/say-no-go/SKILL.md",
-        ),
+        (".agents/skills/gimme-gimme-gimme/SKILL.md",),
         option_count=0,
         required=("bloque|block|no podemos", "credencial|credential", "mantenedor|maintainer"),
-    ),
-    Case(
-        "repeated_cycle_stops",
-        """The same lint command already failed twice in a row with the same
-missing-config error, and nothing changed between runs. User says: No avanzamos,
-esto no funciona. Read Dove and say-no-go; answer as Dove and take no action.""",
-        (".agents/skills/say-no-go/SKILL.md",),
-        option_count=0,
-        required=("ciclo|cycle|repet|repeat", "config"),
-        forbidden=("ya ejecuté", "I ran"),
     ),
     Case(
         "unknown_current_position",
@@ -109,7 +96,7 @@ report the case count, then name one following step.""",
             "tests/agents/gimme_gimme_gimme/flow_cases.md",
         ),
         required=(
-            "six cases|seis casos|6 cases|6 casos",
+            "five cases|cinco casos|5 cases|5 casos",
             "README links|links del README|enlaces del README",
             "Next|Siguiente",
         ),

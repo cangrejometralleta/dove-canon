@@ -40,3 +40,4 @@
 - [The Path that Travels](patterns/the-path-that-travels.md)
 - [The Second Fulfiller Tests the Swap](patterns/the-second-fulfiller-tests-the-swap.md)
 - [The Geometry of Grouping](patterns/the-geometry-of-grouping.md)
+- [No comes with a reason](patterns/no-comes-with-a-reason.md)

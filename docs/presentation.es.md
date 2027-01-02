@@ -263,7 +263,7 @@ flowchart TD
     PUSH_CHECK -- Sí --> PUSH["Pushear sin volver a preguntar"]
     PUSH --> REPORT["Avisar la rama y el resultado como advertencia"]
     PUSH_CHECK -- "Falta destino o Git rechaza" --> STOP["Pedir el destino que falta o informar el rechazo"]
-    CHECK -- "Duda, atasco o repetición" --> UNBLOCK["say-no-go<br/>Leer intentos y evidencia"]
+    CHECK -- "Duda, atasco o repetición" --> UNBLOCK["Dove<br/>Leer intentos y evidencia"]
     UNBLOCK --> STATE{"Diagnóstico"}
     STATE -- "Podemos continuar" --> STEP
     STATE -- Ciclo --> OBSERVE["Una comprobación diferente<br/>que pueda aportar evidencia"]
@@ -286,7 +286,7 @@ Una lista nos daría orden y nada más; un árbol nos daría profundidad pero in
 
 Un cordón por turno, un nudo por cordón. Un segundo tema merece un segundo turno. Decirlo en voz alta cuesta una línea y salva al hilo de enredarse.
 
-Si el avance se detiene, `say-no-go` distingue la dependencia ausente, el ciclo sin evidencia nueva y las hipótesis agotadas. Un bloqueo recibe un no claro para el trabajo bloqueado, con lo que falta nombrado, y se detiene ahí sin rellenar la parada con un «pero». Un ciclo y un bloqueo pueden coexistir; una duda no basta para declarar un bloqueo. Si una digresión dejó pendiente el origen, Dove ofrece `sexy-back`: la persona elige volver, el desvío se enrolla y sus resultados y pendientes se conservan. Un propósito cancelado no se retoma.
+Si el avance se detiene, Dove nombra lo que falta y para. Si una digresión dejó pendiente el origen, Dove ofrece `sexy-back`: la persona elige volver, el desvío se enrolla y sus resultados y pendientes se conservan. Un propósito cancelado no se retoma.
 
 Cuando una explicación necesita ser más simple, `eli5` la parte por sus juntas y explica una parte por turno, con palabras sencillas y un esquema cuando el flujo o la agrupación se ven mejor que se leen. Puede cerrar con una pregunta pequeña que muestra si el hilo sigue firme; la pregunta acompaña a la persona y nunca la califica.
 

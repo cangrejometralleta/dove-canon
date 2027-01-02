@@ -1,6 +1,6 @@
 ---
 name: cat-and-mouse
-description: "Run opposing dev and qa verification against an explicit Spec or OpenAPI contract: black-box smoke checks, chained endpoint flows, seeded fuzzy testing, plain-language questions on ambiguities, and verified closure from outside."
+description: "Run opposing dev and qa verification against an explicit Spec or OpenAPI contract: black-box smoke checks, chained endpoint flows, seeded fuzzy testing, plain-language questions on ambiguities, and verified closure from outside. Use when the user says ‘let's play cat and mouse’ or ‘juguemos al gato y al ratón’, or asks for contract QA or fuzzing."
 ---
 
 # Cat and Mouse
@@ -14,6 +14,7 @@ The coding checklist lives in [Like to Move It](../like-to-move-it/SKILL.md).
 
 ## When it Runs
 
+- The user says `let's play cat and mouse` or `juguemos al gato y al ratón`.
 - The user asks to test an API or service against its spec (`qa`, `openapi.yaml`).
 - A requirement or contract enters a build cycle under opposing `dev` and `qa` roles.
 - The user asks for black-box smoke checks or fuzzy testing against live or local routes.

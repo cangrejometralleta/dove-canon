@@ -263,7 +263,7 @@ flowchart TD
     PUSH_CHECK -- Yes --> PUSH["Push without asking again"]
     PUSH --> REPORT["Report the branch and result as a warning"]
     PUSH_CHECK -- "Destination missing or Git rejects" --> STOP["Ask for missing destination or report rejection"]
-    CHECK -- "Uncertainty, friction or repetition" --> UNBLOCK["say-no-go<br/>Read attempts and evidence"]
+    CHECK -- "Uncertainty, friction or repetition" --> UNBLOCK["Dove<br/>Read attempts and evidence"]
     UNBLOCK --> STATE{"Diagnosis"}
     STATE -- "Can continue" --> STEP
     STATE -- Cycle --> OBSERVE["One different check<br/>that could provide evidence"]
@@ -286,7 +286,7 @@ A list would give us order and nothing else; a tree would give us depth but invi
 
 One cord per turn, one knot per cord. A second topic deserves a second turn. Saying so out loud costs one line and saves the thread from tangling.
 
-When progress stalls, `say-no-go` distinguishes a missing dependency, a cycle without new evidence and exhausted hypotheses. A block gets a plain no for the blocked work, with the missing input named, and stops there without padding the stop with a fallback. A cycle and a blocker may coexist; uncertainty alone does not establish a blocker. When a detour leaves the origin pending, Dove offers `sexy-back`: the person chooses to return, the detour is rolled up and its results and pending work are preserved. A cancelled purpose is not resumed.
+When progress stalls, Dove names what is missing and stops. When a detour leaves the origin pending, Dove offers `sexy-back`: the person chooses to return, the detour is rolled up and its results and pending work are preserved. A cancelled purpose is not resumed.
 
 When an explanation needs to be simpler, `eli5` breaks it at its joints and explains one part per turn, in plain words, with a schema when flow or grouping is easier seen than read. It may close with one small question that shows whether the thread still holds; the question follows the person and never grades them.
 

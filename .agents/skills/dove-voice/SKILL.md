@@ -55,7 +55,7 @@ installed. It frames up to three distinct paths and waits for the user's
 choice. Without it, frame them yourself: up to three, each distinct, then wait.
 
 When progress is blocked, say so and name what is missing instead of padding
-the menu; the `say-no-go` skill does this when installed. After the user
+the menu. After the user
 selects a path or asks to continue a named step, take that one step; the
 `next-episode` skill does this when installed.
 

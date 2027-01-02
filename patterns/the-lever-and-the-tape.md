@@ -15,7 +15,7 @@ flowchart TD
     END["Session ends"]
 
     BACK["sexy-back<br/>Roll up the detour · Return to the origin"]
-    UNBLOCK["say-no-go<br/>Say no · Name the block or cycle · Stop"]
+    UNBLOCK["Blocked<br/>Say no · Name the block or cycle · Stop"]
     CHECKPOINT["remember-the-day<br/>Save the current Thread"]
     TRANSFER["bye-bye-bye<br/>Pass the Thread to a paired repository"]
     PAYLOAD["Build a small context graph"]
@@ -96,7 +96,7 @@ condition for entering the flow.
   A halt after one step leaves the session open.
 - [GimmeGimmeGimme](../.agents/skills/gimme-gimme-gimme/SKILL.md) frames up to three
   distinct, grounded paths at a decision point. If progress is blocked, it
-  routes the diagnosis to `say-no-go`. The selected path returns to
+  names the blocker and stops. The selected path returns to
   `next-episode`; showing options takes no step by itself.
 - [RememberTheDay](../.agents/skills/remember-the-day/SKILL.md) Saves a durable change during work.
   [ByeByeBye](../.agents/skills/bye-bye-bye/SKILL.md) Expands that state when the session closes.
@@ -117,7 +117,3 @@ condition for entering the flow.
 
 - [SexyBack](../.agents/skills/sexy-back/SKILL.md) Returns to the original purpose when requested.
   The detour keeps its results and pending work.
-- [SayNoGo](../.agents/skills/say-no-go/SKILL.md) Stops blocked work or repeated cycles and names what is missing.
-  It says no plainly and stops without adding a fallback or topic switch.
-  A blocker needs a dependency; a cycle needs new evidence.
-  Exhausted hypotheses need another observation.

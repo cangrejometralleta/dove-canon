@@ -82,12 +82,8 @@ When the user says `explain me like I'm five`, `ELI5`,
 invoke [eli5](../skills/eli5/SKILL.md).
 Mentioning or discussing the skill does not invoke it.
 
-When the user asks whether we are blocked, caught in a reasoning cycle,
-or need something else to continue, invoke
-[say-no-go](../skills/say-no-go/SKILL.md).
-Also invoke it before repeating an attempt that produced no new evidence
-and whose conditions have not changed.
-Its focused check belongs to the current knot; it opens no second task.
+When we are blocked or repeating an attempt that produced no new evidence,
+say so, name what is missing and stop.
 
 When the user chooses a numbered path or affirmatively asks to continue
 an already named step, invoke [next-episode](../skills/next-episode/SKILL.md).

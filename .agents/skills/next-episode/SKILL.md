@@ -24,7 +24,7 @@ flowchart TD
     FIND -- Yes --> HOLDS{"Still Holds?"}
     HOLDS -- No --> RENAME["Name what Changed · Restate one Step"]
     HOLDS -- Yes --> REPEAT{"Same outcome-level Step<br/>in 3 consecutive invocations?"}
-    REPEAT -- Yes --> SAYNOGO["Defer to SayNoGo · Stop"]
+    REPEAT -- Yes --> BLOCKED["Say what is missing · Stop"]
     REPEAT -- No --> SIZE{"One Step?"}
     RENAME --> REPEAT
     SIZE -- No --> SPLIT["Take the first independent Part"]
@@ -47,9 +47,8 @@ These phrases select the standing recommendation; they do not create one.
 Before taking a step, compare it with the steps named in the latest three
 consecutive NextEpisode invocations available in this thread. Compare the
 outcome, not the wording. On the third consecutive invocation that names the
-same step, defer to [SayNoGo](../say-no-go/SKILL.md) before taking it again.
-SayNoGo checks whether the repeated attempts produced new evidence or whether
-a different observation is needed.
+same step, do not take it again unless the attempts produced new evidence.
+Say what is missing and stop.
 
 Do not invoke to open a session; YoYoYo reconstructs state.
 Do not invoke to close one; ByeByeBye writes the handoff.
