@@ -1,4 +1,4 @@
-# What Belongs Here
+# What belongs here
 
 - Rules direct behavior and say how to review it. A review may need human judgment.
 - Values and patterns explain the reasons and behavior models behind that guidance.
@@ -7,7 +7,7 @@
   and has not yet survived a second.  
   Follow it, and delete it if the next project disagrees.
 
-## The Rules
+## The rules
 
 - [The Head is the Canon](rules/the-head-is-the-canon.md) — releases name snapshots; main is Canon.
 - [Reading this Repository](rules/reading-this-repository.md) — how to read it.

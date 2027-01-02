@@ -1,4 +1,4 @@
-# Magic Numbers
+# Magic numbers
 
 > Provisional. Written from practice, not yet weathered.
 

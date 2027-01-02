@@ -67,7 +67,7 @@
   Like the power company,  
   it stays out of what you build with it.
 
-## The Why, Divided
+## The why, divided
 
 - [Principles](values/principles.md) — the beliefs that derive from three.
 - [Approaches](values/approaches.md) — how to hold it, lightly.

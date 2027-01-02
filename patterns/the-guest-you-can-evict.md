@@ -1,4 +1,4 @@
-# The Guest you can Evict
+# The guest you can evict
 
 - Running the model on your own machine
   turns a value into a test.

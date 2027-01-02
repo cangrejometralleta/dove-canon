@@ -1,4 +1,4 @@
-# Session Handoff
+# Session handoff
 
 > Provisional. Written from practice, not yet weathered.
 

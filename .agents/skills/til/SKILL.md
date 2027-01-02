@@ -9,7 +9,7 @@ Capture the session's useful story, not only a list of lessons.
 Shape it as three short acts: what brought us here, what changed or became
 clear, and where we left things.
 
-## Set the Window
+## Set the window
 
 Start at the beginning of the current session, or at the latest `til` or
 [YoYoYo](../yo-yo-yo/SKILL.md) recap, whichever is later.

@@ -1,4 +1,4 @@
-# One Instinct, Three Planes
+# One instinct, three planes
 
 - Minimalism in code, in prose and in structure
   is the same instinct.

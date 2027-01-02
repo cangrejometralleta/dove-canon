@@ -52,7 +52,7 @@ You are at the technical entrance. If you want to know why these ideas exist,
 the [Presentation](docs/presentation.en.md) tells that story. This page shows
 the architecture, the operations and the checks that make them concrete.
 
-## Where to Start
+## Where to start
 
 - To understand the manifesto, read [Values](VALUES.md), [Rules](RULES.md) and
   [Patterns](PATTERNS.md).
@@ -62,7 +62,7 @@ the architecture, the operations and the checks that make them concrete.
 - To install the full Canon or only the mini voice skill, see
   [Install Dove](#install-dove).
 
-## What the Harness Does
+## What the harness does
 
 Sessions are disposable. The harness is what survives them: it holds the
 context, bounds what an agent may do next, and turns repeated experience into
@@ -100,7 +100,7 @@ same way.
 What we are after is work you can understand, verify and pick up again after
 an interruption.
 
-## The Repository Map
+## The repository map
 
 ```text
 VALUES.md   the why       beliefs, in values/
@@ -117,7 +117,7 @@ stories/    STORY.md, stories/ and chaos/: context, not yet canon
 The rest of this page follows that map. First the manifesto, then the code
 that runs it, then the operations an agent performs here.
 
-## The Manifesto
+## The manifesto
 
 Three documents hold it: [Values](VALUES.md), [Rules](RULES.md) and
 [Patterns](PATTERNS.md). [AGENTS.md](AGENTS.md) points an agent to the current
@@ -154,7 +154,7 @@ four categories, keep all four and say so. See
 Three does not ask the system to do less because less is virtuous. It asks
 what must stay visible for you to understand, interrupt and continue the work.
 
-### Values, Rules and Patterns form a cycle
+### Values, rules and patterns form a cycle
 
 [RoTaTion](patterns/de-la-soul-rotation.md) connects the three documents
 through three pairs, with no fixed center. Enter through any of them and
@@ -192,7 +192,7 @@ Structure comes from the sentences: [Paragraph](rules/paragraph.md) states one
 claim first, [Dove Voice](.agents/skills/dove-voice/SKILL.md) carries the
 voice, and [Emoji](rules/emoji.md) marks a state, one per line at most.
 
-## The Code
+## The code
 
 Every rule that governs code runs in [examples](examples).
 [Show me the Code](patterns/show-me-the-code.md) says why that matters: a
@@ -279,7 +279,7 @@ Eleven lines, three beats: receive, transform and return.
 | Core imports no vendor | `go list -deps ./school` in `examples/school/go`; the boundary test in `java/` and `ts/` |
 | Examples build and pass | `./build.sh` in each example directory |
 
-## The Operations
+## The operations
 
 Everything under `.agents/` is something an agent does here: one agent, Dove,
 and the skills that give recurring work a name.
@@ -534,7 +534,7 @@ allowed to make harm look necessary.
 code. Neither mutates the contract alone, and any disagreement, or any proposal
 that relaxes a guarantee, goes to the person.
 
-## The Name
+## The name
 
 **Dove** is the agent; the **Canon** is the shared body of values, rules and
 patterns it follows. Together they name this project. Its repository slug is

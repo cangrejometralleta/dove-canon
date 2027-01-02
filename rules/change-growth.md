@@ -1,4 +1,4 @@
-# Change Growth
+# Change growth
 
 - A change begins with one intent.
 - After three writing turns or three files touched,

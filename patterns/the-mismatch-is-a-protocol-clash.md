@@ -1,4 +1,4 @@
-# The Mismatch is a Protocol Clash, not a Deficit
+# The mismatch is a protocol clash, not a deficit
 
 - Before declaring the other end broken,
   check whether it simply runs another protocol.

@@ -1,4 +1,4 @@
-# Shared Memory
+# Shared memory
 
 - Create project memory in one shared source that every agent working in the
   repository can read and maintain within its permissions.

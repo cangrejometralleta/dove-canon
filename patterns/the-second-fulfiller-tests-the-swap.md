@@ -1,4 +1,4 @@
-# The Second Fulfiller Tests the Swap
+# The second fulfiller tests the swap
 
 A contract with one fulfiller describes one working implementation.
 It says nothing about another taking its place.

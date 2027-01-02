@@ -1,4 +1,4 @@
-# The Test is an Entry Point
+# The test is an entry point
 
 - A test runs from the outside and casts its own players.
   So does main. So does a script.

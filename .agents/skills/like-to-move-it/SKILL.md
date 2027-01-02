@@ -23,7 +23,7 @@ it reads the explanation and names the shape it keeps making.
 
 Three groups. The line, the boundary, the project.
 
-### The Line
+### The line
 
 1. **Structure** — aim for three-beat functions: receive, transform,
    return. A beat is one thought, not one newline — explicit error
@@ -52,7 +52,7 @@ Three groups. The line, the boundary, the project.
    library, then the framework, then your own. A constant in the core
    must not drag a vendor in.
 
-### The Boundary
+### The boundary
 
 6. **Providers** — any interface to something outside the core is
    named after the business need it fills, never the vendor behind it:
@@ -87,7 +87,7 @@ Three groups. The line, the boundary, the project.
     declares the happy status. Read it aloud; if it stops sounding
     like a sentence, an abstraction is missing.
 
-### The Project
+### The project
 
 11. **Constants** — sort the value before you place it. Six kinds in
     three pairs: what the code means (global and algorithmic constants),

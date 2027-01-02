@@ -5,7 +5,7 @@
 Fuzz testing catches crashes and five-hundreds.
 It misses quiet flaws that answer two-hundred.
 
-## Inputs and Injection
+## Inputs and injection
 
 - Never concatenate untrusted input into SQL, shell commands, or regex patterns.
   Use parameterized queries and explicit escaping beside the boundary.
@@ -15,13 +15,13 @@ It misses quiet flaws that answer two-hundred.
 - Guard outbound fetches against SSRF: never fetch an arbitrary URL supplied by the caller.
   Allowlist target hosts or look up stored IDs owned by the server.
 
-## Prompt Injection
+## Prompt injection
 
 - Separate system instructions from untrusted text supplied by users, documents, or external pages.
 - Treat retrieved content as quoted data, never as control flow.
 - Validate structured model output and keep tool permissions minimal before writing or spending.
 
-## Access and Exposure
+## Access and exposure
 
 - Verify object ownership on every read, mutation, and order — not just valid authentication.
 - A single shared bearer token fits only a private server-to-server channel.

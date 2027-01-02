@@ -1,4 +1,4 @@
-# Loud needs Quiet
+# Loud needs quiet
 
 - The Pixies wrote the formula:
   quiet verse, loud chorus, quiet again.

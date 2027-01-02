@@ -20,7 +20,7 @@ This skill does not find bugs, rank findings or judge code quality.
 It does not replace tests, static analysis or a code review.
 It reads the growth of the change: intent, turns and touched paths.
 
-## The Baseline
+## The baseline
 
 Before the first edit in a thread, record:
 
@@ -32,7 +32,7 @@ Existing dirty paths belong to the user until the agent edits them.
 Once touched, they count as attributable paths,
 but their earlier changes remain outside the growth check.
 
-## When it Triggers
+## When it triggers
 
 Suggest this skill when either threshold is reached:
 
@@ -46,7 +46,7 @@ or validation-only turns.
 Finish the current focused validation before suggesting the check.
 The suggestion opens the next thread; it never interrupts this one.
 
-## What it Reads
+## What it reads
 
 Read only the evidence needed to reconstruct growth:
 
@@ -62,7 +62,7 @@ that serves more than one intent. The threshold still counts files.
 Do not absorb unrelated dirty work into the change.
 Do not broaden into a repository-wide code review.
 
-## What it Asks
+## What it asks
 
 Three questions:
 
@@ -74,7 +74,7 @@ If all edits still serve one intent, the change is `Together`.
 If two intents compete, the change is `Split`.
 If the evidence cannot separate them, the change is `Unclear`.
 
-## What it Does
+## What it does
 
 ### Together
 
@@ -94,7 +94,7 @@ Name the one boundary that prevents separation.
 Ask one question or inspect one nearby diff that can resolve it.
 Do not continue writing while the change remains unclear.
 
-## Before a Removal
+## Before a removal
 
 The same metric, read forward: files per intent, before they leave.
 Use it before removing code, stories or logic, or before a revert.
@@ -126,7 +126,7 @@ Confirm to proceed.
 Wait for the answer. A yes covers the brief, nothing beyond it.
 Never delete before the yes, and never merge two intents to keep the brief short.
 
-## What it Returns
+## What it returns
 
 Keep the result about growth, never quality:
 

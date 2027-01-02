@@ -10,7 +10,7 @@ The name recalls *Free Your Mind* by en Vogue.
 Gemini reasons; the client only carries.
 The saving comes from what the client never reads.
 
-## Before the first Run
+## Before the first run
 
 Ask before changing anything on the machine.
 
@@ -50,7 +50,7 @@ node <this folder>/scripts/relay.mjs --provider gemini-enterprise \
 4. Report what the script printed. Do not open the changed files
    unless the person asks.
 
-## What leaves the Machine
+## What leaves the machine
 
 - The files named with `--read` and the task go to Google.
   So does the tail of the test output when tests fail.

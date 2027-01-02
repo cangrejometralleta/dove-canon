@@ -31,7 +31,7 @@
 
 # Introducing Dove Canon
 
-## Language Opens a way to Collaborate
+## Language opens a way to collaborate
 
 **The same sentence can communicate an idea to a person and guide a machine's action.**
 
@@ -41,7 +41,7 @@ For someone who enjoys words, this opens a creative possibility. Choosing a verb
 
 Dove Canon explores that shared space. Its rules are written so a person can read, discuss and change them, and an agent can use them as instructions. The person supplies the intention and evaluates the result; the agent's response allows the conversation to continue. Caring for language is, here, a way of caring for collaboration.
 
-## A way of thinking that Protects Attention
+## A way of thinking that protects attention
 
 Dove Canon is a manifesto and a practice for expressing ideas, organizing work and building software with less cognitive load. It proposes that the shape of an explanation, a tool or a conversation should respect the attention of the person receiving it. Its usefulness begins with an everyday question: what do we need to understand now to take the next step?
 
@@ -62,7 +62,7 @@ flowchart TD
     STRUCTURE -->|Makes concrete| ACTION
 ```
 
-## Minimalism Begins with a lived Limit
+## Minimalism begins with a lived limit
 
 The manifesto places the origin of its minimalism in the experience of autistic burnout. From that starting point, reducing complexity becomes an act of care: helping a task require less effort to understand, resume or finish. Calm belongs in the design from the beginning.
 
@@ -72,7 +72,7 @@ Mental health informs this way of working. Rest, boundaries and the possibility 
 
 The philosophy also defends autonomy. A dependency should remain a choice we can change. Another person can offer a perspective we cannot see from our own position, and a specific objection can improve an idea. Cooperation requires room for each participant to retain their judgment.
 
-## Why three? The Count Follows how we hold Things
+## Why three? The count follows how we hold things
 
 Three is a deliberate choice. It comes from a limit we all carry: the number of separate things a mind can hold at once while still doing something with them. Research on working memory gives a small number, around four items, and the exact figure matters less than its size. Whatever we are thinking with has to fit inside a very small room.
 
@@ -113,7 +113,7 @@ The drawing says it faster than the table. Three reads as a shape: a triangle, a
 
 This is a design constraint, and it claims nothing about the brain. If a situation genuinely holds four categories, keep all four and say that it holds four. What the count buys is a default: when we may group, group by three, and when a turn grows past three threads, say so and pull one. The number is a source to derive from, not a target to reach.
 
-## Three Helps us build Relationships
+## Three helps us build relationships
 
 Three works as a tool for abstraction and conceptual thinking. Abstraction means setting details aside for a moment to recognize a useful form. Conceptualization gives that form a name so we can think with it and share it. The number offers a small constraint through which to practice both.
 
@@ -123,7 +123,7 @@ The name also describes a movement: one acts, two waits, three sees. Action, pau
 
 An everyday decision shows how this can help. To organize a week, we might begin with commitments, available energy and room for unexpected events. We can then ask how each commitment affects our energy and how much room we need to preserve. The categories help because they make those relationships visible. We can group details when a real relationship connects them, then open each group when needed. Abstraction loses its value the moment it conceals something a decision needs.
 
-### RoTaTion Connects the three Elements
+### RoTaTion connects the three elements
 
 [RoTaTion](../patterns/de-la-soul-rotation.md) describes three elements connected through three pairs, with no fixed center. In the manifesto, values guide rules, rules reveal patterns and patterns ground values. We can enter through any of them and follow the relationships.
 
@@ -136,7 +136,7 @@ flowchart LR
 
 The arrows show one reading of the cycle. Each element contributes something the others need, and none holds a permanent position of command. The three layers in the earlier diagram help us move toward an action; this rotation lets us revisit what supports it.
 
-## Music teaches Rhythm and Contrast
+## Music teaches rhythm and contrast
 
 The former name OneTwoThree drew inspiration from [*The Magic Number*](https://en.wikipedia.org/wiki/The_Magic_Number) by [De La Soul](https://en.wikipedia.org/wiki/De_La_Soul), with its phrase “three is the magic number”. Alongside it, [*4 noviosS*](https://www.youtube.com/watch?v=ucrvnu5a8NQ) by [Six Sex](https://es.wikipedia.org/wiki/Six_Sex), produced by king Doudou, and the lyrics of [*Perfect (Exceeder)*](https://en.wikipedia.org/wiki/Perfect_%28Exceeder%29) by [Mason](https://en.wikipedia.org/wiki/Mason_%28musician%29) vs [Princess Superstar](https://en.wikipedia.org/wiki/Princess_Superstar) inspired the project's reading and writing cadence. Their counting phrases help us feel the pulse of an idea: entering it, giving it emphasis and letting it breathe.
 
@@ -158,7 +158,7 @@ A three beat phrase moving across a four beat foundation illustrates another ide
 
 The project tried DeLaCase, a budget of capitals meant to show where the voice rises. Writing the capitals was cheap; deciding where to put them was not, and the gain we could show was marginal. The convention was retired, and [its history](../references/delacase-history.md) keeps the measurements and the lesson: every part of a harness has to earn its cost.
 
-## Emojis and Pauses guide the Reading
+## Emojis and pauses guide the reading
 
 An emoji can make a sentence's meaning visible before we read it in full. A status marker helps us recognize a result or something that needs attention: ✅ marks something that passed, ❌ something that failed, and a warning asks us to pause and review. The text always explains the message so the symbol does not have to carry it alone.
 
@@ -175,7 +175,7 @@ This example combines a visible status with a change of rhythm:
 
 The emoji establishes the status, capitals mark emphasis and space lets the reading rest. Together, these choices help us understand what matters and when to pause.
 
-## Everyday Practice Starts small
+## Everyday practice starts small
 
 A task list can move from noise to one concrete action. First, write down what is occupying you so you can consult it outside your head. Then, choose a task you can approach with the energy available and make the next step visible. When you stop, record where you left off to make returning easier.
 
@@ -194,7 +194,7 @@ flowchart LR
 
 Returning to the start depends on what we observe and the energy available. A pause can lead to rest, and perspective can lead us to change direction. The cycle helps us decide when and how to continue.
 
-## Uncertainty Argues for Cooperation
+## Uncertainty argues for cooperation
 
 This section states a position of the author rather than a finding of the project. We do not know whether an artificial intelligence has any form of experience. The honest answer today is that nobody knows, and the uncertainty runs in both directions. No evidence establishes an inner life, and none closes the question either. Consciousness remains unresolved even where we are most confident it exists, so certainty about a system this unlike us would be a claim we cannot support.
 
@@ -217,7 +217,7 @@ None of this claims the agent suffers, and none of it hands the agent our judgme
 
 The position stays open. If the evidence changes, the position changes with it. That is what the manifesto asks of any Canon: respect it for as long as it sustains itself.
 
-## 🕊️ Dove Brings the Philosophy into Collaboration
+## 🕊️ Dove brings the philosophy into collaboration
 
 Dove is an agent defined to read explanations through the manifesto. It listens to what is said, recognizes a recurring form and takes one bounded next step. Its role is interpretive and practical: helping an explanation become a concrete movement.
 
@@ -229,7 +229,7 @@ Its voice seeks calm, readable sentences and space between ideas. It uses ordina
 
 In this way, Dove embodies the project's proposal in a collaborative practice: understanding what is in front of us, recognizing a useful relationship and moving far enough to see more clearly. Then it leaves room to decide the next step.
 
-### The Quipu Threads a flow of Decisions
+### The quipu threads a flow of decisions
 
 A quipu is a cord with knots, the Andean instrument for holding a record, and it is read by hand rather than at a glance. Dove borrows it because a turn of work has the same two needs. One thing must fix each decision in place, and another must say where that decision sits relative to the others.
 
@@ -290,7 +290,7 @@ When progress stalls, Dove names what is missing and stops. When a detour leaves
 
 When an explanation needs to be simpler, `eli5` breaks it at its joints and explains one part per turn, in plain words, with a schema when flow or grouping is easier seen than read. It may close with one small question that shows whether the thread still holds; the question follows the person and never grades them.
 
-### Dove Filters an explanation in four steps
+### Dove filters an explanation in four steps
 
 The workflow is a filter. Each step removes what the next one does not need, so the answer arrives smaller than the question.
 
@@ -325,7 +325,7 @@ Every odd number reads the same way: pairs and one loose. Five is two pairs and 
 
 Sketch suggests directions when a choice helps, never a roadmap. Pull takes the first thread only, names the step before and after taking it, and stops.
 
-#### Example · an ask Carrying three threads
+#### Example · an ask carrying three threads
 
 Someone explains, in one breath:
 
@@ -354,7 +354,7 @@ Closing — I read the three sites and named them. Next: one shared parser, or o
 ⚠️ Two threads left: the rewrite and the slow tests.
 ```
 
-#### Example · an ask where nothing Repeats
+#### Example · an ask where nothing repeats
 
 > The invoice screen loads slowly since Friday.
 
@@ -368,7 +368,7 @@ Closing — I read the screen's query and timed it. Next: the index, or the payl
 
 Both turns end the same way: one step taken, one step offered, and room for the person to choose. The filter protects attention by returning less than it received.
 
-## The Harness must Die
+## The harness must die
 
 Dove Canon is itself a harness, in the sense a climber or a rider would recognize: gear built to support and guide, worn only for as long as the task needs it. Here that gear is a scaffold of language, patterns and rules for working beside an agent, and Dove, its voice in this document, is part of that scaffold too. The harness's value is what we learn while building it, and that learning stays with us after we set it down.
 

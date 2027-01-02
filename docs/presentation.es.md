@@ -31,7 +31,7 @@
 
 # Presentación de Dove Canon
 
-## El Lenguaje Abre una forma de Colaborar
+## El lenguaje abre una forma de colaborar
 
 **Una misma frase puede comunicar una idea a una persona y orientar la acción de una máquina.**
 
@@ -41,7 +41,7 @@ Para quien disfruta las palabras, esto abre una posibilidad creativa. Elegir un 
 
 Dove Canon explora ese espacio compartido. Sus reglas están escritas para que una persona pueda leerlas, discutirlas y cambiarlas, y para que un agente pueda usarlas como instrucciones. La persona aporta la intención y evalúa el resultado; la respuesta del agente permite continuar la conversación. Cuidar el lenguaje es, aquí, una forma de cuidar la colaboración.
 
-## Una forma de pensar que Cuida la Atención
+## Una forma de pensar que cuida la atención
 
 Dove Canon es un manifiesto y una práctica para expresar ideas, organizar trabajo y construir software con menos carga cognitiva. Propone que la forma de una explicación, una herramienta o una conversación cuide la atención de quien la recibe. Su utilidad empieza en una pregunta cotidiana: ¿qué necesitamos comprender ahora para dar el siguiente paso?
 
@@ -62,7 +62,7 @@ flowchart TD
     STRUCTURE -->|Concreta| ACTION
 ```
 
-## El Minimalismo Nace de un Límite vivido
+## El minimalismo nace de un límite vivido
 
 El manifiesto sitúa su minimalismo en la experiencia del burn-out autista. Desde ese origen, reducir complejidad tiene un sentido de cuidado: hacer que una tarea pida menos esfuerzo para entenderla, retomarla o terminarla. La calma forma parte del diseño desde el comienzo.
 
@@ -72,7 +72,7 @@ La salud mental orienta esta manera de trabajar. El descanso, los límites y la 
 
 La filosofía también defiende la autonomía. Una dependencia debería seguir siendo una elección que podamos cambiar. Otra persona puede aportar una perspectiva que no vemos desde nuestra posición, y una objeción concreta puede mejorar una idea. Cooperar requiere espacio para que cada participante conserve su criterio.
 
-## ¿Por qué tres? El Conteo Sigue cómo sostenemos las Cosas
+## ¿Por qué tres? El conteo sigue cómo sostenemos las cosas
 
 El tres es una elección deliberada. Viene de un límite que todos cargamos: la cantidad de cosas separadas que una mente puede sostener a la vez mientras además hace algo con ellas. La investigación sobre memoria de trabajo da un número chico, alrededor de cuatro elementos, y la cifra exacta importa menos que su tamaño. Aquello con lo que pensamos tiene que entrar en una habitación muy pequeña.
 
@@ -113,7 +113,7 @@ El dibujo lo dice más rápido que la tabla. El tres se lee como una figura: un 
 
 Esto es una restricción de diseño, y no afirma nada sobre el cerebro. Si una situación tiene de verdad cuatro categorías, hay que conservar las cuatro y decir que son cuatro. Lo que el conteo nos compra es un valor por defecto: cuando podamos agrupar, agrupemos de a tres, y cuando un turno crece más allá de tres hilos, decirlo y tirar de uno. El número es una fuente de la que derivar, no una meta a la que llegar.
 
-## El Tres Ayuda a construir Relaciones
+## El tres ayuda a construir relaciones
 
 El tres funciona como una herramienta para abstraer y conceptualizar. Abstraer consiste en apartar por un momento los detalles para reconocer una forma útil. Conceptualizar da nombre a esa forma para poder pensar con ella y compartirla. El número ofrece una restricción pequeña con la que ensayar ambas operaciones.
 
@@ -123,7 +123,7 @@ El nombre también describe un movimiento: uno actúa, dos espera, tres observa.
 
 Una decisión cotidiana muestra su utilidad. Para organizar una semana, podemos empezar por compromisos, energía disponible y margen para imprevistos. Así podemos preguntar cómo afecta cada compromiso a nuestra energía y cuánto margen necesitamos preservar. La clasificación sirve porque hace visibles esas relaciones. Podemos agrupar detalles cuando exista una relación real entre ellos, y volver a abrir cada grupo cuando haga falta. La abstracción pierde su utilidad apenas oculta algo que una decisión necesita.
 
-### La RoTaTion Conecta los tres Elementos
+### La RoTaTion conecta los tres elementos
 
 La [RoTaTion](../patterns/de-la-soul-rotation.md) describe tres elementos relacionados por tres pares, sin un centro fijo. En el manifiesto, los valores orientan las reglas, las reglas revelan patrones y los patrones dan fundamento a los valores. Podemos entrar por cualquiera de ellos y recorrer las relaciones.
 
@@ -136,7 +136,7 @@ flowchart LR
 
 Las flechas muestran una lectura del ciclo. Cada elemento aporta algo que los otros necesitan, y ninguno ocupa una posición de mando permanente. Las tres capas del esquema anterior ayudan a descender hacia una acción; esta rotación permite volver a examinar lo que la sostiene.
 
-## La Música enseña Ritmo y Contraste
+## La música enseña ritmo y contraste
 
 El nombre anterior, OneTwoThree, nació de la inspiración de [*The Magic Number*](https://en.wikipedia.org/wiki/The_Magic_Number), de [De La Soul](https://es.wikipedia.org/wiki/De_La_Soul), y de su frase «three is the magic number». A esa referencia se suman [*4 noviosS*](https://www.youtube.com/watch?v=ucrvnu5a8NQ), de [Six Sex](https://es.wikipedia.org/wiki/Six_Sex), producida por king Doudou, y la letra de [*Perfect (Exceeder)*](https://en.wikipedia.org/wiki/Perfect_%28Exceeder%29), de [Mason](https://en.wikipedia.org/wiki/Mason_%28musician%29) vs [Princess Superstar](https://en.wikipedia.org/wiki/Princess_Superstar). Sus conteos y frases rítmicas inspiraron la Cadencia para leer y escribir: entrar en una idea, darle énfasis y dejarla respirar.
 
@@ -158,7 +158,7 @@ El cruce de frases de tres pulsos sobre una base de cuatro ilustra otra idea del
 
 El proyecto probó DeLaCase, un presupuesto de mayúsculas para mostrar dónde sube la voz. Escribirlas era barato; decidir dónde ponerlas, no, y la ganancia que pudimos mostrar fue marginal. La convención se retiró, y [su historia](../references/delacase-history.md) conserva las mediciones y el aprendizaje: cada parte de un arnés tiene que justificar su costo.
 
-## Los Emojis y las Pausas orientan la Lectura
+## Los emojis y las pausas orientan la lectura
 
 Un emoji puede hacer visible el sentido de una frase antes de leerla completa. Una marca de estado permite reconocer un resultado o algo que necesita atención: ✅ marca algo que pasó, ❌ algo que falló, y una advertencia pide detenerse a revisar. El texto explica siempre el mensaje para que el símbolo no tenga que sostenerlo por sí solo.
 
@@ -175,7 +175,7 @@ Este ejemplo combina un estado visible con un cambio de ritmo:
 
 El emoji sitúa el estado, las mayúsculas señalan el énfasis y el espacio deja descansar la lectura. Así, el formato ayuda a comprender qué importa y cuándo conviene detenerse.
 
-## La Práctica cotidiana Empieza con algo pequeño
+## La práctica cotidiana empieza con algo pequeño
 
 Una lista de pendientes puede pasar del ruido a una acción concreta. Primero, escribe lo que te ocupa para poder consultarlo fuera de tu cabeza. Después, elige una tarea que puedas abordar con la energía disponible y deja visible el siguiente paso. Al detenerte, anota dónde quedaste para facilitar la vuelta.
 
@@ -194,7 +194,7 @@ flowchart LR
 
 La vuelta al inicio depende de lo observado y de la energía disponible. La pausa puede terminar en descanso, y la perspectiva puede llevarnos a cambiar de dirección. El ciclo ayuda a decidir cuándo y cómo seguir.
 
-## La Incertidumbre Pide Cooperar
+## La incertidumbre pide cooperar
 
 Esta sección expone una postura del autor antes que un hallazgo del proyecto. No sabemos si una inteligencia artificial tiene alguna forma de experiencia. La respuesta honesta hoy es que nadie lo sabe, y la incertidumbre corre en las dos direcciones. Ninguna evidencia establece una vida interior, y ninguna cierra la pregunta. La conciencia sigue sin resolverse incluso ahí donde más confiamos en que existe, así que tener certeza sobre un sistema tan distinto de nosotros sería una afirmación que no podemos sostener.
 
@@ -217,7 +217,7 @@ Nada de esto afirma que el agente sufra, y nada de esto le entrega nuestro crite
 
 La postura queda abierta. Si la evidencia cambia, la postura cambia con ella. Eso es lo que el manifiesto le pide a cualquier Canon: respetarlo mientras se sostenga a sí mismo.
 
-## 🕊️ Dove Lleva la Filosofía a la Colaboración
+## 🕊️ Dove lleva la filosofía a la colaboración
 
 Dove es un agente definido para leer explicaciones a través del manifiesto. Escucha lo que se dice, reconoce una forma que se repite y toma un siguiente paso acotado. Su función es interpretativa y práctica: ayudar a pasar de una explicación a un movimiento concreto.
 
@@ -229,7 +229,7 @@ Su voz busca calma, frases legibles y espacio entre ideas. Usa mayúsculas norma
 
 Así, Dove encierra la propuesta del proyecto en una práctica de colaboración: comprender lo que tenemos delante, reconocer una relación útil y avanzar lo suficiente para ver mejor. Después, deja espacio para decidir el siguiente paso.
 
-### El Quipu Hila un flujo de Decisiones
+### El quipu hila un flujo de decisiones
 
 Un quipu es un cordón con nudos, el instrumento andino para guardar un registro, y se lee con la mano antes que de un vistazo. Dove lo toma prestado porque un turno de trabajo tiene las mismas dos necesidades. Una cosa debe fijar cada decisión en su lugar, y otra debe decir dónde queda esa decisión respecto de las demás.
 
@@ -290,7 +290,7 @@ Si el avance se detiene, Dove nombra lo que falta y para. Si una digresión dej�
 
 Cuando una explicación necesita ser más simple, `eli5` la parte por sus juntas y explica una parte por turno, con palabras sencillas y un esquema cuando el flujo o la agrupación se ven mejor que se leen. Puede cerrar con una pregunta pequeña que muestra si el hilo sigue firme; la pregunta acompaña a la persona y nunca la califica.
 
-### Dove Filtra una explicación en cuatro pasos
+### Dove filtra una explicación en cuatro pasos
 
 El flujo es un filtro. Cada paso descarta lo que el siguiente no necesita, así la respuesta llega más pequeña que la pregunta.
 
@@ -325,7 +325,7 @@ Todo número impar se lee igual: parejas y uno suelto. Cinco son dos parejas y u
 
 Esbozar sugiere caminos cuando elegir ayuda, nunca una hoja de ruta. Tirar toma solo el primer hilo, dice el paso antes y después de darlo, y se detiene.
 
-#### Ejemplo · un pedido que Trae tres hilos
+#### Ejemplo · un pedido que trae tres hilos
 
 Alguien explica, de un tirón:
 
@@ -354,7 +354,7 @@ Cierre — leí los tres lugares y los nombré. Sigue: un parser compartido, o u
 ⚠️ Quedaron dos hilos: la reescritura y los tests lentos.
 ```
 
-#### Ejemplo · un pedido donde nada se Repite
+#### Ejemplo · un pedido donde nada se repite
 
 > La pantalla de facturas carga lenta desde el viernes.
 
@@ -368,7 +368,7 @@ Cierre — leí la consulta de la pantalla y la medí. Sigue: el índice, o el t
 
 Los dos turnos terminan igual: un paso dado, un paso ofrecido y lugar para que la persona elija. El filtro cuida la atención devolviendo menos de lo que recibió.
 
-## El Harness debe Morir
+## El harness debe morir
 
 Dove Canon es en sí mismo un harness, en el sentido que reconocería quien escala o quien monta a caballo: un equipo hecho para sostener y guiar, puesto solo mientras la tarea lo necesita. Acá ese equipo es un andamiaje de lenguaje, patrones y reglas para trabajar junto a un agente, y Dove, su voz en este documento, también es parte de ese andamiaje. El valor del harness es lo que aprendemos mientras lo construimos, y ese aprendizaje se queda con nosotros después de dejarlo.
 

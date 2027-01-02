@@ -1,4 +1,4 @@
-# Code Generation Needs an Understandability and Change-Cost Trial (MOVING)
+# Code generation needs an understandability and change-cost trial (MOVING)
 
 The summary benchmark gave a narrow brevity signal across three-paragraph story
 summaries. Code carries a different promise: Dove does not promise less code
@@ -145,7 +145,7 @@ restricted to the 24 production `.go` files in `examples/school/go/`:
 - **Blind reader calibration (`Gemini 4 Hydrogen`, high):** 12 of 12 across Q1–Q6 in 25 tool calls (1 file list + 24 file reads) with zero misread boundaries. The calibration exposed ambiguity in the initial Q6 wording (where capacity lives and whether `PUT` shares the check), Q1 (JSON vs domain validation) and Q5 (`.go` files vs `go.mod`/config), which were tightened above; it did not yet include Q7 or a coupled negative control.
 - **Light blind reader calibration (`flash_lite`, Q1–Q7):** 10 of 14 in 6 tool calls (1 file list + 5 file reads; never read `faults/faults.go`, `store/store_gorm.go`, `settings/`, `serving/reading.go`, `transport/`, `wire/` or `main.go`). It passed Q1 (2/2), Q2 (2/2) and the Q7 absence check (2/2, confirming `PUT`/`DELETE /courses/{id}` do not exist), but guessed unread files on Q3 (1/2: claimed `{error: ""}` instead of `"internal error"`), Q4 (1/2: inferred store uniqueness without reading `store_gorm.go`), Q5 (1/2: invented `serving.Adapter` and included `wire/` and `transport/`) and Q6 (1/2: missed `settings/` and `app/providers.go`). The light reader avoids the strong-model ceiling and exposes guesswork when files go unread.
 
-## Preliminary G-L Run — 2026-11-10
+## Preliminary G-L run — 2026-11-10
 
 One large school generation was run for each condition from independent copies
 of commit `117e11abba17ae2df155008e8ae2b2218739cd91`. Each copy began with the
@@ -188,7 +188,7 @@ comparing medians or drawing a style conclusion. The fixtures and JSONL usage
 records for this run are in `/tmp/onetwothree-school-bench-Oq9Lf4/` on the
 benchmark machine; the result table above preserves the measurements here.
 
-## G-L Dove Retry — Sonnet High — 2026-11-13
+## G-L Dove retry — Sonnet high — 2026-11-13
 
 A second G-L Dove sample, on a different model and runtime, to see whether the
 failing adapter behavior above repeats. One sample (`n=1`), not a
@@ -235,7 +235,7 @@ still missing G-S, G-M, and the Caveman and vanilla counterparts on this same
 runtime. Replicate on Sonnet before reading the acceptance difference as a
 model effect rather than noise.
 
-## G-L Caveman — Sonnet High — 2026-11-13
+## G-L Caveman — Sonnet high — 2026-11-13
 
 A same-day Caveman sample on the same runtime, to put a second condition next
 to the Dove retry above before reading either as a style effect.

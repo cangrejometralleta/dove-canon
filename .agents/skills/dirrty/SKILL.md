@@ -16,7 +16,7 @@ History rewriting reduces distribution; it does not make a leaked secret safe.
 
 Unbranding a vendor from history or from the tree lives in [Unbrand](references/unbrand.md).
 
-## The Value
+## The value
 
 Never ask the user to paste a sensitive value into chat.
 Never place it in a command argument, generated script, log or report.
@@ -158,7 +158,7 @@ and force push rules as any other history rewrite.
 Replace the identity with the one the brief names, proposed from the project's own; never delete the commits.
 Verify with the same counts at zero before any push.
 
-### Every Branch
+### Every branch
 
 A rewrite that stops at `main` leaves every other branch carrying the old IDs.
 Count them first, and rewrite them in one pass,
@@ -207,7 +207,7 @@ Removing the bundle and other backups stays a request of its own.
 - Never edit permission rules to pass a denial; the user adds the rule.
 - Never run a purge from a subagent: the final confirmation is the user's to give.
 
-## What it Returns
+## What it returns
 
 Report states, counts and remaining actions only:
 

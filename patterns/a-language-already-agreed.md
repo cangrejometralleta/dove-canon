@@ -1,4 +1,4 @@
-# A Language Already Agreed
+# A language already agreed
 
 - Go exports a name by capitalising it.
 - Capital means public, lowercase means private,

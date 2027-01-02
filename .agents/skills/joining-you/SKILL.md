@@ -11,11 +11,11 @@ Apply the requested or documented link layout. Keep one canonical source and exp
 
 The governing guidance here is [Vendor Integration](../../../rules/vendor-integration.md) and [The Path that Travels](../../../patterns/the-path-that-travels.md).
 
-## Choose the Layout
+## Choose the layout
 
 Read the target project's instructions and documentation for the canonical source, link destinations, supported clients and existing distribution method. In Dove Canon, follow the two governing documents above. If the user supplies a source and destination map, use it. If the source or relationship is unclear, ask one focused question instead of guessing.
 
-## Apply the Links
+## Apply the links
 
 Inspect the affected paths and current project state before writing. Leave a correct existing link alone. Create only missing links in the requested layout, using relative targets calculated from each link's parent so the layout can move together.
 
@@ -23,7 +23,7 @@ Keep shared content in its canonical location; do not make a second maintained c
 
 Do not overwrite, replace or remove an existing file, directory or link to resolve a collision. Report the collision and ask before changing that path. If the filesystem or target client cannot use symlinks, report the limit and follow a documented alternative; do not silently copy the source.
 
-## Verify and Report
+## Verify and report
 
 Resolve every created link and confirm its target exists and matches the intended canonical source. Check that the project will carry the link, including ignore rules when relevant. Review the final changed paths for unexpected edits.
 

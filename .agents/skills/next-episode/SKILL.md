@@ -34,7 +34,7 @@ flowchart TD
     VERIFY --> REPORT["Report Done · Name the next step"]
 ```
 
-## When it Runs
+## When it runs
 
 Invoke when the user uses `next`, `go`, `vamos`, `sigues`, `let's go`
 or `come on` as an affirmative continuation prompt. Also accept `sigue`,
@@ -54,7 +54,7 @@ Do not invoke to open a session; YoYoYo reconstructs state.
 Do not invoke to close one; ByeByeBye writes the handoff.
 Do not invoke for a new ask that carries its own intent.
 
-## Find the Recommendation
+## Find the recommendation
 
 Read the smallest source that already names a next step:
 
@@ -76,7 +76,7 @@ intent and evidence, then wait for the user's choice.
 If the current position is unclear, ask one focused question instead.
 Do not send the user back to YoYoYo just because no next step was named.
 
-## Confirm it Holds
+## Confirm it holds
 
 A named step can expire before it runs.
 Check three things:
@@ -91,7 +91,7 @@ When it does not, name what changed in one line,
 restate one step, and take that one.
 Never take a step the evidence already contradicts.
 
-## Take one Step
+## Take one step
 
 One step is one outcome that can be verified alone.
 When the recommendation carries more than one outcome,
@@ -129,7 +129,7 @@ Verify what the step claims, and nothing wider:
 When verification fails, report the failure and stop.
 A failed step is the next step.
 
-## What it Returns
+## What it returns
 
 For a routine step, report `Done`, `Verified` and `Next`; include `Later`
 only when useful context was deferred. Report `Blockers` when something

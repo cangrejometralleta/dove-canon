@@ -1,4 +1,4 @@
-# The Node outside your Head
+# The node outside your head
 
 - The bias is invisible from inside,
   which is what makes it bias.

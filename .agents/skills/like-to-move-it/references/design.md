@@ -1,4 +1,4 @@
-# Design Workflow
+# Design workflow
 
 A shape-giver, not a style-checker.
 It decides how little architecture a requirement needs,
@@ -15,7 +15,7 @@ This workflow runs before implementation when a requirement moves the shape.
 The parent [Like to Move It](../SKILL.md) applies code rules while writing.
 It is not a code review, and it never invents a generic framework.
 
-## When it Runs
+## When it runs
 
 - A requirement adds, splits or removes a responsibility.
 - A new project starts, and its kind has an example.
@@ -24,7 +24,7 @@ It is not a code review, and it never invents a generic framework.
 
 Do not run it for a bug fix or a rename inside one shape.
 
-## The Kinds
+## The kinds
 
 An example exists per kind, and one example is not universal.
 Copy the structure of the example of its kind, not its business.
@@ -37,7 +37,7 @@ A kind with no row is a new kind: build the smallest working shape first,
 and let the next project decide what is generic.
 Read the paired repository's own `MEMORY.md` before citing a path in it.
 
-## Design from the Requirement
+## Design from the requirement
 
 ```mermaid
 flowchart TD
@@ -68,7 +68,7 @@ flowchart TD
 5. **One decision** — name it with its reason and its cost.
    A case that costs more than it serves goes unsupported: say so, and stop.
 
-## The Loop
+## The loop
 
 A decision may be born in either place. Run the loop from where it was.
 The origin holds it clean, free of business noise;
@@ -99,7 +99,7 @@ When generating from a spec with opposing `dev` and `qa` roles (see
 - Freeze the contract for the cycle, then let QA verify from the outside and
   ask plain-language questions.
 
-## What it Returns
+## What it returns
 
 Keep it to the shape and its decisions, never a review.
 

@@ -1,11 +1,11 @@
-# Add Negative Controls to Past Experiments (UNDISTILLED)
+# Add negative controls to past experiments (UNDISTILLED)
 
 [Experiments](../rules/experiments.md) now asks every trial to carry a blank
 that must fail, stay flat or spot what is absent. Earlier records in this
 repository were built before that rule existed, and two of them already hit a
 ceiling that left their claim unresolved.
 
-## Where each past Experiment stands
+## Where each past experiment stands
 
 - [Cadencia Dove Summary Benchmark](../references/cadencia-dove-token-benchmark.md) —
   has a `Vanilla` baseline, while in the second run (`claude-sonnet-5`) every

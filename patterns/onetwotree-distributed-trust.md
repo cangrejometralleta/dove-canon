@@ -1,4 +1,4 @@
-# OneTwoTree — Distributed Trust
+# OneTwoTree — Distributed trust
 
 - No single narrator is fully reliable,
   not even about itself.

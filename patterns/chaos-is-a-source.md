@@ -1,4 +1,4 @@
-# Chaos is a Source
+# Chaos is a source
 
 - Chance and serialism both generate
   what the author would not have chosen.

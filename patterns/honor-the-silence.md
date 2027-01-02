@@ -1,4 +1,4 @@
-# Honor the Silence
+# Honor the silence
 
 - The pocket lives in the notes you do not play.
 - Do not fill every space.

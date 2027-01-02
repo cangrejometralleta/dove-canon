@@ -1,4 +1,4 @@
-# The Program is a Song
+# The program is a song
 
 - A song does not explain its chords,
   it just plays them.

@@ -31,7 +31,7 @@ flowchart TD
 	TIL --> STOP["Stop · Do not continue work"]
 ```
 
-## When it Runs
+## When it runs
 
 Invoke when the user says `bye dove`, asks to stop,
 or requests a handoff for the next session.
@@ -54,7 +54,7 @@ Read only the current thread and current repository state:
 Do not reconstruct old history unless the current thread refers to it.
 Do not review the code or invent work that was not discussed.
 
-## Write the Handoff
+## Write the handoff
 
 Write `.handoff.md` at the repository root.
 Replace its content when it already exists;
@@ -115,7 +115,7 @@ but mark exactly one as `Now`.
 When growth is `Unclear`, make `Next` the focused check
 that can separate the intents.
 
-## What it Returns
+## What it returns
 
 After writing, report where the handoff lives, then end with a three-paragraph
 TIL recap of the session. Follow [TIL](../til/SKILL.md)'s window and legibility

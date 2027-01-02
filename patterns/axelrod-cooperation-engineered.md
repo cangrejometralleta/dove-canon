@@ -1,4 +1,4 @@
-# Axelrod — Cooperation, Engineered
+# Axelrod — Cooperation, engineered
 
 - Axelrod ran a tournament where programs never talked.
 - Tit-for-Tat won.

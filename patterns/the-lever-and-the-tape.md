@@ -1,4 +1,4 @@
-# The Lever and the Tape
+# The lever and the tape
 
 - Opening, advancing and closing are three session anchors.
   TIL is available throughout the main flow and ends the closing turn.

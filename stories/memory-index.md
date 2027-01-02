@@ -1,4 +1,4 @@
-# A Memory at the Root (UNDISTILLED)
+# A memory at the root (UNDISTILLED)
 
 A bilingual API keeps every doc twice: `name.md` and `name.es.md`.
 A root `MEMORY.md` now lists only the English ones, grouped by folder,

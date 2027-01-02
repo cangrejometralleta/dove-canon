@@ -1,4 +1,4 @@
-# Every Project already Keeps a Secret
+# Every project already keeps a secret
 
 - A repository holds .env and .env.example.
   One never leaves the machine,

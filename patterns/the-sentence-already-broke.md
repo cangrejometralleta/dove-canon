@@ -1,4 +1,4 @@
-# The Sentence Already Broke
+# The sentence already broke
 
 - You do not choose the break.
   You find it.

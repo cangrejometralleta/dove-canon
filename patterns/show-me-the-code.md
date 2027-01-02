@@ -1,4 +1,4 @@
-# Show me the Code
+# Show me the code
 
 - *Talk is cheap. Show me the code.*  
   Linus Torvalds, linux-kernel, 25 August 2000.

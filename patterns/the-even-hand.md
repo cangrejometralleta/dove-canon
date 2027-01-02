@@ -1,4 +1,4 @@
-# The Even Hand
+# The even hand
 
 - A machine reaches for symmetry.
   It looks finished.

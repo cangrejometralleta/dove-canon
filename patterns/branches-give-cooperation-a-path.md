@@ -1,4 +1,4 @@
-# Branches Give Cooperation a Path
+# Branches give cooperation a path
 
 - `main` (or `master`) holds the Canon and the accepted work.
 - Work on `main` or `master` when one change can be finished and integrated at a time,

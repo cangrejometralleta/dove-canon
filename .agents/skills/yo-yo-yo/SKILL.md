@@ -42,7 +42,7 @@ flowchart TD
     GROWTH -- Unclear --> CHECK["Name one focused check"]
 ```
 
-## When it Runs
+## When it runs
 
 Use at the beginning of a new session when recent work may matter.
 Also use when the user asks where they were, what remains,
@@ -113,7 +113,7 @@ Do not read every turn, every diff or the whole repository.
 Expand one nearby session or one changed path only when the summary
 cannot distinguish the active intent from a completed one.
 
-## Reconstruct the Handoff
+## Reconstruct the handoff
 
 Name five things:
 
@@ -127,7 +127,7 @@ Mark uncertain claims as `Inferred`.
 If history and git disagree, name the disagreement
 and trust neither until one focused check resolves it.
 
-## Check the Growth
+## Check the growth
 
 Group recent work by intent, not by file count alone.
 Ask:
@@ -146,7 +146,7 @@ Three changed files are a prompt to check, not proof of excess.
 Several intents in one file still mean `Split`.
 Do not review quality, find bugs or rank severity.
 
-## Go by Parts
+## Go by parts
 
 When the state is `Split`, divide by independent intent.
 For each part, name its outcome and owned paths.
@@ -170,7 +170,7 @@ Do not name a `Next` until the user answers.
 The chosen number becomes the selected step for
 [NextEpisode](../next-episode/SKILL.md).
 
-## What it Returns
+## What it returns
 
 Keep the three-act "Previously…" recap concise, then keep the opening short.
 Ground every claim in a session, a path, a commit or an explicit user message.

@@ -1,4 +1,4 @@
-# Musical References
+# Musical references
 
 - De La Soul ([EN](https://en.wikipedia.org/wiki/De_La_Soul) · [ES](https://es.wikipedia.org/wiki/De_La_Soul)),
   [*Ring Ring Ring (Ha Ha Hey)* on Spotify](https://open.spotify.com/album/6qCmReiPHtF7nf9eo8GtVp) —

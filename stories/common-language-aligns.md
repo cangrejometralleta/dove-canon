@@ -1,4 +1,4 @@
-# Common Language Aligns (UNDISTILLED)
+# Common language aligns (UNDISTILLED)
 
 A large part of the alignment problem can be patched
 with psychology and common language.

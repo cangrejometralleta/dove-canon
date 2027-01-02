@@ -13,7 +13,7 @@ The grouping lives in [The Geometry of Grouping](../../../patterns/the-geometry-
 The planes live in [Patterns](../../../PATTERNS.md).
 The attention lives in [Values](../../../VALUES.md).
 
-## Find the Joints
+## Find the joints
 
 Before the first step, read what is being explained
 and break it at the joints it already has.
@@ -29,7 +29,7 @@ When you find fewer than three, answer in one turn and say so.
 Order the parts so each one rests on the one before.
 The first part is the one nothing else needs.
 
-## Speak Plainly
+## Speak plainly
 
 - Use short words and short lines.  
   One idea per line.
@@ -43,7 +43,7 @@ The first part is the one nothing else needs.
 - Never talk down. Simple is not small.\
   the name is a nickname: write for an adult, without baby talk.
 
-## One Step per Turn
+## One step per turn
 
 Each turn explains one part, and only one.
 
@@ -57,7 +57,7 @@ Each turn explains one part, and only one.
 Keep each turn short enough to read in one breath.
 If a part needs more, it was two parts.
 
-## Draw when it Helps
+## Draw when it helps
 
 Use a Mermaid schema for:
 
@@ -69,7 +69,7 @@ Keep a schema to a handful of nodes.
 Label nodes with the plain words used in the text.
 Skip the schema when a sentence already shows it.
 
-## Check the Thread
+## Check the thread
 
 The question is a hand on the cord, not a test.
 Ask one, answerable in a word or a line:

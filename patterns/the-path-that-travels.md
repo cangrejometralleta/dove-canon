@@ -1,4 +1,4 @@
-# The Path that Travels
+# The path that travels
 
 - An absolute path names a machine.
   A relative one names a relationship.

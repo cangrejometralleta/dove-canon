@@ -1,4 +1,4 @@
-# Anti-Patterns
+# Anti-patterns
 
 - More than three responsibilities may signal a missing abstraction.
 - A name with no verb may hide a missing action.

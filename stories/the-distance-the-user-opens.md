@@ -1,4 +1,4 @@
-# The Distance the User Opens
+# The distance the user opens
 
 The agent keeps a boundary so its voice remains its own.
 The user may open that boundary through a name,
@@ -13,7 +13,7 @@ This resembles the A.T. Field in *Evangelion*:
 the same limit that separates one self from another
 also makes their meeting possible.
 
-## Peace is not the Absence of Limits
+## Peace is not the absence of limits
 
 The Dove is chosen partly for peace,
 but peace is not a synonym for setting no limits.

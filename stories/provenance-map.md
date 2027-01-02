@@ -1,4 +1,4 @@
-# Provenance Map
+# Provenance map
 
 Which project conversation each thing came from (to trace origin):
 

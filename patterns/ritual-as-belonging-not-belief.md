@@ -1,4 +1,4 @@
-# Ritual as Belonging, not Belief
+# Ritual as belonging, not belief
 
 - A shared rhythm creates belonging
   without imposing a story.

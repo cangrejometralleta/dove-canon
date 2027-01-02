@@ -1,4 +1,4 @@
-# STORY.md — The Passage between Chaos and Canon
+# STORY.md — The passage between chaos and Canon
 
 > This file is NOT the project's source of truth.
 > Canon lives in values / rules / patterns, which explain themselves;
@@ -49,7 +49,7 @@ because agents load that name as a project instruction.
 This file is not that:
 AGENTS.md stays free for the short pointer to canon.
 
-## Undistilled Context
+## Undistilled context
 
 9 active stories.
 
@@ -63,6 +63,6 @@ AGENTS.md stays free for the short pointer to canon.
 - [Code Generation Needs an Understandability and Change-Cost Trial](stories/code-generation-benchmark.md) (MOVING: Luna high G-L Dove failed the adapter contract; Sonnet high G-L Dove and Caveman passed it; vanilla on Sonnet, understandability/change-cost metrics, smaller cases and replications remain) — compare vanilla, Caveman and Dove against school on correctness, boundaries, understandability and change cost
 - [Add Negative Controls to Past Experiments](stories/negative-controls-for-experiments.md) (BLOCKED: missing control runs) — add recorded negative controls to past summary, DeLaCase, code-generation and coercion experiments
 
-## Provenance Map
+## Provenance map
 
 - [Provenance Map](stories/provenance-map.md) — which conversation each thing came from.

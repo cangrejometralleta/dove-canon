@@ -1,4 +1,4 @@
-# Three over Four
+# Three over four
 
 - The bar counts four, the phrase counts three.
 - A three-group over a four-grid

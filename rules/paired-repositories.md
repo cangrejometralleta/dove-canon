@@ -1,4 +1,4 @@
-# Paired Repositories
+# Paired repositories
 
 > Provisional. Written from practice, not yet weathered.
 
@@ -18,7 +18,7 @@
   A repository that adopts Dove Canon records its own pairs;
   this one does not list them.
 
-## What the Section Looks Like
+## What the section looks like
 
 ```md
 ## Paired Repositories
@@ -34,7 +34,7 @@ these paths. Do not ask the user for their locations again when both checkouts
 are present.
 ```
 
-## Why a Memory and not a Question
+## Why a memory and not a question
 
 The boundary between two repositories is where a change breaks.  
 An agent that does not know where the other side lives will edit one half

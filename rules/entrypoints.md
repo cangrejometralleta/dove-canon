@@ -11,7 +11,7 @@
 - See [Scripts](scripts.md) for what the two doors do.  
   This rule says how the doors are declared and multiplied.
 
-## One Logic, one Shim per Platform
+## One logic, one shim per platform
 
 - A shim is the thin file a platform knows how to open,  
   and it does nothing but call the logic that lives elsewhere.
@@ -36,7 +36,7 @@ call "%~dp0run-bash.cmd" deploy.sh %*
 exit /b %errorlevel%
 ```
 
-## The Order of the Search
+## The order of the search
 
 - What you choose is not an interpreter. It is a toolbox.  
   Prefer the interpreter that sees the tools the script names.
@@ -47,7 +47,7 @@ exit /b %errorlevel%
 - An interpreter that runs but cannot find its tools is worse than none.  
   It fails further in.
 
-## The Invariants
+## The invariants
 
 - The shim propagates the exit code.  
   Without it, a Windows CI passes always.

@@ -1,4 +1,4 @@
-# A Channel for Design (UNDISTILLED)
+# A channel for design (UNDISTILLED)
 
 The Canon teaches how to read and write, but not where a design learns to
 live. Design needs change, and no one door takes them in. One skill,

@@ -14,7 +14,7 @@ The Canon lives in [Emoji](../../../rules/emoji.md),
 [Structure](../../../rules/structure.md)
 and [Channels](../../../rules/channels.md).
 
-## What it Reads
+## What it reads
 
 Three sources, all from git. Nothing else.
 
@@ -41,7 +41,7 @@ Three sources, all from git. Nothing else.
 Read untracked files before grouping them.
 Never infer their feature from a filename alone.
 
-## What it Explains
+## What it explains
 
 Before staging anything, name each feature and its paths.
 Explain why each group belongs in one commit.
@@ -58,7 +58,7 @@ Commit 2 — Add the commit workflow
 Ask before proceeding when a path could belong to more than one feature.
 Do not stage a mixed hunk merely because its file is already in a group.
 
-## What it Does
+## What it does
 
 1. Analyze every local change before staging,
    and clear [Plaintext Credentials](#plaintext-credentials) first.
@@ -125,7 +125,7 @@ from the one the repository documents.
 A failed deploy does not undo the push. Report the failure,
 the command or run, and stop; never retry in a loop or force a different route.
 
-## First Commit
+## First commit
 
 When the repository has no `HEAD`, nothing has grown yet.
 Skip the feature analysis and the growth check; make one commit.
@@ -137,7 +137,7 @@ Skip the feature analysis and the growth check; make one commit.
 Before staging, check that a `.gitignore` exists
 and that no secret or ignored file is included.
 
-## Plaintext Credentials
+## Plaintext credentials
 
 A collection remembers what the request needed.
 Clear it before it becomes history.
@@ -172,7 +172,7 @@ When unsure whether a value is real, treat it as real and warn.
 - config/app.yaml:12 — db.password
 ```
 
-## Branches Keep the Flow
+## Branches keep the flow
 
 - Work on `main` when one change can be finished and integrated at a time.
 - Use a feature branch when work needs isolation or can proceed in parallel.
@@ -187,7 +187,7 @@ When unsure whether a value is real, treat it as real and warn.
 - [Branches Give Cooperation a Path](../../../patterns/branches-give-cooperation-a-path.md)
   describes direct integration and the optional shared integration branch.
 
-## The Boundaries
+## The boundaries
 
 - Never commit secrets, generated credentials or ignored files.
 - Never rewrite, amend or squash existing commits unless asked.
@@ -207,7 +207,7 @@ When unsure whether a value is real, treat it as real and warn.
 - Never create an upstream without naming the branch and asking first.
 - If nothing changed, say so and stop.
 
-## What it Returns
+## What it returns
 
 After the push, report the feature commits and destination.
 After the deploy, add one line for its result:

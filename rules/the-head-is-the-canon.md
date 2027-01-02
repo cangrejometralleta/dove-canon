@@ -1,4 +1,4 @@
-# The Head is the Canon
+# The head is the Canon
 
 - The Canon is the head of `main`, and nothing else.
   A tag or release is a named snapshot for distribution, never a second Canon.

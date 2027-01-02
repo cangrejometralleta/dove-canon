@@ -1,4 +1,4 @@
-# No Inherited Structure, more Invented Ritual
+# No inherited structure, more invented ritual
 
 - A group without inherited structure
   invents more ritual, not less —

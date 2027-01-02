@@ -1,4 +1,4 @@
-# Count me In
+# Count me in
 
 - No band starts on the downbeat.
   Someone counts first.

@@ -1,4 +1,4 @@
-# Thinking with the Fingers (SPECULATIVE)
+# Thinking with the fingers (SPECULATIVE)
 
 Kept in the words it arrived in, with spelling lightly touched.
 

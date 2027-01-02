@@ -1,4 +1,4 @@
-# Every Vendor is a Guest
+# Every vendor is a guest
 
 - A library arrives useful and leaves expensive.
 - Let it in through one door,

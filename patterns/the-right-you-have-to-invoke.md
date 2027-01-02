@@ -1,4 +1,4 @@
-# The Right you have to Invoke
+# The right you have to invoke
 
 - Silence protects nothing until you declare it.
   A file you simply never committed

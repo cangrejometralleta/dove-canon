@@ -1,4 +1,4 @@
-# Reading this Repository
+# Reading this repository
 
 - A deliberate choice looks like an error  
   to a reader in a hurry.

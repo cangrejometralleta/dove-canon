@@ -1,4 +1,4 @@
-# The Release Names a Snapshot
+# The release names a snapshot
 
 - `main` remains the Canon; a stable release names a useful snapshot for distribution.
 - Keep release ceremony small: name the snapshot, describe what it offers,

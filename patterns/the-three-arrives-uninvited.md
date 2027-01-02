@@ -1,4 +1,4 @@
-# The Three Arrives Uninvited
+# The three arrives uninvited
 
 - A wide screen invites two columns.
   The hand reached for three.

@@ -1,4 +1,4 @@
-# The Harness must Die
+# The harness must die
 
 - Dove Canon is a temporary scaffold of language, patterns and rules for working with an agent.
 - Keep the guidance that helps people understand and verify the work. Remove steps that have become ceremony.

@@ -5,7 +5,7 @@
 >
 > Values believes. This remembers.
 
-## The Where, Divided
+## The where, divided
 
 - [One Instinct, Three Planes](patterns/one-instinct-three-planes.md)
 - [The Three Arrives Uninvited](patterns/the-three-arrives-uninvited.md)

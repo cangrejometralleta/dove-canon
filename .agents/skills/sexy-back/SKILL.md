@@ -9,7 +9,7 @@ The name recalls *SexyBack* by Justin Timberlake.
 A quipu can be rolled up; the detour stays in its cord
 while the hands return to the origin.
 
-## Find the Origin
+## Find the origin
 
 Read the current conversation for the user's initial purpose
 and the later corrections that still govern it.
@@ -21,7 +21,7 @@ its current `Intent` may describe a digression.
 If the origin cannot be recovered, ask which topic the user means.
 Never invent it from the skill's name or the most recent recommendation.
 
-## Roll up the Detour
+## Roll up the detour
 
 Briefly name the original topic and where it stands.
 Preserve any unresolved decision or useful result from the digression

@@ -16,13 +16,13 @@ The passage lives in [STORY.md](../../../STORY.md)
 and in the README, under "How Context Becomes Canon".
 The flow lives in [the Distillation Flow](distillation-flow.md).
 
-## Two Kinds of Project
+## Two kinds of project
 
 The passage is the same everywhere: chaos, stories, then what governs.
 Only the destinations change. Read the project's own `STORY.md` first;
 its diagram names them. Without one, use the nearer map below.
 
-## Origins and Story Boundaries
+## Origins and story boundaries
 
 A story may come from any source the user names or the project makes available:
 a Jira ticket, another tracker, a document, a pull request, a conversation,
@@ -64,7 +64,7 @@ worked as a source directly, subject to the project's own privacy boundaries.
 A code project's story may be work that has not stopped moving.
 That is its own state, and it never drains early.
 
-## Blocked is not Waiting
+## Blocked is not waiting
 
 `Waiting` needs the world to repeat something; nobody can hurry it.
 `Blocked` needs someone to do something: decide, build, or land another story.
@@ -75,7 +75,7 @@ That is its own state, and it never drains early.
 - A story with parts blocks only the part that waits.  
   The free part is named apart, so it can move alone.
 
-## When it Runs
+## When it runs
 
 - The user asks for pending, undistilled or open stories.
 - The user asks to assess stories from named source records or split a shared
@@ -153,7 +153,7 @@ Use the destinations from the project's map, plus two that hold anywhere:
 A story that only shrinks keeps its slot.
 Say so; the count does not move.
 
-## What it Returns
+## What it returns
 
 ```text
 ✅ Merged own linter and LiteLLM into stories/roadmap.md

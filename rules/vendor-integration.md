@@ -1,4 +1,4 @@
-# Vendor Integration
+# Vendor integration
 
 - Keep shared instructions in one canonical source.
   Vendor directories must not hold independent copies.
@@ -9,7 +9,7 @@
 - The same rule unbrands the words:
   [Unbrand](unbrand.md) keeps the vendor out of the work.
 
-## One Source, every Entrance
+## One source, every entrance
 
 This repository keeps agent instructions in `.agents/agents/`
 and skills in `.agents/skills/`.
@@ -60,7 +60,7 @@ A link shares files; it does not convert formats.
 The TOML reference is an instruction to the agent,
 not an automatic markdown import.
 
-## Keep the Boundary small
+## Keep the boundary small
 
 - Edit shared behavior in the canonical source only.
   Vendor adapters hold discovery metadata and loading instructions.

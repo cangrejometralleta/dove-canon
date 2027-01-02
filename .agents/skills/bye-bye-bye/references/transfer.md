@@ -7,7 +7,7 @@ Do not require the destination path or checkout. The receiver owns the active
 The Canon lives in [Paired Repositories](../../../../rules/paired-repositories.md)
 and [Session Handoff](../../../../rules/session-checkpoint.md).
 
-## Prepare a Copy-Ready Handoff
+## Prepare a copy-ready handoff
 
 By default, make a portable handoff in the response. Read the current thread
 and source repository state, then produce a complete `# Handoff` in one
@@ -37,7 +37,7 @@ or log references, and one `Next` needed to resume. Do not reproduce the whole
 conversation or expose extra branches as options. To return, create the same
 copy-ready handoff in the opposite direction.
 
-## The Shape
+## The shape
 
 ```markdown
 # Handoff
@@ -64,7 +64,7 @@ copy-ready handoff in the opposite direction.
 Keep each field to one short paragraph. Use `None` when a field does not apply.
 Mark uncertain claims as `Inferred`.
 
-## What it Returns
+## What it returns
 
 Return the copy-ready `.handoff.md` as one block and state its target filename
 and next invocation: paste it at the destination root, then use `yo-yo-yo`.

@@ -1,4 +1,4 @@
-# Agent Tests
+# Agent tests
 
 What the harness claims about an agent, measured.
 Every suite carries a Blank arm or negative controls

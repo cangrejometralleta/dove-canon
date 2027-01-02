@@ -9,7 +9,7 @@
 - Keep algorithmic and protocol constants beside their logic.  
   A deployment must not redefine what the algorithm means.
 
-## Global Constants Define shared Meaning
+## Global constants define shared meaning
 
 - Separate global constants from environment defaults.  
   A default can be overridden; a global constant cannot.
@@ -33,7 +33,7 @@ so the change travels with the code that uses them.
 JSON and TOML equivalents are in
 [Configuration Examples](../references/configuration-examples.md).
 
-## Files Describe the Values
+## Files describe the values
 
 - Choose one format per configuration set.  
   YAML, JSON and TOML below are alternatives.
@@ -68,7 +68,7 @@ requestTimeoutSeconds: 15
 JSON and TOML environment-file examples are in
 [Configuration Examples](../references/configuration-examples.md).
 
-## Environments Select the Values
+## Environments select the values
 
 - Select the environment explicitly at startup.  
   Reject an unknown environment or a missing selected file.
@@ -108,7 +108,7 @@ The loader implements selection, overrides and validation.
 YAML, JSON and TOML only describe data;  
 they do not expand environment variables on their own.
 
-## The Declared Surface
+## The declared surface
 
 > Proposed. Drawn from one project, cangrejometralleta/muchi-api,
 > and not yet weathered by a second.
@@ -138,7 +138,7 @@ Three sources, and the order never changes:
 the argument, then the environment, then the default.
 Each one is more explicit than the one behind it.
 
-## Six Kinds, in three Pairs
+## Six kinds, in three pairs
 
 > Proposed. Four are Canon above. Domain data and deployment topology
 > come from one project and await a second.
@@ -176,7 +176,7 @@ where it lives, who may change it, and what breaks if it moves.
 - Six kinds do not fit in a head. Three pairs do.  
   Ask which pair first, then which of the two.
 
-## Constants Stay with their Meaning
+## Constants stay with their meaning
 
 A unit conversion belongs beside the calculation:
 

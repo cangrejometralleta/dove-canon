@@ -12,7 +12,7 @@ The Canon lives in [Cat and Mouse](../../../rules/cat-and-mouse.md)
 and [Tests](../../../rules/tests.md).
 The coding checklist lives in [Like to Move It](../like-to-move-it/SKILL.md).
 
-## When it Runs
+## When it runs
 
 - The user says `let's play cat and mouse` or `juguemos al gato y al ratón`.
 - The user asks to test an API or service against its spec (`qa`, `openapi.yaml`).
@@ -20,7 +20,7 @@ The coding checklist lives in [Like to Move It](../like-to-move-it/SKILL.md).
 - The user asks for black-box smoke checks or fuzzy testing against live or local routes.
 - A confirmed defect needs verified closure from the outside after `dev` fixes it.
 
-## QA Workflow (Challenger)
+## QA workflow (challenger)
 
 Work strictly from the declared spec (`openapi.yaml`, schemas, status codes)
 without trusting internal mocks or code assumptions.
@@ -53,7 +53,7 @@ without trusting internal mocks or code assumptions.
    trigger real payments, or mutate external third-party state; test rejection
    edges (`400`, `401`, `409`) instead of destructive writes.
 
-## Dev Pairing (Builder)
+## Dev pairing (builder)
 
 When QA surfaces a failure or ambiguity, `dev` fixes the root without relaxing guarantees:
 
@@ -66,14 +66,14 @@ When QA surfaces a failure or ambiguity, `dev` fixes the root without relaxing g
 - **Unit test the exact regression** — prove the fix in code with tests named
   after the use case, then redeploy or rebuild before returning to QA.
 
-## Questions and Closure
+## Questions and closure
 
 - Escalate ambiguities or guarantee trade-offs to the `Person` in plain language
   before editing the contract.
 - A confirmed defect stays open until `dev` deploys the fix and `qa` re-runs
   the failing check plus fuzzy suite from outside and observes all cases pass.
 
-## What it Returns
+## What it returns
 
 Keep the report factual and tied to the contract:
 

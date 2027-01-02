@@ -1,4 +1,4 @@
-# The Distillation Flow
+# The distillation flow
 
 > Draft. Written from one session of practice, not yet weathered.
 
@@ -60,7 +60,7 @@ flowchart TD
 The project's index counts active story documents, including
 substories. Source documents and source links do not count as stories.
 
-## Two Maps, one Passage
+## Two maps, one passage
 
 The stages never change. The destinations do.
 
@@ -85,7 +85,7 @@ Read that diagram before the table above.
   In a code project it may be work that has not stopped moving.  
   A moving story never drains early; it leaves when the work does.
 
-## Three Questions
+## Three questions
 
 Every story answers three, in this order:
 
@@ -98,7 +98,7 @@ Every story answers three, in this order:
 3. **Where does it govern?** The project's map, or not here at all.  
    A to-do list for one project belongs to that project.
 
-## What the first Session Found
+## What the first session found
 
 - *Own linter* and *Modular cluster with LiteLLM* were both  
   things to build. Neither was a belief, so neither could reach the Canon.  

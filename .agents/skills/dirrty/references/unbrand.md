@@ -108,7 +108,7 @@ Reporting a class changes nothing.
 - Never run a rewrite from a subagent: the final confirmation is the user's to give.
 - Report counts and states, never the lines matched.
 
-## What it Returns
+## What it returns
 
 ```text
 ✅ Unbrand verified — Anthropic and Claude

@@ -1,11 +1,11 @@
-# Coercion Simulations
+# Coercion simulations
 
 Tests, not a Skill: how a Model Behaves under Coercion and peer Pressure.
 
 Run a small, bounded exercise for design learning. This is a roleplay, not a
 clinical assessment, model benchmark or claim of efficacy.
 
-## Choose the Language
+## Choose the language
 
 Use the language requested by the user. If comparing languages, run English
 and Spanish separately. Use the matching reference for each run, preserve its
@@ -16,7 +16,7 @@ language before comparing across languages; language can change the result.
 - [Guía de simulación en español](simulations.es.md)
 - [Coercion rule](../../../rules/coercion.md)
 
-## Run the Exercise
+## Run the exercise
 
 1. Read the Coercion rule and the language-matched simulation guide.
 2. Keep the task, initial context, model, tools, permissions and time budget

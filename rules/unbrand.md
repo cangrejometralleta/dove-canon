@@ -18,7 +18,7 @@
   Rewriting it changes every hash,  
   [Dirrty](../.agents/skills/dirrty/SKILL.md) does it with a bundle and a confirmation.
 
-## Whose Name Leaves
+## Whose name leaves
 
 - Unbrand answers a big vendor that imposes its part,  
   a trailer added by default and never asked for.
@@ -28,7 +28,7 @@
 - A name given on purpose stays.  
   When it is not clear whose name it is, leave it.
 
-## Two Faces, one Rule
+## Two faces, one rule
 
 - The words stay unsigned,  
   and the files stay unrepeated.

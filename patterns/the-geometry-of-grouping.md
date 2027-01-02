@@ -1,4 +1,4 @@
-# The Geometry of Grouping
+# The geometry of grouping
 
 - A count is not neutral.  
   It depends on the level you group at.
