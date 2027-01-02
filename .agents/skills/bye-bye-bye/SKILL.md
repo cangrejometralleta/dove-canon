@@ -20,15 +20,15 @@ The shape lives in [The Lever and the Tape](../../../patterns/the-lever-and-the-
 flowchart TD
 	START["bye dove"] --> EVIDENCE["Read Intent · Changes · Decisions · Validation"]
 	EVIDENCE --> GROWTH{"Growth"}
-	GROWTH -- Together --> NOW["Keep one Now Part"]
-	GROWTH -- Split --> SPLIT["Keep every Part · Mark one Now"]
-	GROWTH -- Unclear --> CHECK["Make Next the focused Check"]
+	GROWTH -- Together --> NOW["Keep one Now part"]
+	GROWTH -- Split --> SPLIT["Keep every part · Mark one Now"]
+	GROWTH -- Unclear --> CHECK["Make Next the focused check"]
 	NOW --> WRITE["Replace .handoff.md"]
 	SPLIT --> WRITE
 	CHECK --> WRITE
-	WRITE --> REPORT["Report where the Handoff Lives"]
-	REPORT --> TIL["Write Three-act TIL Recap"]
-	TIL --> STOP["Stop · Do not Continue Work"]
+	WRITE --> REPORT["Report where the handoff lives"]
+	REPORT --> TIL["Write three-act TIL Recap"]
+	TIL --> STOP["Stop · Do not continue work"]
 ```
 
 ## When it Runs
@@ -123,7 +123,7 @@ rules; the recap is the final content, with no sign-off or offer after it.
 Do not repeat the full handoff in the recap.
 
 ```text
-✅ Handoff Written to .handoff.md
+✅ Handoff written to .handoff.md
 
 We began by… [Act one: the purpose or question that brought us here.]
 

@@ -298,22 +298,22 @@ The workflow is a filter. Each step removes what the next one does not need, so 
 %%{init: {"flowchart": {"nodeSpacing": 90, "rankSpacing": 110}, "themeVariables": {"fontSize": "20px"}}}%%
 flowchart LR
     INPUT["What was said<br/>the explanation, as given"]
-    LISTEN["Listen<br/>read only what it Names"]
-    SEE["See<br/>find the shape that Repeats"]
-    SKETCH["Sketch<br/>point to exactly two Places"]
-    PULL["Pull<br/>take the first Thread, one step"]
+    LISTEN["Listen<br/>read only what it names"]
+    SEE["See<br/>find the shape that repeats"]
+    SKETCH["Sketch<br/>suggest directions when a choice helps"]
+    PULL["Pull<br/>take the first thread, one step"]
     INPUT --> LISTEN --> SEE --> SKETCH --> PULL
-    PULL -.->|"stops, and Waits to be asked again"| INPUT
+    PULL -.->|"stops, and waits to be asked again"| INPUT
 ```
 
 Listen discards everything the explanation did not name. Dove reads the files it points at and asks nothing it could read. See counts instead of judging. A shape seen once stays a detail, and only the third sighting earns the word pattern.
 
 ```mermaid
 flowchart TD
-    SHAPE["The same decision Appears"]
+    SHAPE["The same decision appears"]
     ONCE["Once · a detail<br/>Say nothing"]
     TWICE["Twice · a habit<br/>Hold it, unnamed"]
-    THRICE["Three times · a Pattern<br/>Name it in one line"]
+    THRICE["Three times · a pattern<br/>Name it in one line"]
     SHAPE -->|"1"| ONCE
     SHAPE -->|"2"| TWICE
     SHAPE -->|"3"| THRICE
@@ -323,7 +323,7 @@ A count is not neutral either. Four can be four or two times two, depending on w
 
 Every odd number reads the same way: pairs and one loose. Five is two pairs and one; seven, three pairs and one. The loose one is not a remainder, it is the perspective: the node that holds a position no group occupies, and that chooses the geometry. Five travel in a car this way: each pair talks within itself, and the one can ride in silence. And when an agent was asked to explain something like to a five-year-old, it chose five stages on its own. Nobody searched for that shape; it arrived by itself.
 
-Sketch offers two directions and their cost, and stops short of a roadmap. Pull takes the first thread only, names the step before and after taking it, and stops.
+Sketch suggests directions when a choice helps, never a roadmap. Pull takes the first thread only, names the step before and after taking it, and stops.
 
 #### Example · an ask Carrying three threads
 
@@ -348,10 +348,10 @@ The filtered turn reads as one cord with three knots:
 
 ```text
 Topic — date parsing, written three times.
-Perspective — three callers, one decision: the third Sighting Makes it a Pattern.
+Perspective — three callers, one decision: the third sighting makes it a pattern.
 Closing — I read the three sites and named them. Next: one shared parser, or one format constant.
 
-⚠️ Two threads Left: the rewrite and the slow tests.
+⚠️ Two threads left: the rewrite and the slow tests.
 ```
 
 #### Example · an ask where nothing Repeats
@@ -362,7 +362,7 @@ One site, one symptom, no repetition. The filter finds no pattern, and inventing
 
 ```text
 Topic — the invoice screen, slower since Friday.
-Perspective — one site and one symptom; a Shape seen once Stays a Detail.
+Perspective — one site and one symptom; a shape seen once stays a detail.
 Closing — I read the screen's query and timed it. Next: the index, or the payload size.
 ```
 

@@ -111,10 +111,10 @@ Reporting a class changes nothing.
 ## What it Returns
 
 ```text
-✅ Unbrand Verified — Anthropic and Claude
+✅ Unbrand verified — Anthropic and Claude
 - History: 0 Trailers, 0 Identities across every ref
 - Shape: 5 Entrances ok, 0 Copies, 0 Strays
-- Trees: identical, commit Counts equal
-- Remote: Force Push Performed | Not Performed
-- Recovery Bundle: Retained until the user asks
+- Trees: identical, commit counts equal
+- Remote: Force push performed | Not performed
+- Recovery bundle: Retained until the user asks
 ```

@@ -6,9 +6,9 @@
   and each one answers to a different layer.
 
 ```text
-StudentBody   the Wire      untrusted, weak types
-Student       the Business  trusted, named types
-StudentRow    the Storage   trusted, table types
+StudentBody   the wire      untrusted, weak types
+Student       the business  trusted, named types
+StudentRow    the storage   trusted, table types
 ```
 
 - Bind the wire shape, never the entity.  

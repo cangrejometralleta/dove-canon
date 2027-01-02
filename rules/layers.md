@@ -25,10 +25,10 @@
   The tests move with the responsibility they prove.
 
 ```text
-transport   the Shapes; imports nothing
-core        the Business; no HTTP, no driver
-app         services, Store Ports, crossing, form, caller
-handler     the Script
+transport   the shapes; imports nothing
+core        the business; no HTTP, no driver
+app         services, Store ports, crossing, form, caller
+handler     the script
 adapters    THE ONLY PACKAGES THAT NAME A VENDOR
 ```
 

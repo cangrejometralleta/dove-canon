@@ -156,8 +156,8 @@ Say so; the count does not move.
 ## What it Returns
 
 ```text
-✅ Merged Own linter and LiteLLM into stories/roadmap.md
-STORY.md has 8 active Stories.
+✅ Merged own linter and LiteLLM into stories/roadmap.md
+STORY.md has 8 active stories.
 
 Next — commit the merge.
 ```

@@ -7,54 +7,54 @@ This is how one story leaves, in the Canon or in a code project.
 
 ```mermaid
 flowchart TD
-    ASK["pending stories or named source?"] --> KIND{"Which Project?"}
+    ASK["pending stories or named source?"] --> KIND{"Which project?"}
     KIND -- "the Canon" --> CANONMAP["Values · Rules · Patterns"]
     KIND -- "a code project" --> CODEMAP["docs · code + tests · contract"]
     CANONMAP --> ORIGIN["Read the index or relevant named sources"]
     CODEMAP --> ORIGIN
-    ORIGIN --> UNIT{"What is the Story boundary?"}
-    UNIT -- "one outcome, one intent" --> SINGLE["One Story links its source records"]
-    UNIT -- "independent outcomes or triggers" --> SPLIT["Separate Story docs link to the shared source"]
+    ORIGIN --> UNIT{"What is the story boundary?"}
+    UNIT -- "one outcome, one intent" --> SINGLE["One story links its source records"]
+    UNIT -- "independent outcomes or triggers" --> SPLIT["Separate story docs link to the shared source"]
     UNIT -- "shared context, parts move separately" --> SUB["Parent links substories; each has its own state"]
-    SINGLE --> SURVEY["Survey each Story and its relevant sources"]
+    SINGLE --> SURVEY["Survey each story and its relevant sources"]
     SPLIT --> SURVEY
     SUB --> SURVEY
-    SURVEY --> STATE{"State of each Story"}
+    SURVEY --> STATE{"State of each story"}
 
-    STATE -- "trigger Met" --> READY["Ready"]
-    STATE -- "already Said" --> ANSWERED["Answered"]
+    STATE -- "trigger met" --> READY["Ready"]
+    STATE -- "already said" --> ANSWERED["Answered"]
     STATE -- "same kind as another" --> MERGE["Merge"]
     STATE -- "another repo's work" --> MISPLACED["Misplaced"]
     STATE -- "still in progress" --> MOVING["Moving"]
-    STATE -- "a Dependency stands" --> BLOCKED["Blocked"]
-    STATE -- "trigger not Met" --> WAIT["Waiting"]
+    STATE -- "a dependency stands" --> BLOCKED["Blocked"]
+    STATE -- "trigger not met" --> WAIT["Waiting"]
     STATE -- "a hunch" --> SPEC["Speculative"]
 
-    BLOCKED --> UNBLOCK["Offer the Unblocking step"]
+    BLOCKED --> UNBLOCK["Offer the unblocking step"]
     UNBLOCK --> OFFER
-    MOVING --> LISTED["Listed, never Offered"]
+    MOVING --> LISTED["Listed, never offered"]
     WAIT --> LISTED
     SPEC --> LISTED
 
-    READY --> OFFER["Table · Count · three Options"]
+    READY --> OFFER["Table · Count · three options"]
     ANSWERED --> OFFER
     MERGE --> OFFER
     MISPLACED --> OFFER
 
-    OFFER --> PICK{"User Picks one"}
-    PICK --> READ["Read the Story whole"]
-    READ --> WHERE{"Where does it Govern?"}
+    OFFER --> PICK{"User picks one"}
+    PICK --> READ["Read the story whole"]
+    READ --> WHERE{"Where does it govern?"}
 
-    WHERE -- "the project's map" --> LAND["Land it · a Rule with its Test · a Doc in every language"]
+    WHERE -- "the project's map" --> LAND["Land it · a rule with its test · a doc in every language"]
     WHERE -- "another repo" --> HANDOFF["Name it · hand it over"]
-    WHERE -- "already Said" --> NOWHERE["nowhere"]
+    WHERE -- "already said" --> NOWHERE["nowhere"]
 
-    LAND --> DRAIN["Delete or Shorten the Story"]
+    LAND --> DRAIN["Delete or Shorten the story"]
     HANDOFF --> DRAIN
     NOWHERE --> DRAIN
 
-    DRAIN --> INDEX["Update STORY.md · the Door · Links"]
-    INDEX --> STOP["Stop · the commit is its own Request"]
+    DRAIN --> INDEX["Update STORY.md · the door · Links"]
+    INDEX --> STOP["Stop · the commit is its own request"]
 ```
 
 The project's index counts active story documents, including

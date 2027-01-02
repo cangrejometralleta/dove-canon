@@ -80,8 +80,8 @@ Keep the report factual and tied to the contract:
 ```text
 ✅ **QA Summary** — 31/31 contract checks and 80/80 seeded fuzz cases passed (seed=...).
 
-- **Confirmed Defects** — route, observed vs declared behavior (or "none").
-- **Open Questions** — plain-language contract ambiguities for `Person` (if any).
+- **Confirmed defects** — route, observed vs declared behavior (or "none").
+- **Open questions** — plain-language contract ambiguities for `Person` (if any).
 ```
 
 ## Bounds

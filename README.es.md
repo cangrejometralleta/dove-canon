@@ -81,8 +81,8 @@ Agente       lee el estado actual y da un paso verificable
 Una sesión normal es corta a propósito:
 
 ```text
-yo-yo-yo          reconstruye el Contexto y nombra un siguiente Paso
-next-episode      toma y verifica un Paso; si no hay uno nombrado, ofrece caminos
+yo-yo-yo          reconstruye el contexto y nombra un siguiente paso
+next-episode      toma y verifica un paso; si no hay uno nombrado, ofrece caminos
 til               resume la sesión en tres actos breves
 bye-bye-bye       deja un handoff y termina con un resumen TIL
 ```
@@ -109,14 +109,14 @@ de una interrupción.
 ## El Mapa del Repositorio
 
 ```text
-VALUES.md   el Porqué      creencias, en values/
-RULES.md    el Cómo        reglas verificables, en rules/
-PATTERNS.md el Dónde       raíces que se repiten, en patterns/
-AGENTS.md   el Puntero     lo que un agente carga solo
+VALUES.md   el porqué      creencias, en values/
+RULES.md    el cómo        reglas verificables, en rules/
+PATTERNS.md el dónde       raíces que se repiten, en patterns/
+AGENTS.md   el puntero     lo que un agente carga solo
 .agents/    agents/ y skills/, las operaciones
 cli/        CLI instalador @joacorandom/dove (`build.sh` y `run.sh`)
 examples/   school/ en Go, Java y TypeScript; specs/ guarda lo que los genera
-docs/       la Presentación, en inglés y en español
+docs/       la presentación, en inglés y en español
 stories/    STORY.md, stories/ y chaos/: contexto, aún no canon
 ```
 
@@ -169,9 +169,9 @@ relaciones.
 
 ```mermaid
 flowchart LR
-    VALUES["VALUES<br/>el Porqué"] -- "el Porqué se vuelve Cómo" --> RULES["RULES<br/>el Cómo"]
-    RULES -- "el Cómo Revela su Raíz" --> PATTERNS["PATTERNS<br/>el Dónde"]
-    PATTERNS -- "la Raíz Fundamenta el Porqué" --> VALUES
+    VALUES["VALUES<br/>el porqué"] -- "el porqué se vuelve cómo" --> RULES["RULES<br/>el cómo"]
+    RULES -- "el cómo revela su raíz" --> PATTERNS["PATTERNS<br/>el dónde"]
+    PATTERNS -- "la raíz fundamenta el porqué" --> VALUES
 ```
 
 Una regla debe poder ejecutarla un agente, o es un valor. Las reglas son
@@ -516,7 +516,7 @@ flowchart LR
     CHAOS["chaos/<br/>la vida en bruto<br/>privado, nunca commiteado"]
     STORY["STORY.md<br/>sin la persona<br/>público, aún no canon"]
     CANON["VALUES · RULES · PATTERNS<br/>lo que sobrevivió<br/>el canon"]
-    CHAOS -- "Quitar la Persona" --> STORY -- "Quitar la Historia" --> CANON
+    CHAOS -- "Quitar la persona" --> STORY -- "Quitar la historia" --> CANON
 ```
 
 - Una creencia va a values, una regla que un agente puede correr va a rules, una raíz va a patterns.

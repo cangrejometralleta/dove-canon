@@ -19,19 +19,19 @@ The shape lives in [The Lever and the Tape](../../../patterns/the-lever-and-the-
 
 ```mermaid
 flowchart TD
-    START["next · go · vamos · sigues · let's go · come on<br/>sigue · continue · go on · 1/2/3"] --> FIND{"Recommendation Found?"}
+    START["next · go · vamos · sigues · let's go · come on<br/>sigue · continue · go on · 1/2/3"] --> FIND{"Recommendation found?"}
     FIND -- No --> OPTIONS["Offer up to three grounded paths · Wait"]
-    FIND -- Yes --> HOLDS{"Still Holds?"}
-    HOLDS -- No --> RENAME["Name what Changed · Restate one Step"]
-    HOLDS -- Yes --> REPEAT{"Same outcome-level Step<br/>in 3 consecutive invocations?"}
+    FIND -- Yes --> HOLDS{"Still holds?"}
+    HOLDS -- No --> RENAME["Name what changed · Restate one step"]
+    HOLDS -- Yes --> REPEAT{"Same outcome-level step<br/>in 3 consecutive invocations?"}
     REPEAT -- Yes --> BLOCKED["Say what is missing · Stop"]
-    REPEAT -- No --> SIZE{"One Step?"}
+    REPEAT -- No --> SIZE{"One step?"}
     RENAME --> REPEAT
-    SIZE -- No --> SPLIT["Take the first independent Part"]
-    SIZE -- Yes --> DO["Take the Step"]
+    SIZE -- No --> SPLIT["Take the first independent part"]
+    SIZE -- Yes --> DO["Take the step"]
     SPLIT --> DO
-    DO --> VERIFY["Verify what the Step Claims"]
-    VERIFY --> REPORT["Report Done · Name the next Step"]
+    DO --> VERIFY["Verify what the step claims"]
+    VERIFY --> REPORT["Report Done · Name the next step"]
 ```
 
 ## When it Runs
@@ -138,9 +138,9 @@ they affect the step. These conditional details keep a step report concise;
 the closing handoff retains the full state.
 
 ```text
-✅ **Done** — Linked the reading Rotation into the rules index.
+✅ **Done** — Linked the reading rotation into the rules index.
 
-**Verified** — the path Resolves; the frontmatter parses.
+**Verified** — the path resolves; the frontmatter parses.
 **Next** — Reload the skills in the local client.
 **Later** *(context only)* — Translate the rotation labels.
 ```
@@ -148,7 +148,7 @@ the closing handoff retains the full state.
 When nothing holds:
 
 ```text
-⚠️ No standing Recommendation found.
+⚠️ No standing recommendation found.
 Offer up to three grounded paths and wait for the user's choice.
 ```
 

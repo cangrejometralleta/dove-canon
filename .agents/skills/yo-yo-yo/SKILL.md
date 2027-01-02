@@ -26,20 +26,20 @@ The shape lives in [The Lever and the Tape](../../../patterns/the-lever-and-the-
 
 ```mermaid
 flowchart TD
-    START["hey · yo · hi · hola · sup dove"] --> UPSTREAM{"Upstream Exists?"}
-    UPSTREAM -- Yes --> PULL["Attempt Pull · Rebase · Autostash"]
-    UPSTREAM -- No --> LOCAL["Continue from local State"]
-    PULL --> SYNC{"Synchronization Succeeded?"}
-    SYNC -- No --> SAFE{"Git State Safe to Read?"}
+    START["hey · yo · hi · hola · sup dove"] --> UPSTREAM{"Upstream exists?"}
+    UPSTREAM -- Yes --> PULL["Attempt pull · Rebase · Autostash"]
+    UPSTREAM -- No --> LOCAL["Continue from local state"]
+    PULL --> SYNC{"Synchronization succeeded?"}
+    SYNC -- No --> SAFE{"Git state safe to read?"}
     SAFE -- Yes --> LOCAL
-    SAFE -- No --> STOP["Report unresolved Git State · Stop"]
-    SYNC -- Yes --> EVIDENCE["Read Handoff · History · Changes · Canon"]
+    SAFE -- No --> STOP["Report unresolved Git state · Stop"]
+    SYNC -- Yes --> EVIDENCE["Read handoff · History · Changes · Canon"]
     LOCAL --> EVIDENCE
     EVIDENCE --> RECONSTRUCT["Reconstruct Intent · Done · Open · State"]
     RECONSTRUCT --> GROWTH{"Growth"}
-    GROWTH -- Together --> NEXT["Name one Next Step"]
-    GROWTH -- Split --> NOW["Name current Scope · Preserve deferred Context"]
-    GROWTH -- Unclear --> CHECK["Name one focused Check"]
+    GROWTH -- Together --> NEXT["Name one next step"]
+    GROWTH -- Split --> NOW["Name current scope · Preserve deferred context"]
+    GROWTH -- Unclear --> CHECK["Name one focused check"]
 ```
 
 ## When it Runs
@@ -178,25 +178,25 @@ If the session history is unavailable, say that in one line
 and continue from the handoff and Git evidence.
 
 ```text
-**Where we were** — Add session continuity to project Skills.
+**Where we were** — Add session continuity to project skills.
 
-**Done** — the growth rules already Define Together, Split and Unclear.
+**Done** — the growth rules already define Together, Split and Unclear.
 **Open** — Connect recent session intent with the current git state.
-**State** — 2 modified Paths on main; no relevant commit yet.
+**State** — 2 modified paths on main; no relevant commit yet.
 
 ⚠️ **Growth: Split**
 
-**Now** *(current scope)* — Build the session-opening Skill.
+**Now** *(current scope)* — Build the session-opening skill.
 **Later** *(context only)* — Wire client discovery and reload it.
 
-**Next** — Validate the Skill frontmatter and links.
+**Next** — Validate the skill frontmatter and links.
 ```
 
 If there is no relevant unfinished work, say:
 
 ```text
-✅ No unfinished Thread found.
-The new ask can Begin from a clean intent.
+✅ No unfinished thread found.
+The new ask can begin from a clean intent.
 ```
 
 ## Bounds

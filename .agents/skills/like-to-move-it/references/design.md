@@ -41,16 +41,16 @@ Read the paired repository's own `MEMORY.md` before citing a path in it.
 
 ```mermaid
 flowchart TD
-    REQ["Requirement"] --> KIND{"Example of its Kind?"}
-    KIND -- Yes --> COPY["Copy its Shape"]
-    KIND -- No --> SMALL["Smallest working Shape"]
-    COPY --> DECIDE["Name one Decision"]
+    REQ["Requirement"] --> KIND{"Example of its kind?"}
+    KIND -- Yes --> COPY["Copy its shape"]
+    KIND -- No --> SMALL["Smallest working shape"]
+    COPY --> DECIDE["Name one decision"]
     SMALL --> DECIDE
-    DECIDE --> ORIGIN["Capture in the Origin · with its Test"]
-    ORIGIN --> REAL["Regenerate in the Real"]
-    REAL --> AGREE{"Does the real Code agree?"}
-    AGREE -- Yes --> KEEP["Keep it · a Story if the Canon should learn"]
-    AGREE -- No --> BACK["Back to the Origin · change or delete"]
+    DECIDE --> ORIGIN["Capture in the origin · with its test"]
+    ORIGIN --> REAL["Regenerate in the real"]
+    REAL --> AGREE{"Does the real code agree?"}
+    AGREE -- Yes --> KEEP["Keep it · a story if the Canon should learn"]
+    AGREE -- No --> BACK["Back to the origin · change or delete"]
 ```
 
 1. **Entities** — name the things and the interactions the requirement holds.
@@ -104,16 +104,16 @@ When generating from a spec with opposing `dev` and `qa` roles (see
 Keep it to the shape and its decisions, never a review.
 
 ```text
-**Requirement** — A Course Holds at most thirty Students.
+**Requirement** — A course holds at most thirty students.
 **Kind** — API; copy `examples/school`.
 
-**Shape** — one Core check and one Fault; no new Layer.
-**Decision** — the limit Lives beside the Course, Cost: one more Column.
+**Shape** — one core check and one fault; no new layer.
+**Decision** — the limit lives beside the course, cost: one more column.
 
-**Origin** — capture in `examples/school/go/school`, with its Test.
+**Origin** — capture in `examples/school/go/school`, with its test.
 **Real** — regenerate in muchi-api afterwards, in its own thread.
 
-**Next** — write the Origin Test first.
+**Next** — write the origin test first.
 ```
 
 ## Bounds

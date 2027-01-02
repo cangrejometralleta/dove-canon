@@ -7,7 +7,7 @@
 ```mermaid
 flowchart TD
     HEY["yo-yo-yo<br/>Open · Read the Tape"]
-    NEXT["next-episode<br/>Advance · Move one Cell"]
+    NEXT["next-episode<br/>Advance · Move one cell"]
     BYE["bye-bye-bye<br/>Close · Write the Tape"]
     TIL["til<br/>Recap since the latest TIL or YoYoYo"]
     CLOSE_TIL["Three-act TIL<br/>Then stop"]
@@ -15,7 +15,7 @@ flowchart TD
 
     BACK["sexy-back<br/>Roll up the detour · Return to the origin"]
     UNBLOCK["Blocked<br/>Say no · Name the block or cycle · Stop"]
-    TRANSFER["bye-bye-bye<br/>Pass the Thread to a paired repository"]
+    TRANSFER["bye-bye-bye<br/>Pass the thread to a paired repository"]
     PAYLOAD["Build a small context graph"]
     H_INTENT["Intent · root"]
     H_EVIDENCE["Done · State"]
@@ -25,16 +25,16 @@ flowchart TD
     COPY["Return receiver .handoff.md<br/>as a copy-ready block"]
     PASTE["User copies it to destination root"]
     OPEN["yo-yo-yo reads the handoff<br/>Receiver owns active Next"]
-    WAIT["Wait for the next Request"]
+    WAIT["Wait for the next request"]
     COMMIT["Push It to the Limit<br/>Group · Validate · Commit"]
     PUSH_CHECK{"Requested or configured destination<br/>and Git permits push?"}
     PUSH["Push to that destination<br/>without asking again"]
     PUSHED["Report the pushed branch<br/>as a warning"]
     PUSH_STOP["Report the exact blocker<br/>and stop"]
 
-    HEY -- "Name one next Step" --> WAIT
+    HEY -- "Name one next step" --> WAIT
     NEXT -- "No step named · Offer up to three paths" --> WAIT
-    WAIT -- "next · go · vamos · sigues · let's go · come on · selected Option" --> NEXT
+    WAIT -- "next · go · vamos · sigues · let's go · come on · selected option" --> NEXT
     NEXT -- "Step verified" --> WAIT
     NEXT -- "Next action belongs in a paired repo" --> TRANSFER
     TRANSFER --> PAYLOAD
@@ -57,14 +57,14 @@ flowchart TD
     WAIT -- "Ask about blockers or repeated reasoning" --> UNBLOCK
     NEXT -- "Before an unchanged retry" --> UNBLOCK
     UNBLOCK -- "Blocked or stopped" --> WAIT
-    WAIT -- "Request commit and Push" --> COMMIT
+    WAIT -- "Request commit and push" --> COMMIT
     COMMIT --> PUSH_CHECK
     PUSH_CHECK -- Yes --> PUSH
     PUSH --> PUSHED
     PUSHED --> WAIT
     PUSH_CHECK -- "Destination unclear or Git rejects" --> PUSH_STOP
-    WAIT -- "bye dove · request Handoff" --> BYE
-    BYE -- "Write Handoff, then recap" --> CLOSE_TIL
+    WAIT -- "bye dove · request handoff" --> BYE
+    BYE -- "Write handoff, then recap" --> CLOSE_TIL
     CLOSE_TIL --> END
     END -- "Next session · yo dove" --> HEY
 ```

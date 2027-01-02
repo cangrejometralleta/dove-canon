@@ -77,8 +77,8 @@ Agent        reads the current state and takes one verifiable step
 A normal session is short on purpose:
 
 ```text
-yo-yo-yo          reconstruct Context and name one next Step
-next-episode      take and verify one Step; if none is named, offer paths
+yo-yo-yo          reconstruct context and name one next step
+next-episode      take and verify one step; if none is named, offer paths
 til               recap the session in three short acts
 bye-bye-bye       leave a handoff and end with a TIL recap
 ```
@@ -103,14 +103,14 @@ an interruption.
 ## The Repository Map
 
 ```text
-VALUES.md   the Why       beliefs, in values/
-RULES.md    the How       verifiable rules, in rules/
-PATTERNS.md the Where     recurring roots, in patterns/
-AGENTS.md   the Pointer   what an agent loads on its own
+VALUES.md   the why       beliefs, in values/
+RULES.md    the how       verifiable rules, in rules/
+PATTERNS.md the where     recurring roots, in patterns/
+AGENTS.md   the pointer   what an agent loads on its own
 .agents/    agents/ and skills/, the operations
 cli/        @joacorandom/dove installer CLI (`build.sh` and `run.sh`)
 examples/   school/ in Go, Java and TypeScript; specs/ holds what generates them
-docs/       the Presentation, in English and Spanish
+docs/       the presentation, in English and Spanish
 stories/    STORY.md, stories/ and chaos/: context, not yet canon
 ```
 
@@ -162,9 +162,9 @@ follow the relationships.
 
 ```mermaid
 flowchart LR
-    VALUES["VALUES<br/>the Why"] -- "Why becomes How" --> RULES["RULES<br/>the How"]
-    RULES -- "How Reveals its Root" --> PATTERNS["PATTERNS<br/>the Where"]
-    PATTERNS -- "the Root Grounds the Why" --> VALUES
+    VALUES["VALUES<br/>the why"] -- "Why becomes how" --> RULES["RULES<br/>the how"]
+    RULES -- "How reveals its root" --> PATTERNS["PATTERNS<br/>the where"]
+    PATTERNS -- "the root grounds the why" --> VALUES
 ```
 
 A rule must be executable by an agent, or it is a value. Rules are verifiable
@@ -509,7 +509,7 @@ flowchart LR
     CHAOS["chaos/<br/>the raw life<br/>private, never committed"]
     STORY["STORY.md<br/>the person removed<br/>public, still not canon"]
     CANON["VALUES · RULES · PATTERNS<br/>what survived<br/>the canon"]
-    CHAOS -- "Strip the Person" --> STORY -- "Strip the Story" --> CANON
+    CHAOS -- "Strip the person" --> STORY -- "Strip the story" --> CANON
 ```
 
 - A belief goes to values, a rule an agent can run goes to rules, a root goes to patterns.

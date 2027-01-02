@@ -54,7 +54,7 @@ Report detection separately:
 ```text
 Files: 2 Matches in 2 Paths
 Git: 4 Commits across 1 Branch and 1 Tag
-Shell: 3 Entries in Fish History
+Shell: 3 Entries in Fish history
 ```
 
 Never include matching lines or the sensitive value.
@@ -212,13 +212,13 @@ Removing the bundle and other backups stays a request of its own.
 Report states, counts and remaining actions only:
 
 ```text
-✅ Purge Verified
+✅ Purge verified
 - Files: 0 Matches
-- Git: 0 Matches in rewritten reachable History
-- Shell: 0 Matches in 1 confirmed History Store
-- Credential: Rotation still Required
-- Remote: Force Push not Performed
-- Recovery Bundle: Retained until final Approval
+- Git: 0 Matches in rewritten reachable history
+- Shell: 0 Matches in 1 confirmed history store
+- Credential: Rotation still required
+- Remote: Force push not performed
+- Recovery bundle: Retained until final approval
 ```
 
 The report never contains the value or a recoverable fragment of it.

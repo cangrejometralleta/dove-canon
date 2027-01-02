@@ -48,12 +48,12 @@ then send successful commits upstream.
 
 ```mermaid
 flowchart TD
-    Claude["Claude · .claude/agents"] -->|Symbolic Link| Shared[".agents/agents"]
-    Codex["Codex · .codex/agents"] -->|Symbolic Link| Shared
-    Copilot["Copilot · .github/agents"] -->|Symbolic Link| Shared
-    Shared --> Markdown["dove.md<br/>Shared Instructions"]
-    Shared --> Adapter["dove.toml<br/>Codex Adapter"]
-    Adapter -->|Instructs the Agent to Read| Markdown
+    Claude["Claude · .claude/agents"] -->|Symbolic link| Shared[".agents/agents"]
+    Codex["Codex · .codex/agents"] -->|Symbolic link| Shared
+    Copilot["Copilot · .github/agents"] -->|Symbolic link| Shared
+    Shared --> Markdown["dove.md<br/>Shared instructions"]
+    Shared --> Adapter["dove.toml<br/>Codex adapter"]
+    Adapter -->|Instructs the agent to read| Markdown
 ```
 
 A link shares files; it does not convert formats.

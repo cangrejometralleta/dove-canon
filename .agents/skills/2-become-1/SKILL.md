@@ -131,15 +131,15 @@ Never delete before the yes, and never merge two intents to keep the brief short
 Keep the result about growth, never quality:
 
 ```text
-⚠️ Change Growth: Split
+⚠️ Change growth: Split
 
 Intent 1 — Rename Dove
 - Agent metadata and shared references.
 
-Intent 2 — Preserve Session continuity
+Intent 2 — Preserve session continuity
 - Reload reminder and handoff workflow.
 
-Continue Intent 1. Leave Intent 2 for its own Thread.
+Continue Intent 1. Leave Intent 2 for its own thread.
 ```
 
 Never report findings, severities or code defects.

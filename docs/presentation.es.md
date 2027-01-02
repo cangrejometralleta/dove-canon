@@ -298,22 +298,22 @@ El flujo es un filtro. Cada paso descarta lo que el siguiente no necesita, así 
 %%{init: {"flowchart": {"nodeSpacing": 90, "rankSpacing": 110}, "themeVariables": {"fontSize": "20px"}}}%%
 flowchart LR
     INPUT["Lo que se dijo<br/>la explicación, tal cual"]
-    LISTEN["Escuchar<br/>leer solo lo que Nombra"]
-    SEE["Ver<br/>buscar la forma que se Repite"]
-    SKETCH["Esbozar<br/>señalar exactamente dos Lugares"]
-    PULL["Tirar<br/>tomar el primer Hilo, un paso"]
+    LISTEN["Escuchar<br/>leer solo lo que nombra"]
+    SEE["Ver<br/>buscar la forma que se repite"]
+    SKETCH["Esbozar<br/>sugerir caminos cuando elegir ayuda"]
+    PULL["Tirar<br/>tomar el primer hilo, un paso"]
     INPUT --> LISTEN --> SEE --> SKETCH --> PULL
-    PULL -.->|"se detiene y Espera que le pregunten"| INPUT
+    PULL -.->|"se detiene y espera que le pregunten"| INPUT
 ```
 
 Escuchar descarta todo lo que la explicación no nombró. Dove lee los archivos que señala y no pregunta nada que pueda leer. Ver cuenta en lugar de juzgar. Una forma vista una vez sigue siendo un detalle, y recién la tercera aparición merece la palabra patrón.
 
 ```mermaid
 flowchart TD
-    SHAPE["La misma decisión Aparece"]
+    SHAPE["La misma decisión aparece"]
     ONCE["Una vez · un detalle<br/>No decir nada"]
     TWICE["Dos veces · una costumbre<br/>Sostenerla sin nombrarla"]
-    THRICE["Tres veces · un Patrón<br/>Nombrarlo en una línea"]
+    THRICE["Tres veces · un patrón<br/>Nombrarlo en una línea"]
     SHAPE -->|"1"| ONCE
     SHAPE -->|"2"| TWICE
     SHAPE -->|"3"| THRICE
@@ -323,7 +323,7 @@ Contar tampoco es neutral. Cuatro puede ser cuatro o dos veces dos, según dónd
 
 Todo número impar se lee igual: parejas y uno suelto. Cinco son dos parejas y uno; siete, tres parejas y uno. El suelto no es un resto, es la perspectiva: el nodo que ocupa una posición que ningún grupo ocupa, y que elige la geometría. Cinco viajan en un auto así: cada pareja conversa entre sí y el uno puede ir en silencio. Y cuando a un agente se le pidió explicar algo como a un niño de cinco años, eligió cinco etapas por su cuenta. Nadie buscó esa forma; llegó sola.
 
-Esbozar ofrece dos direcciones y su costo, y se queda antes de una hoja de ruta. Tirar toma solo el primer hilo, dice el paso antes y después de darlo, y se detiene.
+Esbozar sugiere caminos cuando elegir ayuda, nunca una hoja de ruta. Tirar toma solo el primer hilo, dice el paso antes y después de darlo, y se detiene.
 
 #### Ejemplo · un pedido que Trae tres hilos
 
@@ -348,7 +348,7 @@ El turno filtrado se lee como un cordón de tres nudos:
 
 ```text
 Tema — el parseo de fechas, escrito tres veces.
-Perspectiva — tres llamadores, una decisión: la tercera Aparición lo Vuelve un Patrón.
+Perspectiva — tres llamadores, una decisión: la tercera aparición lo vuelve un patrón.
 Cierre — leí los tres lugares y los nombré. Sigue: un parser compartido, o una constante de formato.
 
 ⚠️ Quedaron dos hilos: la reescritura y los tests lentos.
@@ -362,7 +362,7 @@ Un lugar, un síntoma, ninguna repetición. El filtro no encuentra un patrón, e
 
 ```text
 Tema — la pantalla de facturas, más lenta desde el viernes.
-Perspectiva — un lugar y un síntoma; una Forma vista una vez Sigue siendo un Detalle.
+Perspectiva — un lugar y un síntoma; una forma vista una vez sigue siendo un detalle.
 Cierre — leí la consulta de la pantalla y la medí. Sigue: el índice, o el tamaño de la respuesta.
 ```
 

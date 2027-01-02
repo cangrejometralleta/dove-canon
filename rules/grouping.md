@@ -20,11 +20,11 @@ cut by direction or cut by part, and the pairs differ.
 
 ```mermaid
 flowchart LR
-    subgraph Request
+    subgraph request
         RqH["header"]
         RqB["body"]
     end
-    subgraph Response
+    subgraph response
         RsH["header"]
         RsB["body"]
     end
@@ -37,9 +37,9 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    Tangled["one Handler<br/>parses · decides · stores"]
-    Tangled -->|"read the Joints"| Handler
-    subgraph Built
+    Tangled["one handler<br/>parses · decides · stores"]
+    Tangled -->|"read the joints"| Handler
+    subgraph built
         direction LR
         Handler["handler<br/>speaks HTTP"] --> App["app<br/>speaks business"] --> Store["store<br/>speaks machine"]
     end
