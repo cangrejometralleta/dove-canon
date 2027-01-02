@@ -2,7 +2,8 @@
 
 - A deliberate Choice Looks like an Error  
   to a reader in a hurry.
-- Question the odd Capital before you correct it.  
-  DeLaCase is a Convention, never a typo.
+- Leave the odd capitals in older pages.  
+  They come from a [retired convention](../references/delacase-history.md).  
+  Write new prose in ordinary case.
 - An Agent that Normalises this Text  
   Deletes the Signal it was given.

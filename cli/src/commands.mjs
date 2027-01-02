@@ -13,13 +13,11 @@ import {
 import { ALL_CLIENT_IDS, MINI_SKILL_NAME } from './constants.mjs';
 import { renderDoveBanner } from './logo.mjs';
 import { runContextualCheck } from './ops/check.mjs';
-import { auditMarkdownFile, runDeLaCaseOnString } from './ops/delacase.mjs';
 import { runDirrtyCheck } from './ops/dirrty.mjs';
 import { executePushPlan, inspectPushPlan } from './ops/push.mjs';
 import { runGrowthCheck, runHandoffCheck, runStoriesTriage } from './ops/workspace.mjs';
 import {
   renderContextualCheckOutput,
-  renderDeLaCaseOutput,
   renderDirrtyOutput,
   renderGrowthOutput,
   renderHandoffOutput,
@@ -85,7 +83,6 @@ function printHelp(ctx) {
     `${padVisible(theme.ivory('dove update'), 26)} ${theme.muted('Update vendor/dove-canon or refresh mini skill')}`,
     `${padVisible(theme.ivory('dove skills'), 26)} ${theme.muted('List bundled Canon skills')}`,
     `${padVisible(theme.ivory('dove check <target>'), 26)} ${theme.muted('Run matching skills on a string, file, or directory')}`,
-    `${padVisible(theme.ivory('dove delacase <str|file>'), 26)} ${theme.muted('Convert identifier/prose or audit Markdown passages')}`,
     `${padVisible(theme.ivory('dove dirrty [path]'), 26)} ${theme.muted('Audit trailers, .agents shape, and PURGE_VALUE')}`,
     `${padVisible(theme.ivory('dove stories [dir]'), 26)} ${theme.muted('Rank pending Stories from STORY.md (stories-mini)')}`,
     `${padVisible(theme.ivory('dove growth [dir]'), 26)} ${theme.muted('Assess Git change growth (2-become-1)')}`,
@@ -254,25 +251,6 @@ function resolveCheckArg(values, positionals) {
   return '';
 }
 
-function runDeLaCaseCommand(ctx, values, positionals, baseDir) {
-  const input = resolveCheckArg(values, positionals);
-  if (!input) {
-    throw new Error('Provide a string or Markdown path, e.g. `dove delacase "the person rests"`.');
-  }
-  printBanner(ctx, 'DeLaCase converter & passage check');
-
-  const candidate = path.resolve(baseDir, input);
-  if (!values.text && fs.existsSync(candidate) && fs.lstatSync(candidate).isFile()) {
-    const report = auditMarkdownFile(candidate);
-    ctx.stdout.write(`${renderDeLaCaseOutput(report, ctx.theme)}\n`);
-    return report.findings.length > 0 ? 2 : 0;
-  }
-
-  const result = runDeLaCaseOnString(input);
-  ctx.stdout.write(`${renderDeLaCaseOutput(result, ctx.theme)}\n`);
-  return result.valid ? 0 : 2;
-}
-
 async function promptPushMessages(ctx, plan) {
   const rl = createInterface({ input: ctx.stdin, output: ctx.stdout });
   try {
@@ -393,9 +371,6 @@ export async function runDoveCli(argv, io = {}) {
     }
     if (command === 'update') {
       return runUpdate(ctx, values, baseDir);
-    }
-    if (command === 'delacase' || command === 'de-la-case') {
-      return runDeLaCaseCommand(ctx, values, positionals, baseDir);
     }
     if (command === 'dirrty' || command === 'unbrand') {
       const target = path.resolve(baseDir, positionals[1] || '.');

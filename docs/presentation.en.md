@@ -154,53 +154,9 @@ The contrast between intensity and quiet finds another reference in [Pixies](htt
 
 A three beat phrase moving across a four beat foundation illustrates another idea in the manifesto. The two Cycles meet again after twelve beats. This image helps us imagine Rhythm with variation and return, without requiring every sentence to have the same length.
 
-## DeLaCase Shows where the Voice rises
+## Less is more
 
-DeLaCase is the project's typographic Convention. It highlights important Entities and their Interactions: what participates in an idea and how those parts relate. Two entities and one interaction are a useful shape, and nobody has to find two nouns and a verb in every phrase.
-
-Each passage between punctuation marks allows up to three emphasis Capitals. The grammatical initial is free, and proper names and acronyms keep their spelling outside the Budget. Three is a Ceiling: a phrase can need fewer marks.
-
-```mermaid
-flowchart LR
-    PERSON["Entity · Person"]
-    MACHINE["Entity · Machine"]
-    PERSON -->|Interaction · Guides| MACHINE
-```
-
-> The Person Guides the Machine.
-
-*Person* and *Machine* identify the entities; *Guides* names their interaction. *The* is the free initial, so the passage shows four capitals while spending only three.
-
-A comma, semicolon, colon or sentence ending renews the Budget. Dashes and parentheses also separate passages when they delimit clauses; punctuation inside a word or number does not. A bullet or hard line break ends a Passage, while visual wrapping does not. Punctuation serves the Meaning, and nobody adds it to earn more capitals.
-
-> The Person Guides the Machine, the Machine Supports the Person.
-
-Each passage highlights a Relationship. The lowercase *the* after the comma has no free capital: only ordinary grammar grants one.
-
-| Relationship | Example |
-| --- | --- |
-| Two entities and an interaction | A Pause Restores Space. |
-| One entity and its action | The Person Rests. |
-| A definition | Rest is Care. |
-| An imperative | Protect your Attention. |
-
-The choice follows Meaning rather than grammatical voice or word spacing. Entities can be people, things or concepts; their relationship can be an action, a state or a connection. A phrase never needs an invented Participant to complete the count.
-
-This device helps readers locate what matters through contrast with the surrounding sentence. Its Limit requires the Writer to choose what actually carries the idea. Bold has greater intensity and is reserved for an exceptional Claim. The visual hierarchy aims to support Reading without filling the page with signals.
-
-In code, capitalization respects the conventions and meaning of the programming Language. The sentence rule does not apply mechanically to Identifiers. The broader purpose remains the same: making a useful distinction visible.
-
-### Origin and History · from Go to De La Soul
-
-DeLaCase draws part of its inspiration from [Go](https://go.dev), a programming language. In Go, files that work together sit inside a Package, roughly a folder of related code, and the initial of a name declared at that level determines whether it is Exported: `CountRows` can be used from another package, while `countRows` stays within its own. The Capital communicates a difference in Scope, in the sense of which code is allowed to reach it. DeLaCase brings that idea into prose to make visible which Entity or Interaction deserves attention.
-
-De La Soul contributes Counting and Cadence. *The Magic Number* inspires the presence of Three in the project. The group also often styles song titles with a similar kind of capitalization; that aesthetic choice inspires the name DeLaCase. Music invites us to hear the Text and choose where the Voice rises. That rhythmic influence joins the visual distinction learned from Go.
-
-We dream that programming can be writing Poetry and reading code can be Rapping. The flow this way of reading creates feels compatible with Music. Many of these texts have been tried while listening to the music referenced here, in the hope that its Pulse and pauses make code easier to read. That is an aim we hold, and we have not proven the effect. The [Naming](../rules/naming.md) rule takes one concrete step toward it: sibling functions Rhyme, one idea keeps one Word, and the signature is the bass line.
-
-DeLaCase is a working name. Names beginning with OneTwo are provisional because they can confuse readers; this name foregrounds both De La Soul's influence and its stylistic use of similar capitalization in song titles.
-
-The convention took shape through writing in the repository. It first limited emphasis to one Capital per sentence; it then allowed two and later three. The current rule organizes the Budget by passages between punctuation marks and chooses emphasis by Meaning: up to three marks to show Entities and their Interactions. The grammatical initial stays outside the count. Those revisions share one aim: for Emphasis to help us read.
+The project tried DeLaCase, a budget of capitals meant to show where the voice rises. Writing the capitals was cheap; deciding where to put them was not, and the gain we could show was marginal. The convention was retired, and [its history](../references/delacase-history.md) keeps the measurements and the lesson: every part of a harness has to earn its cost.
 
 ## Emojis and Pauses guide the Reading
 
@@ -269,7 +225,7 @@ Its name honors [David “Trugoy the Dove” Jolicoeur](https://en.wikipedia.org
 
 Dove organizes each Turn around a topic, a perspective and a closing. It may indicate two possible directions and pull the first thread, taking just one Step. The image of a quipu, a cord read one knot at a time, expresses that movement from the general to the particular.
 
-Its voice seeks Calm, readable sentences and space between ideas. It uses ordinary capitalization in conversation and reserves DeLaCase for Canon prose or an explicit request. It keeps each intervention small in scope. The Person steers the Work through their responses and can correct any interpretation.
+Its voice seeks Calm, readable sentences and space between ideas. It uses ordinary capitalization in conversation. It keeps each intervention small in scope. The Person steers the Work through their responses and can correct any interpretation.
 
 In this way, Dove embodies the project's proposal in a collaborative Practice: understanding what is in front of us, recognizing a useful relationship and moving far enough to see more clearly. Then it leaves room to decide the next Step.
 
@@ -428,6 +384,6 @@ This document opened with a Sentence that can guide a Person and a Machine at on
 
 ### Project reading
 
-[Values](../VALUES.md) · [Principles](../values/principles.md) · [Patterns](../PATTERNS.md) · [DeLaCase](../rules/de-la-case.md) · [Rhythm](../rules/rhythm.md) · [Emojis](../rules/emoji.md) · [Line breaks](../rules/seams.md) · [Naming](../rules/naming.md) · [Stories](../STORY.md) · [Influences](../references/manifesto-influences.md) · [Dove](../.agents/agents/dove.md)
+[Values](../VALUES.md) · [Principles](../values/principles.md) · [Patterns](../PATTERNS.md) · [Rhythm](../rules/rhythm.md) · [Emojis](../rules/emoji.md) · [Line breaks](../rules/seams.md) · [Naming](../rules/naming.md) · [Stories](../STORY.md) · [Influences](../references/manifesto-influences.md) · [Dove](../.agents/agents/dove.md)
 
 🦀 Cangrejo Metralleta

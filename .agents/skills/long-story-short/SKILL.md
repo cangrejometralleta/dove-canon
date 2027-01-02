@@ -141,7 +141,7 @@ Use the Destinations from the project's map, plus two that Hold anywhere:
 
 1. Land the piece where it Governs.
    Keep the author's wording and Rhythm; move it, do not rewrite it.
-   A new line in the Canon follows [DeLaCase](../de-la-case/SKILL.md).
+   A new line in the Canon follows [Paragraph](../../../rules/paragraph.md).
    A Rule landing in code Lands with the Test that Holds it.
    A Decision landing in `docs/` Lands in every language,
    per [Translations](../../../rules/translations.md).

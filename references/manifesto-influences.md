@@ -4,7 +4,7 @@ Lookup notes for names and examples that influenced the Canon. These are attribu
 
 | Source | Idea carried into the Canon |
 | --- | --- |
-| DeLaCase | Typography |
+| DeLaCase | Typography, [retired](delacase-history.md) |
 | De La Soul | Three-part rotation |
 | OneTwoTree | Distributed trust |
 | Grandma COBOL | Readability |

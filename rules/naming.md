@@ -12,5 +12,5 @@
 sumItemPrices      JavaScript, Go unexported
 SumItemPrices      Go exported
 sum_item_prices    Python
-Sum Item Prices    Markdown, DeLaCase
+Sum Item Prices    Markdown
 ```

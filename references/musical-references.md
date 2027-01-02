@@ -8,7 +8,7 @@
   Dove answers `hey`, `yo`, `hi` and `sup`.
 - De La Soul ([EN](https://en.wikipedia.org/wiki/De_La_Soul) · [ES](https://es.wikipedia.org/wiki/De_La_Soul)), the group —
   the [Rotation](../patterns/de-la-soul-rotation.md) with no fixed Center,
-  and the name DeLaCase Echoes: De. La. Case.
+  and the name DeLaCase, now retired, Echoed: De. La. Case.
 - De La Soul ([EN](https://en.wikipedia.org/wiki/De_La_Soul) · [ES](https://es.wikipedia.org/wiki/De_La_Soul)),
   [*The Magic Number* on Spotify](https://open.spotify.com/track/2lPrtCVXwPvlOM96nrXO5c) —
   Three is the magic number, and so Three is the Unit here.

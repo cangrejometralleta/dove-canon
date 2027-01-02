@@ -49,12 +49,12 @@ export function renderStatusOutput(state, theme) {
 }
 
 /**
- * Render DeLaCase output for a string or Markdown audit.
+ * Render a string check or a Markdown audit.
  */
-export function renderDeLaCaseOutput(result, theme) {
+export function renderTextOutput(result, theme) {
   if (result.filePath) {
     const lines = result.findings.length === 0
-      ? [`${theme.ok('✔')} No DeLaCase or Emoji issues across ${result.lineCount} lines.`]
+      ? [`${theme.ok('✔')} No emoji issues across ${result.lineCount} lines.`]
       : result.findings.slice(0, 12).map(
           (item) => `${theme.warn('⚠')} L${item.line} [${item.rule}] ${item.detail}`
         );
@@ -62,7 +62,7 @@ export function renderDeLaCaseOutput(result, theme) {
       lines.push(theme.muted(`...and ${result.findings.length - 12} more finding(s)`));
     }
     return renderBox(lines, theme, {
-      title: theme.accent(`DeLaCase · ${path.basename(result.filePath)}`),
+      title: theme.accent(`Emoji · ${path.basename(result.filePath)}`),
     });
   }
 
@@ -72,10 +72,7 @@ export function renderDeLaCaseOutput(result, theme) {
     `  ${padVisible(theme.muted('Output'), 14)} ${theme.ivory(result.output)}`,
     `  ${padVisible(theme.muted('Why'), 14)} ${theme.muted(result.why)}`,
   ];
-  if (result.emojiCount > 1) {
-    lines.push(`${theme.warn('⚠')} ${padVisible(theme.muted('Emoji Rule'), 14)} ${result.emojiCount} emojis (max 1 per line)`);
-  }
-  return renderBox(lines, theme, { title: theme.accent('DeLaCase') });
+  return renderBox(lines, theme, { title: theme.accent('Text check') });
 }
 
 /**
@@ -301,10 +298,10 @@ export function renderContextualCheckOutput(bundle, theme) {
   const sections = [header];
 
   if (bundle.kind === 'string') {
-    sections.push(renderDeLaCaseOutput(bundle.delacase, theme));
+    sections.push(renderTextOutput(bundle.text, theme));
   } else if (bundle.kind === 'file') {
     if (bundle.markdown) {
-      sections.push(renderDeLaCaseOutput(bundle.markdown, theme));
+      sections.push(renderTextOutput(bundle.markdown, theme));
     }
     if (bundle.translation) {
       const pairOk = bundle.translation.linksPair

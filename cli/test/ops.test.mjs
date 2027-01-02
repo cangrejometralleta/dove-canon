@@ -5,7 +5,7 @@ import path from 'node:path';
 import { afterEach, describe, it } from 'node:test';
 import { runDoveCli } from '../src/commands.mjs';
 import { runContextualCheck } from '../src/ops/check.mjs';
-import { auditMarkdownFile, runDeLaCaseOnString } from '../src/ops/delacase.mjs';
+import { auditMarkdownFile, checkString } from '../src/ops/text.mjs';
 import { runDirrtyCheck } from '../src/ops/dirrty.mjs';
 import { executePushPlan, inspectPushPlan } from '../src/ops/push.mjs';
 import { auditCodeFile, runGrowthCheck, runStoriesTriage } from '../src/ops/workspace.mjs';
@@ -40,47 +40,32 @@ afterEach(() => {
   }
 });
 
-describe('DeLaCase skill operations', () => {
-  it('converts lowercase prose into a <=3 emphasis DeLaCase suggestion', () => {
-    const res = runDeLaCaseOnString('the person guides the machine');
+describe('Text checks', () => {
+  it('someone writes two emojis on one line', () => {
+    const res = checkString('two emojis 🚀🔥 here');
     assert.equal(res.kind, 'prose');
-    assert.equal(res.valid, true);
-    assert.equal(res.converted, true);
-    assert.equal(res.output, 'The Person Guides the Machine');
-  });
-
-  it('flags prose passages that exceed three emphasis capitals', () => {
-    const res = runDeLaCaseOnString('The Big Red Fox Jumps Over Fast Dogs.');
     assert.equal(res.valid, false);
-    assert.equal(res.issues.length, 1);
-    assert.ok(res.issues[0].count > 3);
   });
 
-  it('trims verbose code identifiers to <=3 words keeping case convention', () => {
-    const pascal = runDeLaCaseOnString('GetUserAccountDataById');
+  it('someone writes capitals as they please', () => {
+    assert.equal(checkString('The Big Red Fox Jumps Over Fast Dogs.').valid, true);
+  });
+
+  it('someone checks a verbose identifier', () => {
+    const pascal = checkString('GetUserAccountDataById');
     assert.equal(pascal.kind, 'code');
     assert.equal(pascal.valid, false);
     assert.equal(pascal.output, 'GetUserAccount');
-
-    const snake = runDeLaCaseOnString('get_user_account_data_by_id');
-    assert.equal(snake.output, 'get_user_account');
-
-    const ok = runDeLaCaseOnString('fetchAccount');
-    assert.equal(ok.valid, true);
-    assert.equal(ok.output, 'fetchAccount');
+    assert.equal(checkString('get_user_account_data_by_id').output, 'get_user_account');
+    assert.equal(checkString('fetchAccount').valid, true);
   });
 
-  it('audits Markdown files for DeLaCase budget and emoji limits', () => {
+  it('audits Markdown for the emoji limit, outside code fences', () => {
     const dir = makeTempDir();
     const mdPath = path.join(dir, 'sample.md');
-    fs.writeFileSync(
-      mdPath,
-      '# Title\n\nToo Many Loud Capitals Here Now.\n\nTwo emojis 🚀🔥 here.\n',
-      'utf8'
-    );
+    fs.writeFileSync(mdPath, '# Title\n\nTwo emojis 🚀🔥 here.\n\n```\n🚀🔥\n```\n', 'utf8');
     const report = auditMarkdownFile(mdPath);
-    assert.equal(report.findings.some((f) => f.rule === 'de-la-case'), true);
-    assert.equal(report.findings.some((f) => f.rule === 'emoji'), true);
+    assert.deepEqual(report.findings.map((f) => [f.line, f.rule]), [[3, 'emoji']]);
   });
 });
 
@@ -127,7 +112,7 @@ describe('Workspace triage and contextual check router', () => {
   it('routes strings, files, and directories contextually via runContextualCheck', async () => {
     const strBundle = runContextualCheck('the person rests', REPO_ROOT);
     assert.equal(strBundle.kind, 'string');
-    assert.deepEqual(strBundle.skillsApplied, ['de-la-case', 'emoji']);
+    assert.deepEqual(strBundle.skillsApplied, ['emoji']);
 
     const fileBundle = runContextualCheck('README.md', REPO_ROOT);
     assert.equal(fileBundle.kind, 'file');

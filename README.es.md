@@ -192,37 +192,15 @@ flowchart TD
     STRUCTURE -->|Concreta| ACTION
 ```
 
-### DeLaCase, la convención tipográfica
+### Menos es más
 
-[DeLaCase](rules/de-la-case.md) gobierna la prosa de aquí. Una mayúscula marca
-una Entidad o una Interacción digna de notarse, y la vas a ver en cada página
-del Canon.
+La prosa nueva usa mayúsculas normales. Las páginas anteriores conservan las de
+DeLaCase, una convención tipográfica que el proyecto probó, midió y retiró.
+[Less is more](references/delacase-history.md) cuenta lo que nos enseñó.
 
-1. Divide el texto en pasajes según la puntuación; una viñeta o un salto de línea duro también cierra uno.
-2. Gasta como máximo tres mayúsculas de énfasis por pasaje.
-3. La inicial gramatical es gratis; los nombres propios y las siglas conservan su ortografía.
-
-> La Persona Guía a la Máquina, la Máquina Apoya a la Persona.
-
-Dos pasajes, cada uno con su propio presupuesto, cada uno gastando tres. Tres
-es un techo, y la mayoría de los pasajes necesita menos.
-
-El código tiene su propia regla: la capitalización de un identificador
-pertenece al lenguaje, y el lenguaje decide. En Go, una mayúscula cruza la
-frontera del paquete y el compilador lo hace cumplir. El texto final en una
-interfaz de usuario usa capitalización ordinaria, y Dove en conversación
-también.
-
-La negrita es un segundo nivel y cuesta más: una por sección, o ninguna.
-[Channels](rules/channels.md) cuenta lo que una superficie puede cargar, y
-[Emoji](rules/emoji.md) marca un estado, uno por línea como máximo.
-
-Una primera [medición](references/delacase-measurement.md) sobre un
-procedimiento ficticio revisó la ubicación y el costo, no la comprensión. Solo
-con cambiar las mayúsculas se sumaron siete tokens (2,5 %), y las mayúsculas
-cayeron sobre 44 de 53 entradas marcadas a mano. Una prueba con un modelo como
-lector dejó a plain y a DeLaCase en el techo, así que si DeLaCase ayuda a leer
-sigue abierto. Una sola persona preparó las muestras y la clave.
+La estructura sale de las frases: [Paragraph](rules/paragraph.md) pone primero
+una afirmación, [Cadencia Dove](.agents/skills/cadencia-dove/SKILL.md) lleva la
+voz y [Emoji](rules/emoji.md) marca un estado, uno por línea como máximo.
 
 ## El Código
 
@@ -407,7 +385,7 @@ Cada skill es una operación, y su archivo enlazado guarda los detalles.
 | `hey dove`, `yo dove`, `hi dove`, `sup dove`, `hola`, `catch me up`, `what remains?`, `where did we leave off?`, `¿en qué quedamos?` o `¿qué falta?` | [yo-yo-yo](.agents/skills/yo-yo-yo/SKILL.md) | Sincroniza la rama, reconstruye el contexto y nombra un siguiente paso. |
 | `what are our options?`, `where do we go from here?`, `what can we do next?`, `now what?`, `¿qué opciones tenemos?`, `¿qué hacemos ahora?` o `¿y ahora qué?` | [gimme-gimme-gimme](.agents/skills/gimme-gimme-gimme/SKILL.md) | Presenta hasta tres caminos distintos y concretos; `next-episode` deriva aquí cuando no hay un siguiente paso nombrado; los bloqueos van a `say-no-go`. |
 | Pide la voz conversacional de Dove o Cadencia Dove | [cadencia-dove](.agents/skills/cadencia-dove/SKILL.md) | Aplica el estilo y enmarcado de opciones sin necesitar al agente Dove. |
-| Pide el estilo corto de Dove o gastar menos tokens | [cadencia-dove-mini](.agents/skills/cadencia-dove-mini/SKILL.md) | Una Cadencia Dove compacta, con DeLaCase a pedido y sin links. `npx skills add cangrejometralleta/dove-canon --skill cadencia-dove-mini` la instala sola. |
+| Pide el estilo corto de Dove o gastar menos tokens | [cadencia-dove-mini](.agents/skills/cadencia-dove-mini/SKILL.md) | Una Cadencia Dove compacta, sin links. `npx skills add cangrejometralleta/dove-canon --skill cadencia-dove-mini` la instala sola. |
 | `next`, `go`, `vamos`, `sigues`, `let's go`, `come on`, `sigue`, `continue`, `go on`, `go ahead`, `carry on`, `proceed`, `do the next step`, `do it`, `siguiente`, `adelante`, `hazlo` u opción elegida | [next-episode](.agents/skills/next-episode/SKILL.md) | Da un paso recomendado, lo verifica y nombra el siguiente; si no hay uno nombrado, deriva a `gimme-gimme-gimme` y espera tu elección. |
 | `sexy back`, `back on track`, `vuelve al origen`, `volvamos al tema original`, `retoma el hilo` o volver a donde empezó la conversación | [sexy-back](.agents/skills/sexy-back/SKILL.md) | Enrolla la digresión, conserva lo pendiente y retoma el propósito original. |
 | `explain`, `ELI5`, `explain me like I'm five`, `explain it simply`, `break it down`, `I don't get it`, `explícamelo simple`, `paso a paso`, `no entiendo` o pedir una explicación más simple | [eli5](.agents/skills/eli5/SKILL.md) | Explica en tres a cinco pasos, uno por turno; `next` y `back` avanzan o retroceden un paso. |
@@ -427,9 +405,8 @@ Cada skill es una operación, y su archivo enlazado guarda los detalles.
 
 Las skills de apoyo dan forma al trabajo mientras ocurre:
 [cadencia-dove](.agents/skills/cadencia-dove/SKILL.md) para conversar,
-[like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) para código (`dev`) y diseño guiado por requisitos,
-[cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) para QA de contrato y fuzzing,
-[de-la-case](.agents/skills/de-la-case/SKILL.md) para nombres y prosa.
+[like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) para código (`dev`) y diseño guiado por requisitos, y
+[cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) para QA de contrato y fuzzing.
 
 El [Diagrama de Sesión](patterns/the-lever-and-the-tape.md) conecta estas
 operaciones. Un pedido nuevo con su propia intención inicia su propio trabajo.
@@ -461,7 +438,7 @@ npx github:cangrejometralleta/dove-canon init
 ./cli/build.sh && ./cli/run.sh --help
 ```
 
-Los comandos contextuales aceptan una cadena, archivo o directorio: `check`, `delacase`, `dirrty`, `stories`, `growth`, `handoff` (alias `yo`, `hey`, `hi` y `sup`), `join` y `push`.
+Los comandos contextuales aceptan una cadena, archivo o directorio: `check`, `dirrty`, `stories`, `growth`, `handoff` (alias `yo`, `hey`, `hi` y `sup`), `join` y `push`.
 
 #### Canon completo: clone o submodule
 

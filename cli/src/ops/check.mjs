@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { inspectProjectState } from '../canon.mjs';
-import { auditMarkdownFile, runDeLaCaseOnString } from './delacase.mjs';
+import { auditMarkdownFile, checkString } from './text.mjs';
 import { runDirrtyCheck } from './dirrty.mjs';
 import {
   auditCodeFile,
@@ -36,12 +36,12 @@ export function runContextualCheck(target, cwd, { forceText = false, env = proce
   const classified = classifyTarget(target, cwd, { forceText });
 
   if (classified.kind === 'string') {
-    const delacase = runDeLaCaseOnString(classified.value);
+    const text = checkString(classified.value);
     return {
       kind: 'string',
       input: classified.value,
-      skillsApplied: ['de-la-case', 'emoji'],
-      delacase,
+      skillsApplied: text.kind === 'code' ? ['like-to-move-it'] : ['emoji'],
+      text,
     };
   }
 
@@ -51,7 +51,7 @@ export function runContextualCheck(target, cwd, { forceText = false, env = proce
     if (ext === '.md') {
       const markdown = auditMarkdownFile(classified.value);
       const translation = auditTranslationPair(classified.value);
-      const skillsApplied = ['de-la-case', 'dirrty', 'emoji'];
+      const skillsApplied = ['dirrty', 'emoji'];
       if (translation) skillsApplied.push('translations');
       return {
         kind: 'file',

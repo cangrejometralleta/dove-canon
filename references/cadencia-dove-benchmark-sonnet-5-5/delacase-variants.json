@@ -1,0 +1,866 @@
+[
+ {
+  "cond": "off",
+  "effort": "low",
+  "lang": "en",
+  "question": "Why should I write tests before refactoring?",
+  "text": "Tests give you a fixed definition of \"works\" before you change anything. A refactor must keep behavior the same while the structure changes, and without tests you have no way to check that. You end up reading the code and hoping.\n\nThey also tell you where a mistake happened. If a test fails right after a small change, you know which change caused it. Without them, a bug can surface weeks later, when the cause is hard to trace. The cost is the time to write the tests first, and it pays back on the first regression they catch.",
+  "output": 152,
+  "thinking": 0
+ },
+ {
+  "cond": "off",
+  "effort": "low",
+  "lang": "en",
+  "question": "Why does sleep matter for learning?",
+  "text": "Sleep matters because the brain consolidates memories while you rest. During deep sleep, the hippocampus replays what you learned that day and gradually transfers it to the cortex for long-term storage. REM sleep then helps link new information with what you already know, which supports understanding and creative problem solving.\n\nSleep also prepares you to learn. A tired brain struggles to focus and to encode new information, so studying after a poor night is less effective. Cutting sleep to study more costs you twice: you absorb less, and you keep less of what you did absorb.",
+  "output": 175,
+  "thinking": 0
+ },
+ {
+  "cond": "off",
+  "effort": "low",
+  "lang": "en",
+  "question": "How do I decide between renting and buying a bike?",
+  "text": "Buy if you ride often and will keep the bike for years. Rent if you ride a few times a year, travel with it, or aren't sure you'll stick with it. The break-even point is simple: divide the purchase price by the rental cost per ride. If you'll ride more times than that number, buying wins. A $600 bike at $30 per rental breaks even at 20 rides.\n\nAdd the hidden costs of owning: storage, maintenance, a lock, and insurance, which can run $100 to $300 a year. Also consider resale value, since a decent used bike loses little. If you're unsure, rent for a month or two first. It costs little, and you'll learn what size and style you actually like before you spend real money.",
+  "output": 223,
+  "thinking": 0
+ },
+ {
+  "cond": "off",
+  "effort": "low",
+  "lang": "en",
+  "question": "Why does a team need version control?",
+  "text": "A team needs version control because several people change the same files at once. Without it, edits overwrite each other, and nobody can tell who changed what or why. With it, each change is recorded with an author and a message, and you can merge parallel work instead of coordinating by hand.\n\nIt also gives you a safety net. If a release breaks, you can return to the last working state or find the exact change that caused the problem. Branches let you try risky ideas without touching the stable code, and reviews happen on visible, small changes.",
+  "output": 153,
+  "thinking": 0
+ },
+ {
+  "cond": "off",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Por qué conviene escribir pruebas antes de refactorizar?",
+  "text": "Las pruebas fijan el comportamiento actual del código antes de tocarlo. Refactorizar significa cambiar la estructura sin cambiar lo que hace, y sin pruebas no tienes forma de comprobarlo. Con ellas, cada cambio te dice en segundos si rompiste algo.\n\nEl costo es el tiempo de escribirlas primero, sobre todo si el código no está pensado para probarse. Aun así, sale más barato que encontrar los errores en producción. También te permite avanzar en pasos pequeños, porque sabes en qué cambio apareció el fallo.",
+  "output": 200,
+  "thinking": 0
+ },
+ {
+  "cond": "off",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Por qué dormir bien ayuda a aprender?",
+  "text": "Dormir bien ayuda a aprender porque el cerebro consolida la memoria mientras duermes. Durante el sueño profundo y el sueño REM, el hipocampo reactiva lo que viviste en el día y lo transfiere a la corteza, donde queda almacenado a largo plazo. Sin ese proceso, gran parte de lo estudiado se pierde.\n\nAdemás, el sueño prepara al cerebro para aprender al día siguiente. Descansado, mantienes mejor la atención y la concentración, y el hipocampo se abre a información nueva. Dormir poco perjudica las dos cosas: se fija menos de lo que ya viste y se absorbe menos de lo que viene.",
+  "output": 236,
+  "thinking": 0
+ },
+ {
+  "cond": "off",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Cómo decidir entre arrendar o comprar una bicicleta?",
+  "text": "Compra si vas a usarla con frecuencia durante más de dos o tres años. Divide el costo total de la compra entre los meses de uso esperado y compáralo con la cuota mensual del arriendo. Suma mantenimiento, seguro y el valor de reventa, porque cambian el resultado más de lo que parece.\n\nArrienda si tu uso es incierto, si quieres probar un tipo de bicicleta antes de comprometerte o si no quieres ocuparte del mantenimiento. El costo es que pagas más por mes y no te queda nada al final. Decide con una sola pregunta: ¿la usarás al menos un año completo?",
+  "output": 217,
+  "thinking": 0
+ },
+ {
+  "cond": "off",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Por qué un equipo necesita control de versiones?",
+  "text": "Un equipo necesita control de versiones porque varias personas editan los mismos archivos a la vez. Sin él, los cambios se pisan, se pierden versiones y nadie sabe quién modificó qué ni por qué. Con él, cada cambio queda registrado con autor, fecha y motivo, y se puede volver a cualquier estado anterior si algo falla.\n\nTambién permite trabajar en paralelo sin bloquearse. Cada persona prueba ideas en su propia rama y las une al proyecto cuando están listas, con revisión previa. El costo es aprender unas pocas reglas comunes, como cuándo hacer commits y cómo nombrar ramas.",
+  "output": 225,
+  "thinking": 0
+ },
+ {
+  "cond": "on",
+  "effort": "low",
+  "lang": "en",
+  "question": "Why should I write tests before refactoring?",
+  "text": "Los Tests fijan el Comportamiento actual del código. Si los escribes antes de refactorizar, cada Cambio que hagas se compara contra ese Contrato, y sabes al instante si algo se rompió.\n\nSin ellos, Refactorizas a ciegas y descubres los Errores en producción, cuando cuestan más. Con ellos, puedes Cambiar la estructura con confianza, porque la Red de seguridad ya existe. El costo es el tiempo inicial de escribirlos, no el de arreglar después.",
+  "output": 180,
+  "thinking": 0
+ },
+ {
+  "cond": "on",
+  "effort": "low",
+  "lang": "en",
+  "question": "Why does sleep matter for learning?",
+  "text": "Sleep Consolidates what you learned. In deep Sleep, the Brain Replays the day, and the Hippocampus Passes it to the cortex. Without that Step, new Memories Fade fast.\n\nSleep also Prepares you for the next Day. A tired Brain Struggles to absorb new facts, because the Hippocampus Fills up and Attention drops. One good Night Restores that Capacity, so you Learn faster.",
+  "output": 1262,
+  "thinking": 1119
+ },
+ {
+  "cond": "on",
+  "effort": "low",
+  "lang": "en",
+  "question": "How do I decide between renting and buying a bike?",
+  "text": "Decide by Usage, not by Price. If you Ride more than about Twice a week, Buying usually wins, because Rental fees Add up fast. If you Ride a few times a Year, or you are Traveling, Renting costs less and spares you Storage and Repairs.\n\nThen Check the Break-even point. Divide the Bike's price by the Rental cost per day, and the Result shows the Days you need to ride. If you Expect more days than that within Two years, Buy. Buying also adds Theft risk and Upkeep, so Count both.",
+  "output": 1684,
+  "thinking": 1509
+ },
+ {
+  "cond": "on",
+  "effort": "low",
+  "lang": "en",
+  "question": "Why does a team need version control?",
+  "text": "A Team Needs Version Control because Many People Edit the Same Files at once. Without it, Changes Overwrite each other, and nobody can tell who Changed what or why. Each Commit records the Author, the Reason and the exact Difference, so the Team can Trace a Bug to its Source.\n\nIt also gives you a Safety Net. A Broken release can be Rolled back to a Known good state, and Branches let you Try ideas without Risking the main Code. The cost is a little Discipline: Clear commit messages and Regular merges.",
+  "output": 173,
+  "thinking": 0
+ },
+ {
+  "cond": "on",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Por qué conviene escribir pruebas antes de refactorizar?",
+  "text": "Las Pruebas Fijan el Comportamiento actual del código antes de tocarlo. Si luego el Refactor cambia algo sin querer, un Test rojo lo señala al instante, y usted sabe qué Línea falló en lugar de descubrirlo en producción. Sin esa red, cada Cambio es una apuesta.\n\nTambién Dan Confianza para avanzar en pasos pequeños. Con las Pruebas en verde, usted puede Renombrar, Extraer o Reordenar sin miedo, porque la Suite confirma que el Resultado externo sigue igual. El coste es el tiempo de escribirlas primero, pero suele ser menor que el de cazar regresiones después.",
+  "output": 236,
+  "thinking": 0
+ },
+ {
+  "cond": "on",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Por qué dormir bien ayuda a aprender?",
+  "text": "Dormir bien Ayuda a aprender porque el Cerebro Consolida lo estudiado durante la noche. Durante el Sueño profundo, el Hipocampo Transfiere recuerdos recientes a la corteza, y allí Quedan Integrados con lo que ya sabías.\n\nAdemás, la Falta de sueño Deteriora la atención, y sin Atención no se Fija nada nuevo. Por eso, una Noche corta Reduce tu capacidad de Retener, aunque Estudies muchas Horas.",
+  "output": 1321,
+  "thinking": 1142
+ },
+ {
+  "cond": "on",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Cómo decidir entre arrendar o comprar una bicicleta?",
+  "text": "Compra si Usas la Bicicleta a diario durante más de dos o tres años. El Costo de comprar baja con el Uso, y además Conservas un Activo que puedes revender.\n\nArrienda si Necesitas flexibilidad, si Pruebas un estilo nuevo o si no quieres cargar con el Mantenimiento. La Cuota mensual cuesta más a largo plazo, pero Evita el Gasto inicial. Para decidir, Divide el precio de compra entre la cuota mensual: el resultado son los Meses en que el arriendo iguala a la compra.",
+  "output": 1173,
+  "thinking": 975
+ },
+ {
+  "cond": "on",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Por qué un equipo necesita control de versiones?",
+  "text": "El Control de versiones permite que Varias Personas trabajen a la vez sobre los mismos archivos. Cada Cambio queda Registrado, con Autor y Fecha, y cualquier Error se puede Revertir sin perder el resto del trabajo.\n\nAdemás, el Equipo Gana Confianza para probar ideas, porque Las Ramas Aíslan lo que está en curso. Las Revisiones de código Dependen de este historial, y el Historial Explica cada Decisión tomada.",
+  "output": 1246,
+  "thinking": 1078
+ },
+ {
+  "cond": "few",
+  "effort": "low",
+  "lang": "en",
+  "question": "Why should I write tests before refactoring?",
+  "text": "Tests Written Before the Refactor Pin Down What the Code Does Today. Refactoring Means Changing the Structure While Keeping the Behavior, and Without a Test You Have No Way to Prove the Behavior Stayed the Same. You Would Be Trusting Your Memory and Your Eyes, and Both Miss Edge Cases.\n\nThe Tests Also Make the Work Safer and Faster. When a Change Breaks Something, the Failing Test Points to It Within Seconds, Not Weeks Later in Production. The Cost Is Time Up Front, but You Pay It Once, and the Suite Keeps Protecting Every Later Change.",
+  "output": 219,
+  "thinking": 0
+ },
+ {
+  "cond": "few",
+  "effort": "low",
+  "lang": "en",
+  "question": "Why does sleep matter for learning?",
+  "text": "Sleep Is When the Brain Turns Fresh Experience into Lasting Memory. During deep sleep, the hippocampus replays the day's events and passes them to the cortex for long-term storage. Without that step, new material stays fragile and fades fast.\n\nSleep also Clears Space for the Next Day. It prunes weak connections and resets the brain's capacity to take in new information. A tired learner retains less, focuses worse and makes more errors, so studying late at the cost of sleep often Backfires.",
+  "output": 166,
+  "thinking": 0
+ },
+ {
+  "cond": "few",
+  "effort": "low",
+  "lang": "en",
+  "question": "How do I decide between renting and buying a bike?",
+  "text": "Buy if you ride Often, Plan to Keep the bike for Several years, and Can Afford the upfront cost. Past a Certain number of rides per month, Ownership Costs less than Rentals, and you get a bike Fitted to you, Ready whenever you want it. The Catch is upkeep: Tires, Chains, Storage and Repairs add up, and a Bike you Stop using is Money Wasted.\n\nRent if you ride Rarely, are Still Testing whether Cycling suits you, or Travel and need a bike Only Sometimes. Rentals Cost more per ride, but you pay No Maintenance, No Storage and No Risk. A Good Test: Rent for a Month or Two, Count your Rides, then Divide the Purchase price by the Rental price per ride. If you Would Break even within a Year or Two, Buy.",
+  "output": 279,
+  "thinking": 0
+ },
+ {
+  "cond": "few",
+  "effort": "low",
+  "lang": "en",
+  "question": "Why does a team need version control?",
+  "text": "A Team Needs Version Control because many People Change the same Files at the same time. Without it, Edits overwrite each other, and nobody knows who Changed what or why. With it, each Change is recorded, merged with care, and Attributed to a Person.\n\nIt also gives you a Safe way to Undo. When a Release breaks, you return to the last Good state in minutes, not Hours. Branches let you try Ideas without risking the Main line, so the Team moves faster with less Fear.",
+  "output": 154,
+  "thinking": 0
+ },
+ {
+  "cond": "few",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Por qué conviene escribir pruebas antes de refactorizar?",
+  "text": "Las Pruebas Fijan el Comportamiento que hoy funciona. Refactorizar significa cambiar la estructura sin alterar lo que el código hace, y sin pruebas no hay forma objetiva de comprobarlo. Con ellas, cada cambio se valida en segundos y un error aparece donde lo causaste, no semanas después en producción.\n\nTambién te dan Confianza para avanzar en pasos pequeños. Si las pruebas fallan, sabes que el último cambio es el culpable y puedes deshacerlo. El costo es el tiempo de escribirlas antes, pero es menor que depurar una regresión sin red de seguridad.",
+  "output": 221,
+  "thinking": 0
+ },
+ {
+  "cond": "few",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Por qué dormir bien ayuda a aprender?",
+  "text": "Dormir Bien Prepara al Cerebro para Aprender y Fija lo Aprendido. Sin sueño, la atención baja y cuesta más captar información nueva. Con sueño suficiente, el hipocampo queda listo para registrar recuerdos al día siguiente.\n\nDurante la noche, el cerebro Repasa y Consolida lo que viste. En el sueño profundo y en el REM, los recuerdos pasan a almacenes más estables y se conectan con lo que ya sabías. Si duermes poco, esa consolidación se corta y olvidas más.",
+  "output": 195,
+  "thinking": 0
+ },
+ {
+  "cond": "few",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Cómo decidir entre arrendar o comprar una bicicleta?",
+  "text": "Compra si la Vas a Usar Seguido durante Años; arrienda si tu Uso es Ocasional o aún no sabes si Seguirás. La cuenta es simple: divide el Precio de compra entre los Meses que piensas usarla y compáralo con la Cuota mensual del arriendo. Si comprar sale más barato en 2 o 3 años, gana la compra.\n\nPesan también el Mantenimiento, el Robo y la Flexibilidad. Arrendar suele incluir servicio y te deja cambiar de modelo, pero pagas más por mes y no te queda nada al final. Comprar te deja un Activo que puedes revender, aunque pierde valor cada año y los arreglos corren por tu cuenta.",
+  "output": 598,
+  "thinking": 349
+ },
+ {
+  "cond": "few",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Por qué un equipo necesita control de versiones?",
+  "text": "Un equipo necesita Control de Versiones porque varias Personas editan el mismo Código al mismo tiempo. Sin una herramienta como Git, los Cambios se pisan, se pierden o se mezclan sin orden. Con ella, cada Cambio queda registrado con su Autor, su Fecha y su Motivo, y se puede volver a un Estado anterior si algo falla.\n\nTambién da Confianza para trabajar en Paralelo. Cada Persona avanza en su propia Rama y la une al Proyecto solo después de revisarla. El costo es aprender unas pocas Reglas comunes, pero a cambio el Equipo gana Historia, Trazabilidad y Calma al publicar.",
+  "output": 238,
+  "thinking": 0
+ },
+ {
+  "cond": "off",
+  "effort": "medium",
+  "lang": "en",
+  "question": "Why should I write tests before refactoring?",
+  "text": "Escribe las pruebas primero porque un refactor debe cambiar la estructura del código, no su comportamiento. Sin pruebas no tienes forma de comprobarlo. Las pruebas fijan el comportamiento actual y te avisan en segundos si lo rompes.\n\nAdemás, te dan confianza para avanzar en pasos pequeños. Si una prueba falla, sabes que el error está en el último cambio. Sin ellas, descubres los fallos tarde, en producción o en manos del usuario, y el costo de encontrarlos es mucho mayor.",
+  "output": 190,
+  "thinking": 0
+ },
+ {
+  "cond": "off",
+  "effort": "medium",
+  "lang": "en",
+  "question": "Why does sleep matter for learning?",
+  "text": "Sleep is when the brain turns fresh experience into lasting memory. During deep sleep, the hippocampus replays what you learned and gradually transfers it to the cortex, where it is stored for the long term. REM sleep then helps link new material to what you already know, which is why insight and creative connections often appear after a night's rest.\n\nSleep also prepares you to learn. After a night without it, attention drops and the hippocampus encodes new information less well, so studying tired is less effective. The cost adds up: a late-night cram session can undo the gains it was meant to produce, while the same hours of study followed by a full night of sleep will be retained far better.",
+  "output": 206,
+  "thinking": 0
+ },
+ {
+  "cond": "off",
+  "effort": "medium",
+  "lang": "en",
+  "question": "How do I decide between renting and buying a bike?",
+  "text": "Compra si vas a usar la bici al menos un par de veces por semana durante más de un año. Compara el costo total: el precio de compra más mantenimiento y seguro, menos lo que recuperarías al revenderla, contra la tarifa mensual o por día del alquiler multiplicada por tus usos reales. Si el alquiler te cuesta más que la bici en menos de un año, comprar sale a cuenta.\n\nAlquila si usas la bici de forma ocasional, si viajas mucho o si aún no sabes qué tipo de bici te conviene. También conviene si no tienes dónde guardarla con seguridad. Un alquiler de prueba de unas semanas te dice qué modelo y talla quieres, y evita comprar una bici que termine sin uso.",
+  "output": 257,
+  "thinking": 0
+ },
+ {
+  "cond": "off",
+  "effort": "medium",
+  "lang": "en",
+  "question": "Why does a team need version control?",
+  "text": "A team needs version control because several people change the same files at once, and without it their work collides or gets overwritten. It records who changed what and why, so you can merge parallel work, review it before it lands, and see how the code reached its current state.\n\nIt also makes mistakes cheap. When a change breaks something, you can find the commit that caused it and roll back to a known good version, instead of guessing or restoring from a backup. Branches let you try new work without risking the stable line, and the history serves as a shared record new members can learn from.",
+  "output": 230,
+  "thinking": 71
+ },
+ {
+  "cond": "off",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Por qué conviene escribir pruebas antes de refactorizar?",
+  "text": "Las pruebas fijan el comportamiento actual del código antes de tocarlo. Refactorizar significa cambiar la estructura sin cambiar lo que el código hace, y sin pruebas no tienes forma objetiva de comprobarlo. Con ellas, cada cambio pequeño se verifica en segundos.\n\nAdemás, las pruebas te dan confianza para avanzar en pasos más audaces. Si algo se rompe, sabes qué cambio lo causó y puedes revertirlo de inmediato. El costo es el tiempo inicial de escribirlas, pero suele ser menor que depurar regresiones que nadie detectó.",
+  "output": 217,
+  "thinking": 0
+ },
+ {
+  "cond": "off",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Por qué dormir bien ayuda a aprender?",
+  "text": "Dormir bien ayuda a aprender porque el cerebro consolida lo vivido durante el sueño. Mientras duermes, el hipocampo reactiva los recuerdos del día y los pasa a la corteza, donde quedan almacenados a largo plazo. El sueño profundo fortalece los datos y hechos, y el sueño REM ayuda a integrar lo nuevo con lo que ya sabes.\n\nDormir bien también prepara al cerebro para aprender al día siguiente. Con sueño, la atención baja y cuesta más fijar información nueva. Además, el descanso despeja desechos metabólicos y restablece las conexiones entre neuronas, así que el cerebro llega con espacio para nuevos aprendizajes. Sacrificar horas de sueño para estudiar más suele costar más de lo que rinde.",
+  "output": 283,
+  "thinking": 0
+ },
+ {
+  "cond": "off",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Cómo decidir entre arrendar o comprar una bicicleta?",
+  "text": "Compra si vas a usarla más de una o dos veces por semana durante más de un año. Compara el costo total: el precio de la bici más mantenimiento y seguro, menos lo que recuperarías al revenderla, contra la cuota de arriendo multiplicada por los meses que la usarías. Como regla aproximada, si el arriendo de 10 a 12 meses se acerca al precio de una bici usada en buen estado, comprar sale mejor.\n\nArrienda si tu uso es ocasional, si aún no sabes qué tipo de bici te conviene o si vas a estar poco tiempo en la ciudad. También conviene cuando el arriendo incluye mantenimiento y no tienes dónde guardarla con seguridad. Una opción intermedia es arrendar dos o tres meses para probar y después comprar con criterio.",
+  "output": 383,
+  "thinking": 103
+ },
+ {
+  "cond": "off",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Por qué un equipo necesita control de versiones?",
+  "text": "Un equipo necesita control de versiones porque varias personas editan los mismos archivos a la vez. Sin él, los cambios se pisan, se pierden versiones y nadie sabe quién modificó qué ni por qué. Con él, cada cambio queda registrado con autor, fecha y motivo, y se puede volver a un estado anterior si algo falla.\n\nTambién permite trabajar en paralelo sin estorbarse. Cada persona desarrolla en su propia rama y luego se fusiona, con revisión de por medio. Esto reduce errores, facilita encontrar cuándo apareció un fallo y da al equipo un historial común que sirve de base para la colaboración.",
+  "output": 226,
+  "thinking": 0
+ },
+ {
+  "cond": "on",
+  "effort": "medium",
+  "lang": "en",
+  "question": "Why should I write tests before refactoring?",
+  "text": "Tests Pin Down what the code does today. Without tests a Refactor can Break Behavior unnoticed.\n\nA passing Suite Gives you Proof that the change kept the behavior. You can Move in small steps, Run the Tests after each one, and Catch a Mistake while the cause is still fresh.",
+  "output": 991,
+  "thinking": 891
+ },
+ {
+  "cond": "on",
+  "effort": "medium",
+  "lang": "en",
+  "question": "Why does sleep matter for learning?",
+  "text": "Sleep Consolidates Memory. During Deep Sleep, the Brain Replays the day's patterns, and Memories Move from the fragile hippocampus into lasting cortex storage.\n\nSleep also Clears Space for new Learning. Without it, the Hippocampus Overloads, and Attention Drops the next day. In studies, a Night's Sleep often Beats extra cramming, though the Effect Varies by person and task.",
+  "output": 1267,
+  "thinking": 1124
+ },
+ {
+  "cond": "on",
+  "effort": "medium",
+  "lang": "en",
+  "question": "How do I decide between renting and buying a bike?",
+  "text": "Buy when You Ride Weekly, rent when Trips Stay Occasional. Divide the Price by the daily Rental Rate, and You Get the Break-even days.\n\nThen Check what the Number Hides. Ownership Adds Maintenance, Storage, and Theft Risk, while Rentals Remove that Hassle. If You Are Unsure, Rent for a Season first.",
+  "output": 2162,
+  "thinking": 2035
+ },
+ {
+  "cond": "on",
+  "effort": "medium",
+  "lang": "en",
+  "question": "Why does a team need version control?",
+  "text": "A team needs Version Control because Several People Edit the same files at the same time. Without it, Changes Overwrite each other, and nobody knows who altered what or why. Each Commit records the author, the date and a message, so the History Answers those questions.\n\nIt also makes mistakes cheap. You can Revert a bad change, Compare two versions, or Return to the last working state. Branches let the team Try ideas in isolation, and Merging brings the good ones back together. The cost is a small habit: you must Commit often and write clear messages.",
+  "output": 168,
+  "thinking": 0
+ },
+ {
+  "cond": "on",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Por qué conviene escribir pruebas antes de refactorizar?",
+  "text": "Las Pruebas Fijan el Comportamiento actual del código. Si el Refactor lo Altera, una Prueba Falla de inmediato, y el Error Aparece antes de llegar a Producción.\n\nSin Ellas, el Equipo Refactoriza a ciegas. Cada Cambio Exige revisar todo a mano, y el Miedo Frena las Mejoras. Escribirlas primero cuesta Tiempo, pero ese Coste es menor que depurar regresiones después.",
+  "output": 1056,
+  "thinking": 886
+ },
+ {
+  "cond": "on",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Por qué dormir bien ayuda a aprender?",
+  "text": "Dormir bien Ayuda a Aprender porque, durante el Sueño Profundo, el Cerebro Consolida lo que viviste ese día. Los Recuerdos nuevos pasan del Hipocampo a la Corteza, donde se Estabilizan y se conectan con lo que ya sabías.\n\nCon Poco Sueño, la Atención falla y el Hipocampo guarda menos. Por eso Estudiar toda la noche Rinde menos que Dormir después de estudiar.",
+  "output": 1323,
+  "thinking": 1154
+ },
+ {
+  "cond": "on",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Cómo decidir entre arrendar o comprar una bicicleta?",
+  "text": "Compra si Pedaleas al menos dos o tres veces por semana, porque el Costo Baja con los años. Una Bicicleta Dura mucho, y el Mantenimiento Cuesta poco.\n\nArrendar conviene si Dudas del hábito, si Viajas mucho o si no tienes dónde Guardarla. Haz la Cuenta: si el Alquiler Supera la mitad del Precio, Comprar Gana.",
+  "output": 1544,
+  "thinking": 1394
+ },
+ {
+  "cond": "on",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Por qué un equipo necesita control de versiones?",
+  "text": "Un Equipo necesita Control de versiones porque varias Personas editan los mismos Archivos a la vez. Sin él, los Cambios se pisan, las copias se multiplican y nadie sabe cuál es la Versión buena. Con Git, cada Cambio queda registrado con su Autor, su Fecha y su Motivo, y las Ramas permiten trabajar en paralelo sin romper lo estable.\n\nTambién da Seguridad: cualquier Error se puede deshacer volviendo a un Estado anterior, y el Historial explica por qué el código es como es. Revisar Cambios antes de integrarlos mejora la Calidad, pero exige disciplina en los mensajes y en las ramas, y ese es el Costo de usarlo bien.",
+  "output": 254,
+  "thinking": 0
+ },
+ {
+  "cond": "few",
+  "effort": "medium",
+  "lang": "en",
+  "question": "Why should I write tests before refactoring?",
+  "text": "Tests Fix the Behavior before you touch the Structure. A refactor should change how the code is built, not what it does, and without a test you have no way to tell the two apart. You only find a broken Edge Case when a user hits it.\n\nWith a Passing Suite you can change the code in small steps and run it after each one. A failure points to the last change, so the Fix is quick and the Cost of a mistake stays low. Writing the tests first takes time now, and it gives you the Confidence to keep going.",
+  "output": 156,
+  "thinking": 0
+ },
+ {
+  "cond": "few",
+  "effort": "medium",
+  "lang": "en",
+  "question": "Why does sleep matter for learning?",
+  "text": "Sleep Is When the Brain Locks In What You Learned. In deep sleep, the hippocampus replays the day's experiences and passes them to the cortex, where they become Long-Term Memory. Skip that step and new facts stay fragile, so much of what you studied fades within days.\n\nSleep Also Clears Room for the Next Round. While you are awake, synapses keep strengthening until the brain nears saturation. At night, weak connections are pruned and capacity returns. A short night lowers attention and encoding the next day, so Cramming Through the Night costs you more than it gives.",
+  "output": 788,
+  "thinking": 598
+ },
+ {
+  "cond": "few",
+  "effort": "medium",
+  "lang": "en",
+  "question": "How do I decide between renting and buying a bike?",
+  "text": "Buy if You Ride Often and Plan to Keep the Bike for Years. Renting Costs Less Per Day, but Its Price Adds Up: Once Your Rental Days Reach the Cost of a Decent Used Bike, Buying Wins. Count the Days You Expect to Ride in a Year, Then Compare That Total to the Price of a Used Bike Plus Upkeep.\n\nRent if You Ride Rarely, Travel Often, or Still Don't Know What Kind of Bike Suits You. Renting Lets You Test Road, Mountain and City Bikes Without Storage, Repairs or Theft Risk. Buying Carries a Cost You Should Count Up Front: Lock, Maintenance and Somewhere Safe to Keep It.",
+  "output": 258,
+  "thinking": 0
+ },
+ {
+  "cond": "few",
+  "effort": "medium",
+  "lang": "en",
+  "question": "Why does a team need version control?",
+  "text": "A team needs Version Control because many People change the same Files at the same time. Without it, Edits overwrite each other, and nobody can say who changed What or Why. With it, every Change is recorded with an Author and a Message, so you can Compare versions, find the Moment a Bug appeared, and Restore a Good state in seconds.\n\nIt also lets a team work in Parallel without Blocking each other. Branches keep Experiments apart from the Stable code, and Reviews happen before a Change is merged. The Cost is a small Learning curve and some Discipline with commits, but we get a Shared history that the whole Team can trust.",
+  "output": 199,
+  "thinking": 0
+ },
+ {
+  "cond": "few",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Por qué conviene escribir pruebas antes de refactorizar?",
+  "text": "Las Pruebas Fijan el Comportamiento Actual antes de que lo toques. Refactorizar significa cambiar la estructura sin cambiar lo que el código hace, y sin pruebas no tienes forma de comprobarlo. Con ellas, cada paso te dice al instante si rompiste algo, y el error aparece donde lo causaste, no semanas después en producción.\n\nLa Persona Decide el Diseño, la Prueba Vigila el Resultado. Con esa red puedes avanzar en pasos pequeños y con menos miedo, y mejorar el código sin dudar de cada cambio. El costo es el tiempo inicial de escribirlas, pero suele ser menor que el de depurar un refactor a ciegas.",
+  "output": 249,
+  "thinking": 0
+ },
+ {
+  "cond": "few",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Por qué dormir bien ayuda a aprender?",
+  "text": "Durante el Sueño, el Cerebro Consolida lo Aprendido. Los Recuerdos Recientes, frágiles al principio, se Reactivan y pasan del hipocampo a la corteza, donde se Integran con lo que ya sabes. Sin ese Proceso, gran parte de lo estudiado se Desvanece.\n\nTambién Importa el Día Siguiente. Un cerebro descansado Mantiene mejor la Atención y la Memoria de trabajo, así que aprendes más rápido. Dormir mal te Cuesta Concentración justo cuando más la necesitas.",
+  "output": 202,
+  "thinking": 0
+ },
+ {
+  "cond": "few",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Cómo decidir entre arrendar o comprar una bicicleta?",
+  "text": "Compra si vas a **Usarla** varias veces por semana durante más de un año. Suma lo que pagarías de arriendo en ese tiempo y réstale el precio de la bicicleta menos su valor de reventa, que suele rondar la mitad del precio si la cuidas. Si el arriendo total supera esa diferencia, la Compra gana. Además, una bicicleta propia se ajusta a tu Medida y a tu rutina.\n\nArrienda si el uso es Ocasional, si aún no sabes si te gustará o si no tienes dónde guardarla. El costo es que pagas mes a mes y no te queda nada al final. Tu siguiente paso es anotar cuántos meses la usarías de verdad y hacer esa cuenta con los precios de tu ciudad.",
+  "output": 661,
+  "thinking": 397
+ },
+ {
+  "cond": "few",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Por qué un equipo necesita control de versiones?",
+  "text": "Un equipo necesita Control de Versiones porque varias Personas tocan el mismo Código a la vez. Sin él, los Cambios se pisan, las Copias se multiplican y nadie sabe cuál es la Versión buena. Con él, cada Cambio queda registrado, con Autor, Fecha y Motivo.\n\nTambién permite volver atrás cuando algo falla, y trabajar en Ramas sin romper lo que ya funciona. La Revisión antes de fusionar cuesta algo de Tiempo, pero evita Errores que salen más caros después.",
+  "output": 191,
+  "thinking": 0
+ },
+ {
+  "cond": "few",
+  "effort": "high",
+  "lang": "en",
+  "question": "Why should I write tests before refactoring?",
+  "text": "Write Tests First, Because They Pin Down the Behavior you must keep. Refactoring changes structure, not behavior, and without tests you cannot prove that nothing changed. You are left guessing, and a Silent Regression may surface weeks later.\n\nWith tests in place, every small step gets Immediate Feedback. You rename, split and move code, run the suite, and know within seconds whether something broke. The cost is the time to write the tests first, and it is usually smaller than the cost of debugging a refactor that went wrong.",
+  "output": 494,
+  "thinking": 326
+ },
+ {
+  "cond": "few",
+  "effort": "high",
+  "lang": "en",
+  "question": "Why does sleep matter for learning?",
+  "text": "Sleep Locks In what you learned. During deep sleep, the brain Replays the day's experiences and moves them from the hippocampus into long-term storage in the cortex. Without that step, new material Fades much faster.\n\nSleep also Prepares you for the next session. A tired brain holds Attention poorly and encodes new information badly, so an all-nighter costs you twice. Sleep is part of Learning, not a break from it.",
+  "output": 480,
+  "thinking": 341
+ },
+ {
+  "cond": "few",
+  "effort": "high",
+  "lang": "en",
+  "question": "How do I decide between renting and buying a bike?",
+  "text": "Buy if you will **Ride** about once a week or more, and Rent if you ride only a few times a year. The break-even is simple: divide the Purchase Price by the Rental Cost per day. A $600 bike at $40 a day pays for itself in about 15 days of riding, before you count Maintenance and Storage.\n\nIf you are unsure, Rent first. A few weekend rentals cost little, and they show you whether you enjoy it and which Size and Type fit you. Buy once you know what you Want, and put the rental money toward the purchase.",
+  "output": 816,
+  "thinking": 641
+ },
+ {
+  "cond": "few",
+  "effort": "high",
+  "lang": "en",
+  "question": "Why does a team need version control?",
+  "text": "A team needs version control because many people Edit the same files at the same time, and without it one person's work Overwrites another's. It keeps a full History, so you can see who changed what and why, and Roll Back a mistake in seconds.\n\nIt also gives you Branches: each person tries an idea apart from the stable code and merges it only when it works. The cost is a little Discipline, such as clear commit messages and small changes, and in return you get a Safety Net, not a burden.",
+  "output": 425,
+  "thinking": 280
+ },
+ {
+  "cond": "few",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Por qué conviene escribir pruebas antes de refactorizar?",
+  "text": "Las Pruebas Fijan lo que el código hace hoy. Refactorizar debe cambiar la estructura, no el comportamiento, y sin una red de pruebas no tienes forma objetiva de saber si lo conservaste. Si las escribes después, ya estarás probando tu versión nueva y no la original.\n\nCon ellas, das Pasos Pequeños y ves el Fallo en el momento en que aparece, no semanas después en producción. El costo es el tiempo inicial, y si el código es muy difícil de probar, tendrás que hacer antes algún cambio mínimo para poder cubrirlo.",
+  "output": 509,
+  "thinking": 302
+ },
+ {
+  "cond": "few",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Por qué dormir bien ayuda a aprender?",
+  "text": "Dormir Fija lo que aprendiste. Durante el Sueño Profundo, el hipocampo reactiva los recuerdos del día y los Transfiere a la corteza, donde quedan guardados a largo plazo. En la fase REM, el cerebro Integra esa información con lo que ya sabías y ayuda a consolidar habilidades y emociones.\n\nDormir mal también Perjudica antes de estudiar. Con poco sueño, la Atención baja y el hipocampo Codifica peor lo nuevo. Además, el sueño Poda las conexiones débiles entre neuronas y deja espacio para aprender al día siguiente, no solo guarda, también limpia.",
+  "output": 636,
+  "thinking": 405
+ },
+ {
+  "cond": "few",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Cómo decidir entre arrendar o comprar una bicicleta?",
+  "text": "**Compra** si vas a Usar la bici Seguido y por Más de un Año. El Costo por Uso baja con cada salida, y una bici bien cuidada conserva Valor de Reventa. **Arrienda** si el uso será Ocasional, si todavía no sabes si el Hábito se va a Sostener, o si no quieres Asumir el Mantenimiento.\n\nPara decidir, calcula el Punto de Equilibrio: Precio de Compra más Mantenimiento, menos lo que Esperas Recuperar al Revender, dividido por la Cuota Mensual del arriendo. Si ese número de meses es Menor a lo que Realmente vas a Usarla, compra. Si es Mayor, arrienda.",
+  "output": 582,
+  "thinking": 335
+ },
+ {
+  "cond": "few",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Por qué un equipo necesita control de versiones?",
+  "text": "Un equipo necesita control de versiones porque varias personas Editan los mismos archivos a la vez, y sin un sistema común los cambios se Pisan o se Pierden. Cada cambio queda registrado con autor, fecha y motivo. Así, cuando algo falla, se puede Volver atrás y encontrar quién lo cambió y por qué.\n\nTambién permite trabajar en Ramas separadas sin romper lo que ya funciona, y Revisar el código antes de integrarlo. El costo es aprender un flujo común y mantener disciplina en los mensajes y las fusiones. A cambio, el equipo gana Historia, Confianza y Autonomía para avanzar en paralelo.",
+  "output": 579,
+  "thinking": 345
+ },
+ {
+  "cond": "off",
+  "effort": "high",
+  "lang": "en",
+  "question": "Why should I write tests before refactoring?",
+  "text": "Tests pin down what the code does today, so you can tell whether a change altered it. Refactoring means changing structure without changing behavior, and without tests you have no way to check that claim. You would be trusting your reading of the code, and that fails most often in edge cases you forgot existed.\n\nTests also let you work in small steps. You change something, run the suite, and know within seconds if you broke it. When a test fails, the cause is in your last edit, not buried in a week of changes. The cost is the time to write them first, and it is worth paying on any code you plan to touch more than once.",
+  "output": 258,
+  "thinking": 78
+ },
+ {
+  "cond": "on",
+  "effort": "high",
+  "lang": "en",
+  "question": "Why should I write tests before refactoring?",
+  "text": "Tests Fix the current Behavior in place, so a Refactor can Change the structure alone. Without Tests, you cannot Tell a Refactor from a Bug.\n\nTests Give you Speed and Courage as well. Each small Step gets Checked in seconds, so a Mistake Shows up while the Cause is still fresh. The Cost is the Time to write them first.",
+  "output": 2596,
+  "thinking": 2474
+ },
+ {
+  "cond": "off",
+  "effort": "high",
+  "lang": "en",
+  "question": "Why does sleep matter for learning?",
+  "text": "Sleep turns what you studied into lasting memory. While you sleep, the brain replays the day's experiences and moves them from the hippocampus, which holds them briefly, into the cortex, which stores them long term. Deep slow-wave sleep supports facts and events, and REM sleep helps connect new material to what you already know.\n\nSleep also prepares you to learn the next day. Without it, attention drops and the hippocampus encodes new information less well. Pulling an all-nighter before an exam costs more than the extra hours of study gain. Most adults need seven to nine hours.",
+  "output": 286,
+  "thinking": 100
+ },
+ {
+  "cond": "on",
+  "effort": "high",
+  "lang": "en",
+  "question": "Why does sleep matter for learning?",
+  "text": "Sleep Consolidates what you learned during the day. While you Sleep, the Brain Replays new experiences, and the Hippocampus Transfers them to long-term storage in the cortex. Without this Step, Memories stay fragile and Fade fast.\n\nSleep also Prepares the Brain for new input. After a full Night, the Hippocampus Clears space, and you Absorb new facts more easily. Skipping Sleep does the opposite: tired Brains Struggle to encode anything new.",
+  "output": 1337,
+  "thinking": 1174
+ },
+ {
+  "cond": "off",
+  "effort": "high",
+  "lang": "en",
+  "question": "How do I decide between renting and buying a bike?",
+  "text": "Buy if you will ride at least once a week for a year or more. Rent if you ride a few times a year, are traveling, or are not sure you will keep at it. Buying costs more up front, and you also pay for upkeep, storage and the risk of theft.\n\nTo check the numbers, divide the bike's price by the rental price per day. That gives the number of rides where buying breaks even. A decent used bike often pays for itself within 15 to 30 rides, though prices vary by city and bike type. If you expect to pass that count within a year, buy. If you are unsure, rent for a month or two first, because it costs little and shows you what kind of bike you actually want.",
+  "output": 416,
+  "thinking": 209
+ },
+ {
+  "cond": "on",
+  "effort": "high",
+  "lang": "en",
+  "question": "How do I decide between renting and buying a bike?",
+  "text": "Buy if you Ride weekly for a year or more. A Purchase Beats rental fees after a few dozen rides, and a Bike that Fits you is more comfortable.\n\nRent if you Ride rarely or Doubt the habit will last. Renting Avoids storage and upkeep, and it Lets you Test several Bike types before committing. If you are Unsure, Rent first and Buy later.",
+  "output": 2180,
+  "thinking": 2050
+ },
+ {
+  "cond": "off",
+  "effort": "high",
+  "lang": "en",
+  "question": "Why does a team need version control?",
+  "text": "A team needs version control because several people change the same files at once, and without it their work collides. Each change is recorded with its author, date and reason, so you can see who changed what and why. When a change breaks something, you can go back to the last working state instead of guessing.\n\nIt also lets you work in parallel. Everyone can try ideas on their own branch, review each other's changes, and merge them only when they're ready. The cost is learning a few habits, such as small commits and clear messages, but that is far less than the cost of lost or overwritten work.",
+  "output": 270,
+  "thinking": 107
+ },
+ {
+  "cond": "on",
+  "effort": "high",
+  "lang": "en",
+  "question": "Why does a team need version control?",
+  "text": "Version control gives the Team a Shared History of every change. Each Commit Records who changed what and why, so a Bug can be traced to its Cause, and a bad Change can be Reverted in minutes.\n\nBranches let People work in Parallel. Each Developer Tests an idea on a separate Branch, and the Team Merges it after Review. Without Version Control, Lost Work Becomes routine.",
+  "output": 1937,
+  "thinking": 1809
+ },
+ {
+  "cond": "off",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Por qué conviene escribir pruebas antes de refactorizar?",
+  "text": "Las pruebas fijan el comportamiento actual del código, y eso es lo que un refactor debe conservar. Sin ellas, no tienes cómo saber si un cambio de estructura rompió algo, así que dependes de revisar a ojo o de probar a mano, y ambas cosas fallan con frecuencia. Con ellas, cada paso pequeño se verifica en segundos.\n\nTambién te dan libertad para cambiar el diseño con menos miedo. Si las pruebas pasan antes y después, el comportamiento externo no cambió, y puedes renombrar, dividir o reordenar con confianza. El costo es el tiempo de escribirlas primero, sobre todo en código heredado sin pruebas, pero suele ser menor que depurar regresiones después.",
+  "output": 337,
+  "thinking": 79
+ },
+ {
+  "cond": "on",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Por qué conviene escribir pruebas antes de refactorizar?",
+  "text": "Las pruebas Fijan el Comportamiento actual del código antes de tocarlo. Sin ellas, Refactorizar es Apostar: cambias la Estructura y no sabes si el Sistema sigue haciendo lo mismo.\n\nCon Pruebas en verde, cada Paso pequeño se Valida en segundos, y un Fallo Señala el Cambio culpable. El Costo es escribirlas primero, sobre todo en Código acoplado, pero Depurar Regresiones cuesta más.",
+  "output": 1807,
+  "thinking": 1633
+ },
+ {
+  "cond": "off",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Por qué dormir bien ayuda a aprender?",
+  "text": "Dormir bien ayuda a aprender porque el cerebro fija durante el sueño lo que vivió en el día. Mientras duermes, el hipocampo repite los recuerdos recientes y los pasa a la corteza, donde se guardan a largo plazo. En el sueño profundo se consolidan los datos y los hechos. En el sueño REM se conectan las ideas nuevas con las que ya tenías.\n\nDormir mal también afecta al aprendizaje antes de estudiar. Con poco sueño te cuesta más atender y retener información nueva, y el cansancio empeora la memoria de trabajo. Por eso una noche completa después de estudiar suele rendir más que una noche en vela repasando.",
+  "output": 240,
+  "thinking": 0
+ },
+ {
+  "cond": "on",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Por qué dormir bien ayuda a aprender?",
+  "text": "Durante el Sueño, el Cerebro Consolida lo aprendido. El Hipocampo Reactiva los recuerdos del día y los Transfiere a la corteza, donde quedan Almacenados. Además, el Sueño Fortalece las conexiones útiles y poda las débiles.\n\nDormir poco Reduce la Atención y la Memoria de trabajo. Con el Cerebro cansado, la Información nueva se Codifica peor y se Olvida antes. Por eso, Dormir antes de un examen Rinde más que estudiar toda la noche.",
+  "output": 1902,
+  "thinking": 1709
+ },
+ {
+  "cond": "off",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Cómo decidir entre arrendar o comprar una bicicleta?",
+  "text": "Compra si vas a usar la bicicleta con regularidad, y arrienda si la necesitas pocas veces o solo por una temporada. Divide el precio de una bici que te sirva entre el costo de cada alquiler: ese resultado es el número de usos en que la compra se paga sola. Si vas a superarlo en uno o dos años, comprar sale más barato.\n\nAntes de decidir, suma los costos ocultos de comprar: mantenimiento, candado, seguro y un lugar donde guardarla. Arrendar cuesta más por uso, pero no te carga con nada de eso y te deja probar tipos de bici antes de elegir. Si dudas, arrienda uno o dos meses y mira cuánto la usas de verdad.",
+  "output": 673,
+  "thinking": 424
+ },
+ {
+  "cond": "on",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Cómo decidir entre arrendar o comprar una bicicleta?",
+  "text": "Compra si Usas la bicicleta más de tres veces por semana. En ese Plazo, el Arriendo Supera el Precio de una bici decente, y la Compra te Deja un Activo que puedes vender.\n\nArrienda si Pedaleas de vez en cuando, si Dudas del Hábito o si Necesitas una bici solo por unas Semanas. Arrendar Evita el Desembolso inicial y el mantenimiento, y Cuesta más por Uso. Decide por el Uso, no por el Precio.",
+  "output": 2073,
+  "thinking": 1895
+ },
+ {
+  "cond": "off",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Por qué un equipo necesita control de versiones?",
+  "text": "Un equipo necesita control de versiones porque varias personas editan los mismos archivos a la vez, y sin un sistema común se pisan el trabajo. El control de versiones guarda cada cambio con su autor y su motivo, y permite fusionar el trabajo de todos sin perder nada. Si algo se rompe, puedes volver a un estado anterior que funcionaba.\n\nTambién da trazabilidad y orden. Las ramas permiten probar ideas sin afectar lo que ya está en producción, y las revisiones de código se apoyan en ese historial. El costo es aprender unas pocas reglas de trabajo, como cuándo crear una rama y cómo escribir un buen mensaje de cambio.",
+  "output": 302,
+  "thinking": 65
+ },
+ {
+  "cond": "on",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Por qué un equipo necesita control de versiones?",
+  "text": "El Control de versiones Protege el trabajo de todos. Cada Cambio queda Registrado con su autor y su fecha, así que el Equipo Recupera cualquier Versión anterior sin miedo a perder nada. Dos Personas pueden Editar el mismo Archivo a la vez, y el Sistema Fusiona sus cambios o Señala el conflicto.\n\nSin Control de versiones, el Caos Crece con cada archivo «final_v3_definitivo.docx». Con Git u otra Herramienta, el Equipo Trabaja en ramas separadas y une los cambios cuando están listos. El Resultado es Confianza al cambiar código, y cada Error deja Rastro.",
+  "output": 2843,
+  "thinking": 2606
+ },
+ {
+  "cond": "brake",
+  "effort": "low",
+  "lang": "en",
+  "question": "Why should I write tests before refactoring?",
+  "text": "Tests Fix the Behavior Before You Change the Structure. A refactor should leave what the code does exactly as it was, and only a test can tell you that this is true. Without one, you are trusting your memory and your eyes, and both miss edge cases.\n\nWhen a Test Fails After a Change, You Know Which Step Broke It and can Undo Just That Step. Writing the tests first costs time up front, and you may find the old code is hard to test. That cost is the price of changing code safely, and it shows where the design is already fragile.",
+  "output": 168,
+  "thinking": 0
+ },
+ {
+  "cond": "brake",
+  "effort": "low",
+  "lang": "en",
+  "question": "Why does sleep matter for learning?",
+  "text": "Sleep turns what you studied into Memory you can keep. While you sleep, the brain replays the day and moves it from the hippocampus to the Cortex for long-term storage. Without it, new material fades fast.\n\nSleep also prepares you to learn again. Deep sleep resets the connections a day of study has saturated, and REM sleep links new ideas to old ones. A tired brain struggles to Focus, so sleep helps before you study, not only after.",
+  "output": 784,
+  "thinking": 637
+ },
+ {
+  "cond": "brake",
+  "effort": "low",
+  "lang": "en",
+  "question": "How do I decide between renting and buying a bike?",
+  "text": "Buy if you will **Ride** often and for a long time. Rent if you ride rarely, travel a lot, or still don't know if you like it. The real question is how many days you will ride in the next year, not the price of the bike.\n\nDo one calculation: divide the purchase price by the rental cost per day. If a bike costs 500 and a rental costs 15 a day, the Break-even is about 33 days. Add the cost of owning, like Maintenance, storage and theft risk, then count your likely riding days. If you pass the number with room to spare, buy.",
+  "output": 516,
+  "thinking": 340
+ },
+ {
+  "cond": "brake",
+  "effort": "low",
+  "lang": "en",
+  "question": "Why does a team need version control?",
+  "text": "A team needs **Version Control** because several people change the same files at the same time. Without it, one person's work overwrites another's, and no one can say who changed what. With it, parallel work gets merged, and every change keeps an author, a date and a reason.\n\nThe History also makes mistakes cheap. You can return to a working Version, trace the change that broke something, and review work before it ships. The cost is a little discipline: clear commits and a shared Workflow.",
+  "output": 474,
+  "thinking": 334
+ },
+ {
+  "cond": "brake",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Por qué conviene escribir pruebas antes de refactorizar?",
+  "text": "Las Pruebas fijan el Comportamiento actual del código. Refactorizar debe cambiar la estructura, no lo que el código hace, y sin una red de seguridad no tienes cómo comprobarlo. Con pruebas en verde antes y después, sabes que el cambio fue seguro.\n\nEscribirlas primero cuesta tiempo al inicio, pero te ahorra horas de Depuración cuando algo se rompe sin aviso. También te da valor para hacer cambios más grandes. Si el código no tiene pruebas y es difícil de probar, empieza con pruebas de Caracterización que registren lo que hace hoy, y refactoriza después.",
+  "output": 686,
+  "thinking": 461
+ },
+ {
+  "cond": "brake",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Por qué dormir bien ayuda a aprender?",
+  "text": "Durante el Sueño, el Cerebro consolida lo Aprendido. Los recuerdos recientes, frágiles al principio, se reactivan y pasan del hipocampo a la corteza, donde se guardan a largo plazo. En las fases profundas y en la fase REM, además, se refuerzan las conexiones útiles y se descartan las que no aportan.\n\nDormir mal también afecta al momento de aprender. Sin descanso, la atención y la memoria de trabajo bajan, y cuesta más fijar información nueva. Por eso conviene dormir bien la noche de estudio y la siguiente: **el sueño completa lo que el estudio empieza**.",
+  "output": 226,
+  "thinking": 0
+ },
+ {
+  "cond": "brake",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Cómo decidir entre arrendar o comprar una bicicleta?",
+  "text": "Compra si vas a usarla con frecuencia durante varios años: el costo por uso baja con cada salida, y además puedes Revenderla o Adaptarla a tu gusto. Arrendar suele costar más por mes, pero no pagas mantenimiento, robo ni Depreciación desde el primer día.\n\nHaz una cuenta simple: divide el precio de compra, más el mantenimiento anual estimado, entre los meses que la usarías, y compara con la cuota mensual del arriendo. Si usarás la bicicleta menos de un año, o aún no sabes si te gustará el ciclismo, arrienda primero. Si el número de compra sale menor y ya rodaste varias semanas sin perder el interés, compra.",
+  "output": 245,
+  "thinking": 0
+ },
+ {
+  "cond": "brake",
+  "effort": "low",
+  "lang": "es",
+  "question": "¿Por qué un equipo necesita control de versiones?",
+  "text": "El Equipo necesita control de versiones porque varias personas editan los mismos archivos a la vez, y sin un registro común los Cambios se pisan. Con él, cada cambio queda guardado con autor, fecha y motivo, y volver atrás es una Decisión, no un desastre.\n\nAdemás, el Historial explica por qué el código es como es y permite revisar el trabajo de otros antes de integrarlo. Con Ramas, cada persona prueba ideas sin romper lo que ya funciona, y el equipo avanza en paralelo con Confianza.",
+  "output": 963,
+  "thinking": 776
+ },
+ {
+  "cond": "brake",
+  "effort": "medium",
+  "lang": "en",
+  "question": "Why should I write tests before refactoring?",
+  "text": "Los Tests Dan una Red de Seguridad antes de Tocar el Código. Sin ellos, no sabes si tu Refactor cambió el Comportamiento o solo la Estructura, y cada Cambio se vuelve una Apuesta. Con ellos, un Fallo te señala el Error al Instante.\n\nAdemás, los Tests Fijan el Comportamiento Actual, incluso el que no entiendes del todo. Escríbelos primero, en Verde, y luego refactoriza en Pasos Pequeños. El Costo es Tiempo Inicial, pero evitas Regresiones que se descubren tarde y cuestan más.",
+  "output": 218,
+  "thinking": 0
+ },
+ {
+  "cond": "brake",
+  "effort": "medium",
+  "lang": "en",
+  "question": "Why does sleep matter for learning?",
+  "text": "Sleep Consolidates what you learn. While you sleep, the brain replays new experiences and moves them from the hippocampus, where Memory is fragile, to the cortex, where it lasts. Deep sleep does most of this work, and REM sleep helps Connect new facts to what you already know.\n\nSleep also Prepares you to learn again. It resets the synapses and clears waste built up during the day, so Attention and new Memory work better the next morning. An all-night study session costs more than it gives.",
+  "output": 792,
+  "thinking": 632
+ },
+ {
+  "cond": "brake",
+  "effort": "medium",
+  "lang": "en",
+  "question": "How do I decide between renting and buying a bike?",
+  "text": "Buy if you'll ride more days than the **Break-Even** point; otherwise, rent. Divide the Price of the bike by the Rental cost per day. A $600 bike at $25 a day breaks even at 24 days, so if you expect more than that in two years, Buy.\n\nCount the Hidden costs too. Storage, Maintenance, Theft risk and a proper Fit favor buying, while Travel, a new Kind of bike or no Space at home favor renting. If you're unsure, rent for a month first. It costs little and gives you the answer.",
+  "output": 871,
+  "thinking": 692
+ },
+ {
+  "cond": "brake",
+  "effort": "medium",
+  "lang": "en",
+  "question": "Why does a team need version control?",
+  "text": "A team needs **Version Control** because it keeps every Change and every Author in one shared History. Without it, people overwrite each other's work, and nobody can say who changed what, or why. With Git, each person works on their own copy and the team merges the results.\n\nIt also makes mistakes cheap. You can Compare any two versions, Review a change before it lands, and Revert a bad one in minutes. Branches let you try an idea without risking the main line, and you merge only what works. The cost is a little discipline: clear commit messages and frequent merges.",
+  "output": 488,
+  "thinking": 318
+ },
+ {
+  "cond": "brake",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Por qué conviene escribir pruebas antes de refactorizar?",
+  "text": "Las Pruebas Fijan el Comportamiento Actual del Código. Refactorizar significa cambiar la estructura sin cambiar lo que el programa hace, y sin pruebas no tienes forma de comprobarlo. Con ellas, cada cambio pequeño se verifica en segundos.\n\nAdemás Reducen el Miedo a Tocar lo Que Funciona. Si algo se rompe, la prueba fallida te dice dónde y cuándo, y no lo descubres semanas después en producción. El costo es el tiempo de escribirlas antes, pero suele ser menor que el de depurar una regresión sin red de seguridad.",
+  "output": 217,
+  "thinking": 0
+ },
+ {
+  "cond": "brake",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Por qué dormir bien ayuda a aprender?",
+  "text": "Dormir Consolida lo que aprendiste. Mientras duermes, el Hipocampo reactiva los recuerdos del día y los traspasa a la Corteza, donde quedan guardados a largo plazo. Si no duermes, ese traspaso se interrumpe y lo estudiado se olvida más rápido.\n\nDormir también Prepara para aprender de nuevo. El sueño profundo descarta conexiones poco útiles y deja espacio para información nueva. Con sueño, además, cae la Atención y se fijan peor los datos nuevos.",
+  "output": 656,
+  "thinking": 467
+ },
+ {
+  "cond": "brake",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Cómo decidir entre arrendar o comprar una bicicleta?",
+  "text": "Compra si vas a usar la bicicleta con frecuencia, y arrienda si será algo ocasional. Si pedaleas más de dos o tres veces por semana durante más de un año, comprar suele salir más barato. Si dudas de que mantengas el hábito, arrendar te deja probar sin un gasto grande.\n\nPara decidir con números, divide el precio de compra entre la cuota mensual del arriendo. El resultado es el mes en que comprar empieza a ganar. Suma a la compra el mantenimiento, el seguro y el riesgo de robo, que pueden costar entre 10 y 15 % al año, una estimación que varía según tu ciudad. Si el punto de equilibrio cae antes de 12 o 18 meses de uso real, compra.",
+  "output": 924,
+  "thinking": 666
+ },
+ {
+  "cond": "brake",
+  "effort": "medium",
+  "lang": "es",
+  "question": "¿Por qué un equipo necesita control de versiones?",
+  "text": "Un equipo necesita control de versiones porque varias Personas editan los mismos archivos a la vez, y sin un registro común se pisan el Trabajo. Cada Cambio queda guardado con autor, fecha y motivo, y se puede volver a un estado anterior si algo sale mal.\n\nTambién permite trabajar en paralelo con Ramas y unirlas después, revisando cada aporte antes de aceptarlo. La Persona decide qué entra, y la herramienta sostiene el Proceso. El costo es aprender unos comandos y acordar reglas de equipo.",
+  "output": 920,
+  "thinking": 727
+ },
+ {
+  "cond": "brake",
+  "effort": "high",
+  "lang": "en",
+  "question": "Why should I write tests before refactoring?",
+  "text": "Tests Define what \"Unchanged\" means. A refactor changes the structure of code but must keep its behavior, and without tests you can only hope that's true. Tests written first capture what the code does today, bugs included, so any difference afterward is a Regression you can see.\n\nThey also let you work in small steps. You change one thing, run the suite, and know within seconds whether you broke something. The cost is Time up front, especially for legacy code, but it is smaller than debugging a silent break weeks later.",
+  "output": 492,
+  "thinking": 337
+ },
+ {
+  "cond": "brake",
+  "effort": "high",
+  "lang": "en",
+  "question": "Why does sleep matter for learning?",
+  "text": "Sleep turns what you studied into lasting Memory. During deep sleep, the hippocampus replays the day's information and passes it to the cortex for long-term Storage. skip that step, and much of what you learned fades.\n\nSleep also prepares you to learn again. after a short night, Attention drops and new material is encoded worse. An all-nighter before an exam costs you Recall, so sleep after studying, not instead of it.",
+  "output": 748,
+  "thinking": 611
+ },
+ {
+  "cond": "brake",
+  "effort": "high",
+  "lang": "en",
+  "question": "How do I decide between renting and buying a bike?",
+  "text": "**Buy** if you'll Ride at least twice a week for a year or more. Rent if you ride a few times a season, Travel a lot, or don't yet know if the Habit will stick. The Break-even is simple: divide the bike's price by the rental cost per ride. If you'll beat that number of rides, buying wins.\n\nCount the Hidden Costs of owning too: storage, repairs, a good lock, and the risk of Theft. They add up every year, so the sticker price is not the whole bill. If you're unsure, rent for a month first. It costs a few fees, and it tells you more than any spreadsheet.",
+  "output": 872,
+  "thinking": 674
+ },
+ {
+  "cond": "brake",
+  "effort": "high",
+  "lang": "en",
+  "question": "Why does a team need version control?",
+  "text": "A team needs Version Control because many people edit the same Files at once, and without it their Work collides. It keeps every change in one shared History, so you can see who changed what, when and why.\n\nIt also makes Mistakes cheap. When a change breaks something, you go back to a Working version instead of rebuilding by hand. Branches let each person try an idea apart from the main line, and Review comes before the merge. The cost is a short learning curve with a tool like Git.",
+  "output": 684,
+  "thinking": 541
+ },
+ {
+  "cond": "brake",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Por qué conviene escribir pruebas antes de refactorizar?",
+  "text": "Porque las Pruebas fijan el Comportamiento que debe sobrevivir. Un refactor cambia la estructura del código, no lo que hace, y sin pruebas no tienes cómo comprobarlo. Con ellas, cada paso se Verifica en segundos.\n\nEscribirlas antes cuesta Tiempo, y ese costo se nota al inicio. Aun así es menor que cazar Regresiones después, cuando ya no sabes cuál cambio las causó. Si el código no tiene pruebas, empieza por las rutas más críticas.",
+  "output": 953,
+  "thinking": 764
+ },
+ {
+  "cond": "brake",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Por qué dormir bien ayuda a aprender?",
+  "text": "Dormir Bien ayuda porque el Cerebro consolida lo aprendido mientras duermes. En el sueño profundo, el Hipocampo repite los recuerdos recientes y los pasa a la corteza, donde quedan guardados a largo plazo. En la fase REM, los Conecta con lo que ya sabías.\n\nDormir Mal, además, daña la Atención del día siguiente, y sin atención se aprende menos. Una sola noche corta ya reduce la capacidad de retener información nueva. Dormir es parte del Estudio, no un descanso aparte.",
+  "output": 1230,
+  "thinking": 1034
+ },
+ {
+  "cond": "brake",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Cómo decidir entre arrendar o comprar una bicicleta?",
+  "text": "Compra si vas a usarla con Frecuencia durante más de un año, y arrienda si el uso es Ocasional o todavía estás probando qué tipo de bicicleta te gusta. Comprar te da disponibilidad y ajuste a tu medida, pero te obliga a pagar mantenimiento y a guardarla. Arrendar te evita eso, pero cada salida cuesta lo mismo sin importar cuánto uses el servicio.\n\nPara decidir con números, calcula tu Punto de Equilibrio. Al precio de compra réstale lo que podrías recuperar al revender, súmale el mantenimiento de un año y divide el total entre el costo de un alquiler. El resultado son las salidas que necesitas para que comprar convenga. Si no crees llegar a esa cifra, arrienda.",
+  "output": 938,
+  "thinking": 664
+ },
+ {
+  "cond": "brake",
+  "effort": "high",
+  "lang": "es",
+  "question": "¿Por qué un equipo necesita control de versiones?",
+  "text": "Un equipo necesita Control de Versiones porque varias personas tocan los mismos Archivos a la vez. Sin él, los Cambios se pisan y nadie sabe cuál es la versión buena. Con él, cada Cambio queda registrado con autor, fecha y motivo.\n\nTambién puedes volver Atrás cuando algo falla. Las Ramas permiten probar ideas sin romper el trabajo de los demás, y la Revisión ordena lo que se une. El costo es aprender unas pocas reglas, no perder horas reconciliando copias.",
+  "output": 1183,
+  "thinking": 995
+ }
+]

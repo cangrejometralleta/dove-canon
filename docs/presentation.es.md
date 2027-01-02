@@ -154,53 +154,9 @@ El contraste entre intensidad y quietud encuentra otra referencia en [Pixies](ht
 
 El cruce de frases de tres pulsos sobre una base de cuatro ilustra otra idea del manifiesto. Ambos Ciclos vuelven a encontrarse después de doce pulsos. Esta imagen ayuda a pensar un Ritmo con variación y retorno, sin exigir que toda frase tenga el mismo tamaño.
 
-## DeLaCase Señala dónde poner la Voz
+## Menos es más
 
-DeLaCase es la Convención tipográfica del proyecto. Destaca las Entidades importantes y sus Interacciones: qué participa en una idea y cómo se relacionan sus partes. Dos entidades y una interacción son una forma útil de leer, y nadie tiene que encontrar dos sustantivos y un verbo en cada frase.
-
-Cada tramo entre signos de puntuación admite hasta tres mayúsculas de Énfasis. La inicial gramatical es gratuita, y los nombres propios y las siglas conservan su escritura fuera del Presupuesto. Tres es un Límite: una frase puede necesitar menos marcas.
-
-```mermaid
-flowchart LR
-    PERSON["Entidad · Persona"]
-    MACHINE["Entidad · Máquina"]
-    PERSON -->|Interacción · Orienta| MACHINE
-```
-
-> La Persona Orienta a la Máquina.
-
-*Persona* y *Máquina* identifican las entidades; *Orienta* nombra su interacción. *La* es la inicial gratuita, por lo que el tramo muestra cuatro mayúsculas y gasta solo tres.
-
-Una coma, un punto y coma, dos puntos o un cierre de oración renuevan el Presupuesto. Las rayas y los paréntesis también separan tramos cuando delimitan cláusulas; la puntuación dentro de una palabra o un número no lo hace. Una viñeta o un salto de línea explícito termina el Tramo, mientras que el ajuste visual de línea no. La puntuación sirve al Sentido, y nadie la añade para obtener más mayúsculas.
-
-> La Persona Orienta a la Máquina, la Máquina Apoya a la Persona.
-
-Cada tramo destaca una Relación. El artículo *la* después de la coma no tiene una mayúscula gratuita: solo la gramática habitual la concede.
-
-| Relación | Ejemplo |
-| --- | --- |
-| Dos entidades y una interacción | Una Pausa Recupera Espacio. |
-| Una entidad y su acción | La Persona Descansa. |
-| Una definición | El Descanso es Cuidado. |
-| Un imperativo | Protege tu Atención. |
-
-La elección sigue el Sentido, en lugar de la voz gramatical o la distancia entre palabras. Las entidades pueden ser personas, cosas o conceptos; su relación puede ser una acción, un estado o una conexión. Ninguna frase necesita un Participante inventado para completar la cuenta.
-
-El recurso ayuda a localizar lo importante mediante el contraste con el resto de la frase. Al limitarlo, quien Escribe debe decidir qué sostiene realmente la Idea. La negrita tiene más intensidad y se reserva para una Afirmación excepcional. La jerarquía visual intenta facilitar la Lectura sin llenar la página de señales.
-
-En código, las mayúsculas respetan las convenciones y el significado del Lenguaje de programación. La regla de la oración no se aplica mecánicamente a los Identificadores. El propósito general sigue siendo el mismo: hacer visible una distinción útil.
-
-### Origen e Historia · de Go a De La Soul
-
-DeLaCase toma parte de su inspiración de [Go](https://go.dev), un lenguaje de programación. En Go, los archivos que trabajan juntos viven dentro de un Paquete, más o menos una carpeta de código relacionado, y la inicial de un nombre declarado a ese nivel distingue si está Exportado: `CountRows` puede usarse desde otro paquete, mientras que `countRows` queda dentro del suyo. La Mayúscula comunica una diferencia de Alcance, en el sentido de qué código puede llegar hasta él. DeLaCase lleva esa idea a la prosa para hacer visible qué Entidad o Interacción merece atención.
-
-De La Soul aporta el Conteo y la Cadencia. *The Magic Number* inspira la presencia del Tres en el proyecto. Además, el grupo suele estilizar los títulos de sus canciones con una capitalización parecida a esta; esa elección estética inspira el nombre DeLaCase. La Música invita a escuchar el Texto y a elegir dónde sube la Voz. Esa influencia rítmica se une a la distinción visual aprendida de Go.
-
-Soñamos con que programar sea escribir Poesía y leer código sea Rapear. El flujo de esta forma de leer es compatible con la Música. Muchos de estos textos se han probado mientras sonaba la música aquí referenciada, con la esperanza de que su Pulso y sus pausas faciliten la lectura del código. Es una búsqueda que sostenemos, y no hemos demostrado el efecto. La regla de [Nombres](../rules/naming.md) da un paso concreto hacia ella: las funciones hermanas Riman, una idea conserva una Palabra y la firma es la línea de bajo.
-
-DeLaCase es un nombre de trabajo. Los nombres que empiezan por OneTwo son provisionales porque pueden confundir; este nombre hace visible tanto la influencia de De La Soul como su uso estilístico de una capitalización parecida en los títulos de sus canciones.
-
-La convención se fue afinando en la escritura del repositorio. Primero limitó el énfasis a una Mayúscula por oración; después permitió dos y luego tres. La regla actual organiza el Presupuesto por tramos entre signos de puntuación y elige el énfasis por el Sentido: hasta tres marcas para mostrar Entidades y sus Interacciones. La inicial gramatical queda fuera de la cuenta. La historia de esos ajustes conserva una misma búsqueda: que el Énfasis ayude a leer.
+El proyecto probó DeLaCase, un presupuesto de mayúsculas para mostrar dónde sube la voz. Escribirlas era barato; decidir dónde ponerlas, no, y la ganancia que pudimos mostrar fue marginal. La convención se retiró, y [su historia](../references/delacase-history.md) conserva las mediciones y el aprendizaje: cada parte de un arnés tiene que justificar su costo.
 
 ## Los Emojis y las Pausas orientan la Lectura
 
@@ -269,7 +225,7 @@ Su nombre honra a [David «Trugoy the Dove» Jolicoeur](https://en.wikipedia.org
 
 Dove organiza cada Turno alrededor de un tema, una perspectiva y un cierre. Puede señalar dos direcciones posibles y tirar del primer hilo, dando un solo Paso. La imagen del quipu, un cordón que se recorre nudo a nudo, expresa ese descenso de lo general a lo particular.
 
-Su voz busca Calma, frases legibles y espacio entre ideas. Usa mayúsculas normales en conversación y reserva DeLaCase para la prosa del Canon o una petición explícita. Mantiene el alcance de cada intervención pequeño. La Persona orienta el Trabajo mediante sus respuestas y puede corregir cualquier interpretación.
+Su voz busca Calma, frases legibles y espacio entre ideas. Usa mayúsculas normales en conversación. Mantiene el alcance de cada intervención pequeño. La Persona orienta el Trabajo mediante sus respuestas y puede corregir cualquier interpretación.
 
 Así, Dove encierra la propuesta del proyecto en una Práctica de colaboración: comprender lo que tenemos delante, reconocer una relación útil y avanzar lo suficiente para ver mejor. Después, deja espacio para decidir el siguiente Paso.
 
@@ -428,6 +384,6 @@ Este documento abrió con una Frase que puede orientar a una Persona y a una Má
 
 ### Lecturas del proyecto
 
-[Valores](../VALUES.md) · [Principios](../values/principles.md) · [Patrones](../PATTERNS.md) · [DeLaCase](../rules/de-la-case.md) · [Ritmo](../rules/rhythm.md) · [Emojis](../rules/emoji.md) · [Quiebres de línea](../rules/seams.md) · [Nombres](../rules/naming.md) · [Historias](../STORY.md) · [Influencias](../references/manifesto-influences.md) · [Dove](../.agents/agents/dove.md)
+[Valores](../VALUES.md) · [Principios](../values/principles.md) · [Patrones](../PATTERNS.md) · [Ritmo](../rules/rhythm.md) · [Emojis](../rules/emoji.md) · [Quiebres de línea](../rules/seams.md) · [Nombres](../rules/naming.md) · [Historias](../STORY.md) · [Influencias](../references/manifesto-influences.md) · [Dove](../.agents/agents/dove.md)
 
 🦀 Cangrejo Metralleta

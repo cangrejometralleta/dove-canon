@@ -8,7 +8,7 @@ A Rule read from an older Commit is a Fork, not a version.
 
 [Rules](RULES.md) Holds the How — read it first.
 It Governs how an Agent should Read and write here,
-including DeLaCase and the Cadence it asks to be read in.
+and the Cadence it asks to be read in.
 
 [Values](VALUES.md) Holds the Why.
 [Patterns](PATTERNS.md) Holds the Where.

@@ -11,8 +11,5 @@
 - Silence Frames the Sound.
   The Verse Frames the Chorus.
   The short Line Frames the long one.
-- DeLaCase Works for this reason:
-  the lowercase Connector Makes
-  the capitalized Word Land.
 - The Count is the Signal,
   the Contrast is the Cause.

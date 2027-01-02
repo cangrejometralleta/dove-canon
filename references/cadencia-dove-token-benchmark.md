@@ -286,3 +286,59 @@ After this run the Mini ships with DeLaCase off by default, from `v2.0.3`. The c
 - Hidden reasoning varies a lot between runs, so the totals carry wide spread; medians are given beside the means.
 - Caveman was passed as an instruction, not loaded as an installed skill, and Cadencia full was measured after it was made standalone.
 - No cost saving is claimed: per-call cost was dominated by the story and the fixed context, and no style was cheaper than vanilla.
+
+## Third run: DeLaCase on Sonnet 5.5, across effort levels
+
+### Run record
+
+- **Date and runtime:** 2027-01-02; Claude Code 2.1.345 with `--print --tools "" --model sonnet`, at `low`, `medium` and `high` effort. Every call was its own session. The usage report names the serving model `claude-sonnet-5-5`.
+- **Conditions:** all four are the body of `cadencia-dove-mini`, passed as an instruction ahead of the question.
+  - **Off:** the Mini as shipped.
+  - **Current rule:** the same text, with "DeLaCase." added to the request.
+  - **Few words:** the counting rules replaced by "While on, capitalize the few words that carry each claim."
+  - **Brake:** replaced by "While on, capitalize only the key words; most words stay lowercase."
+- **Questions:** the eight explanations of the second run, one sample each.
+- **Marks:** capitalized words that do not open a sentence or a line, counted per answer by a script. Proper names are included, so it is an approximation.
+
+### Total output tokens (means of 8 answers)
+
+| Effort | Off | Current rule | Few words | Brake |
+|---|---:|---:|---:|---:|
+| Low | 198 | 909 | 259 | 508 |
+| Medium | 249 | 1096 | 338 | 636 |
+| High | 348 | 2084 | 565 | 888 |
+
+### Hidden reasoning, visible text and marks
+
+| Effort | Condition | Thinking | Visible | Marks per answer | Passages over three |
+|---|---|---:|---:|---:|---:|
+| Low | Off | 0 | 198 | 0.1 | 0 |
+| Low | Current rule | 728 | 182 | 18.9 | 3 |
+| Low | Few words | 44 | 215 | 25.2 | 20 |
+| Low | Brake | 318 | 189 | 6.1 | 3 |
+| Medium | Off | 22 | 227 | 0.1 | 0 |
+| Medium | Current rule | 936 | 160 | 18.6 | 2 |
+| Medium | Few words | 124 | 214 | 22.5 | 16 |
+| Medium | Brake | 438 | 198 | 9.2 | 5 |
+| High | Off | 133 | 215 | 0.2 | 0 |
+| High | Current rule | 1919 | 166 | 18.6 | 1 |
+| High | Few words | 372 | 193 | 11.2 | 3 |
+| High | Brake | 702 | 185 | 6.1 | 0 |
+
+Raw answers are in [delacase-variants.json](cadencia-dove-benchmark-sonnet-5-5/delacase-variants.json).
+
+### What the run shows
+
+- **The current rule is expensive at every effort:** 4.4 to 6 times the output of Off.
+- **Counting is a large part of the cost:** without it, reasoning at low effort fell from 728 to 44 tokens.
+- **Cheap marked too much:** "Few words" drifted into title case in some answers.
+- **Readable cost more:** "Brake" kept the marks sparse and still spent about 2.6 times the output of Off.
+
+### Decision
+
+DeLaCase was retired: the rule, the skill, the Mini's optional mode and the `dove delacase` command. [Less is more](delacase-history.md) tells the story.
+
+### Limits
+
+- Eight answers per cell, one sample each, one model.
+- Quality was judged by reading a few answers, not by a blind judge.

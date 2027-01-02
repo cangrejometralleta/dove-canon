@@ -184,36 +184,15 @@ flowchart TD
     STRUCTURE -->|Makes concrete| ACTION
 ```
 
-### DeLaCase, the typographic convention
+### Less is more
 
-[DeLaCase](rules/de-la-case.md) governs the prose here. A capital marks an
-Entity or an Interaction worth noticing, and you will see it on every page of
-the Canon.
+Write new prose with ordinary capitalization. Older pages keep the capitals of
+DeLaCase, a typographic convention the project tried, measured and retired.
+[Less is more](references/delacase-history.md) tells what it taught us.
 
-1. Split the text into passages at punctuation; a bullet or a hard line break also ends one.
-2. Spend at most three emphasis capitals per passage.
-3. The grammatical initial is free; proper names and acronyms keep their spelling.
-
-> The Person Guides the Machine, the Machine Supports the Person.
-
-Two passages, each with its own budget, each spending three. Three is a
-ceiling, and most passages need fewer.
-
-Code keeps its own rule: case in an identifier belongs to the language, and
-the language decides. In Go, a capital crosses the package boundary and the
-compiler enforces it. Final text in a user interface uses ordinary
-capitalization, and so does Dove in conversation.
-
-Bold is a second tier and costs more: one per section, or none.
-[Channels](rules/channels.md) counts what a surface can carry, and
-[Emoji](rules/emoji.md) marks a state, one per line at most.
-
-A first [measurement](references/delacase-measurement.md) on one fictional
-procedure checked placement and cost, not comprehension. Capitalization alone
-added seven tokens (2.5%), and the capitals landed on 44 of 53 hand-keyed
-entries. A model reader trial scored plain and DeLaCase at the ceiling, so
-whether DeLaCase helps reading is still open. One author prepared the samples
-and the key.
+Structure comes from the sentences: [Paragraph](rules/paragraph.md) states one
+claim first, [Cadencia Dove](.agents/skills/cadencia-dove/SKILL.md) carries the
+voice, and [Emoji](rules/emoji.md) marks a state, one per line at most.
 
 ## The Code
 
@@ -397,7 +376,7 @@ Each skill is one operation, and its linked file holds the details.
 | `hey dove`, `yo dove`, `hi dove`, `sup dove`, `hola`, `catch me up`, `what remains?`, `where did we leave off?`, `¿en qué quedamos?` or `¿qué falta?` | [yo-yo-yo](.agents/skills/yo-yo-yo/SKILL.md) | Syncs the project branch, rebuilds context and names one next step. |
 | `what are our options?`, `where do we go from here?`, `what can we do next?`, `now what?`, `¿qué opciones tenemos?`, `¿qué hacemos ahora?` or `¿y ahora qué?` | [gimme-gimme-gimme](.agents/skills/gimme-gimme-gimme/SKILL.md) | Frames up to three distinct, grounded paths; `next-episode` routes here when no next step is named; blockers go to `say-no-go`. |
 | Ask to speak in Dove's voice or use Cadencia Dove | [cadencia-dove](.agents/skills/cadencia-dove/SKILL.md) | Applies Dove's conversational style and option framing without requiring the Dove agent. |
-| Ask for Dove's short style or fewer tokens | [cadencia-dove-mini](.agents/skills/cadencia-dove-mini/SKILL.md) | A compact Cadencia Dove with DeLaCase on request and no links. `npx skills add cangrejometralleta/dove-canon --skill cadencia-dove-mini` installs it alone. |
+| Ask for Dove's short style or fewer tokens | [cadencia-dove-mini](.agents/skills/cadencia-dove-mini/SKILL.md) | A compact Cadencia Dove with no links. `npx skills add cangrejometralleta/dove-canon --skill cadencia-dove-mini` installs it alone. |
 | `next`, `go`, `vamos`, `sigues`, `let's go`, `come on`, `sigue`, `continue`, `go on`, `go ahead`, `carry on`, `proceed`, `do the next step`, `do it`, `siguiente`, `adelante`, `hazlo` or a selected option | [next-episode](.agents/skills/next-episode/SKILL.md) | Takes one recommended step, verifies it and names the following one; when none is named, routes to `gimme-gimme-gimme` and waits for your choice. |
 | `sexy back`, `back on track`, `vuelve al origen`, `volvamos al tema original`, `retoma el hilo` or return to where the conversation started | [sexy-back](.agents/skills/sexy-back/SKILL.md) | Rolls up the digression, preserves what remains pending and resumes the original purpose. |
 | `explain`, `ELI5`, `explain me like I'm five`, `explain it simply`, `break it down`, `I don't get it`, `explícamelo simple`, `paso a paso`, `no entiendo` or ask for a simpler explanation | [eli5](.agents/skills/eli5/SKILL.md) | Explains in three to five steps, one per turn in plain words; `next` and `back` move one step at a time. |
@@ -417,9 +396,8 @@ Each skill is one operation, and its linked file holds the details.
 
 Supporting skills shape the work as it happens:
 [cadencia-dove](.agents/skills/cadencia-dove/SKILL.md) for conversation,
-[like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) for code (`dev`) and requirement-led design,
-[cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) for contract QA and fuzzing,
-[de-la-case](.agents/skills/de-la-case/SKILL.md) for names and prose.
+[like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) for code (`dev`) and requirement-led design, and
+[cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) for contract QA and fuzzing.
 
 The [Session Diagram](patterns/the-lever-and-the-tape.md) connects these
 operations. A new request with its own intent starts its own work. Opening a
@@ -451,7 +429,7 @@ npx github:cangrejometralleta/dove-canon init
 ./cli/build.sh && ./cli/run.sh --help
 ```
 
-Contextual skill commands accept a string, file, or directory: `check`, `delacase`, `dirrty`, `stories`, `growth`, `handoff` (aliases `yo`, `hey`, `hi` and `sup`), `join`, and `push`.
+Contextual skill commands accept a string, file, or directory: `check`, `dirrty`, `stories`, `growth`, `handoff` (aliases `yo`, `hey`, `hi` and `sup`), `join`, and `push`.
 
 #### Full Canon: clone or submodule
 

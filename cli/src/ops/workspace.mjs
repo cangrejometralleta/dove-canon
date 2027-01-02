@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { convertCodeIdentifier } from './delacase.mjs';
+import { convertCodeIdentifier } from './text.mjs';
 
 const CODE_EXTENSIONS = new Set(['.js', '.mjs', '.cjs', '.ts', '.go', '.py', '.java']);
 const EMOJI_PATTERN = /\p{Extended_Pictographic}/u;

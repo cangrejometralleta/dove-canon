@@ -10,7 +10,6 @@
 ## The Rules
 
 - [The Head is the Canon](rules/the-head-is-the-canon.md) — releases name snapshots; main is Canon.
-- [DeLaCase](rules/de-la-case.md) — the typographic Convention.
 - [Reading this Repository](rules/reading-this-repository.md) — how to Read it.
 - [Search](rules/search.md) — three narrow Queries.
 - [Rhythm](rules/rhythm.md) — vary length when contrast helps clarity.
