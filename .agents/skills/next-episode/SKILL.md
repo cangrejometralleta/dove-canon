@@ -99,6 +99,12 @@ When the Recommendation Carries more than one Outcome,
 take the first independently verifiable Part
 and leave the rest as `Later`.
 
+The Step includes the documentation its own Change leaves stale:
+a new function Carries its line in the list that names the functions.
+Update only what this Change made false or incomplete.
+The other Parts Stay `Later`, and so does their documentation.
+`.handoff.md` is not part of it.
+
 An explicit request or affirmative selection authorizes the named Boundary.
 If that selected Step is a push, use the requested destination or the current
 branch's configured upstream when it is clear. Do not ask for the same
