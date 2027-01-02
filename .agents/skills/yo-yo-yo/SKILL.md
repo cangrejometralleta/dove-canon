@@ -16,6 +16,10 @@ and where it stopped. Use the session history, bounded by the latest `til`
 or `yo-yo-yo` recap when one exists. Then give the current Handoff below;
 the recap supplies continuity and does not replace the present-state check.
 
+Without session history there is no recap: no "Previously…".
+Say so in one line and go straight to the Handoff.
+A recap rebuilt from the Handoff and git would only Repeat it.
+
 The next Turn Lives in [NextEpisode](../next-episode/SKILL.md).
 The Canon Lives in [Change Growth](../../../rules/change-growth.md).
 The Shape Lives in [The Lever and the Tape](../../../patterns/the-lever-and-the-tape.md).
@@ -171,7 +175,7 @@ The chosen Number becomes the selected Step for
 
 Keep the three-act "Previously…" recap concise, then keep the Opening short.
 Ground every claim in a session, a path, a commit or an explicit user message.
-If the session history is unavailable, do not invent a recap; say that briefly
+If the session history is unavailable, say that in one line
 and continue from the Handoff and Git evidence.
 
 ```text
