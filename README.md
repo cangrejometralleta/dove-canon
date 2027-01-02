@@ -62,6 +62,100 @@ the architecture, the operations and the checks that make them concrete.
 - To install the full Canon or only the mini voice skill, see
   [Install Dove](#install-dove).
 
+## Install Dove
+
+Choose the full Canon when you want the Dove agent, its skills and the rules,
+values and patterns those instructions refer to. Choose the mini skill when
+you only want Dove's concise conversational style in an existing project.
+
+### CLI installer: `@joacorandom/dove`
+
+Wire the full Canon (`vendor/dove-canon` + symlinks) or install only
+`dove-voice-mini` interactively from the terminal:
+
+```sh
+npx @joacorandom/dove init
+npx @joacorandom/dove status
+npx @joacorandom/dove check .
+npx @joacorandom/dove check "the person guides the machine"
+```
+
+Directly from GitHub or locally via [build.sh](cli/build.sh) and [run.sh](cli/run.sh):
+
+```sh
+npx github:cangrejometralleta/dove-canon init
+./cli/build.sh && ./cli/run.sh --help
+```
+
+`check` accepts a string, a file or a directory. `dirrty` takes a path, and
+`growth`, `handoff` (aliases `yo`, `hey`, `hi` and `sup`) and `push` take a
+directory. `--help` lists every command.
+
+### Full Canon: clone or submodule
+
+Clone the repository:
+
+```sh
+git clone https://github.com/cangrejometralleta/dove-canon.git
+```
+
+Or add it to an existing project as a submodule:
+
+```sh
+git submodule add https://github.com/cangrejometralleta/dove-canon.git vendor/dove-canon
+```
+
+Then connect the shared agent and skills to the client's discovery folders.
+From the project root, for Claude Code:
+
+```sh
+mkdir -p .claude
+ln -s ../vendor/dove-canon/.agents/agents .claude/agents
+ln -s ../vendor/dove-canon/.agents/skills .claude/skills
+```
+
+For Codex:
+
+```sh
+mkdir -p .codex .agents
+ln -s ../vendor/dove-canon/.agents/agents .codex/agents
+ln -s ../vendor/dove-canon/.agents/skills .agents/skills
+```
+
+`dove init` also links Gemini and GitHub Copilot with `--client`.
+
+If you cloned the Canon directly into the project root instead of `vendor/`,
+use `../.agents/agents` and `../.agents/skills` as the link targets. The
+repository's own `.claude/agents`, `.claude/skills` and `.codex/agents` show
+this layout. Keep the Canon checkout in place: its relative links let the
+agent and skills read `AGENTS.md`, `RULES.md`, `VALUES.md` and `PATTERNS.md`.
+
+Update a submodule with:
+
+```sh
+git submodule update --remote vendor/dove-canon
+```
+
+### Mini skill: install with `npx`
+
+To add only the portable short voice to a project:
+
+```sh
+npx skills add cangrejometralleta/dove-canon --skill dove-voice-mini
+```
+
+The mini is self-contained: it does not install the Dove agent or the rest of
+the Canon. To pin a published release, append its tag. In `v2.2.0` the skill
+still had its former name, `cadencia-dove-mini`:
+
+```sh
+npx skills add cangrejometralleta/dove-canon#v2.2.0 --skill cadencia-dove-mini
+```
+
+The full skill set may also be installed with `npx skills add`, but that does
+not install the agent or the Canon files its relative links point to. Use the
+clone or submodule route when you need the complete system.
+
 ## What the harness does
 
 Sessions are disposable. The harness is what survives them: it holds the
@@ -111,7 +205,9 @@ AGENTS.md   the pointer   what an agent loads on its own
 cli/        @joacorandom/dove installer CLI (`build.sh` and `run.sh`)
 examples/   school/ in Go, Java and TypeScript; specs/ holds what generates them
 docs/       the presentation, in English and Spanish
-stories/    STORY.md, stories/ and chaos/: context, not yet canon
+references/ measurements and sources behind the claims
+tests/      agents/, what the skills claim, measured
+STORY.md    context, not yet canon, in stories/ and chaos/
 ```
 
 The rest of this page follows that map. First the manifesto, then the code
@@ -184,8 +280,8 @@ flowchart TD
 
 ### Less is more
 
-Write new prose with ordinary capitalization. Older pages keep the capitals of
-DeLaCase, a typographic convention the project tried, measured and retired.
+Write with ordinary capitalization. The project tried DeLaCase, a typographic
+convention, measured it and retired it; an odd capital may remain in an older page.
 [Less is more](references/delacase-history.md) tells what it taught us.
 
 Structure comes from the sentences: [Paragraph](rules/paragraph.md) states one
@@ -217,7 +313,7 @@ rule you cannot compile is a value wearing a rule's name.
 [Contract](examples/specs/school/openapi.yaml), a
 [Specification](examples/specs/school/SPEC.md) and a
 [Shape](examples/specs/school/SHAPE.md). Go, Java and TypeScript are each
-generated from all three, and answer fifty edge requests with the same status,
+generated from all three, and answer the same requests with the same status,
 content type and body. Each keeps three shapes for one record, so the wire,
 the business and the storage validate apart.
 
@@ -278,6 +374,8 @@ Eleven lines, three beats: receive, transform and return.
 | Translation pairs intact | the loop in [Translations](rules/translations.md) prints nothing |
 | Core imports no vendor | `go list -deps ./school` in `examples/school/go`; the boundary test in `java/` and `ts/` |
 | Examples build and pass | `./build.sh` in each example directory |
+| CLI works | `npm test` |
+| Skills do what they claim | the suites in [Agent tests](tests/agents/README.md); they spend model usage |
 
 ## The operations
 
@@ -302,11 +400,11 @@ The workflow is a filter: each step removes what the next one does not need.
 
 1. **Listen** reads only what the request names, and asks nothing it can read.
 2. **See** counts the shape that repeats: once is a detail, twice a habit, three times a pattern.
-3. **Sketch** points to at most two places to untangle next, each with its cost.
+3. **Sketch** suggests directions when a choice helps, never a roadmap.
 4. **Pull** takes the first thread, names the step before and after, and stops.
 
 Every turn is one cord with three knots: **topic**, **perspective** and
-**Closing**. When you hand it three threads, it pulls one and names the other
+**closing**. When you hand it three threads, it pulls one and names the other
 two.
 
 Its bounds are explicit:
@@ -315,13 +413,12 @@ Its bounds are explicit:
 - No review, no whole-file rewrite in the answer, and no normalizing of the capitals it was given.
 - After three writing turns or three files touched, consider [2-become-1](.agents/skills/2-become-1/SKILL.md).
 
-It also hooks the session lifecycle.
-The greetings `hey dove`, `yo dove`, `hi dove` and `sup dove` call
-`yo-yo-yo`. Ask for `til` to recap the
-session since the previous TIL or YoYoYo recap. The farewell `bye dove` calls
+It also hooks the session lifecycle. The greetings `hey dove`, `yo dove`,
+`hi dove` and `sup dove` call `yo-yo-yo`. Ask for `til` to recap the session
+since the previous TIL or YoYoYo recap. The farewell `bye dove` calls
 `bye-bye-bye`, which writes the handoff and ends with that three-act recap.
-When a detour leaves the original purpose pending, Dove
-offers `sexy back` to return. In conversation it uses ordinary capitalization
+When a detour leaves the original purpose pending, Dove offers `sexy back` to
+return. In conversation it uses ordinary capitalization
 and lets the three beats guide the answer without repeating their labels. The
 quipu behind that turn shape is told in the
 [Presentation](docs/presentation.en.md).
@@ -332,38 +429,15 @@ Timberlake, because a quipu can be rolled up, and `bye-bye-bye` recalls
 
 ### The first benchmark finds brevity, not yet superiority
 
-A preliminary benchmark asked vanilla, Caveman and Dove to summarize six
-public-domain stories in exactly three paragraphs. The same GPT-6-based Codex
-runtime drafted every condition; its exact serving model and effort were not
-exposed. Summary bodies were counted with `tiktoken` 0.14.0 and `o200k_base`,
-so these figures are a consistent proxy rather than billed-token telemetry.
+Two runs compared vanilla, Caveman and Dove. In the first, six story summaries,
+Dove used 19% fewer tokens than vanilla and about the same as Caveman. In the
+second, on Sonnet at high effort, Caveman's summaries were 46% shorter than
+vanilla's, the full Dove Voice's 24% and the mini's 31%, while quality barely moved.
 
-| Condition | Spanish | English | Total |
-| --- | ---: | ---: | ---: |
-| Vanilla | 383 | 298 | 681 |
-| Caveman | 314 | 241 | 555 |
-| Dove | 303 | 248 | 551 |
-
-Dove used 19% fewer tokens than vanilla and 0.7% fewer than Caveman overall.
-Caveman was shorter in English; Dove was shorter in Spanish. Six
-style-conditioned drafts from one session cannot establish general quality,
-but they justify a controlled evaluation with independent runs. The complete
-prompts, sources, limitations and outputs live in the
-[benchmark record](references/cadencia-dove-token-benchmark.md).
-
-A second run used Sonnet at high effort, real token counts and a judge. Caveman
-wrote the shortest visible text, 46% under vanilla on summaries against 24% for
-the full Dove Voice and 31% for the mini. Quality barely moved: every summary kept
-its events, causes and ending, and faithfulness stayed within 1.42 to 1.75 of
-2. DeLaCase on by default made the mini think far longer, so its total output
-rose above vanilla; with DeLaCase off it stayed below. The
-[second run](references/cadencia-dove-token-benchmark.md#second-run-sonnet-at-high-effort-five-conditions-with-a-quality-check)
-lists its limits, among them twelve summaries per condition and a single judge.
-
-Neither run set a negative control beside its result: vanilla is a baseline,
-not a control built to fail or stay flat. [Experiments](rules/experiments.md)
-asks for one before a gauge counts as a measurement, so the next run should
-carry it.
+These are small samples with no negative control, which
+[Experiments](rules/experiments.md) asks for before a gauge counts as a
+measurement. The [benchmark record](references/cadencia-dove-token-benchmark.md)
+holds the figures, prompts and limits.
 
 ### Skills give recurring work a name
 
@@ -382,111 +456,19 @@ Each skill is one operation, and its linked file holds the details.
 | Code changes or a requirement changes an app's shape | [like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) | Applies code rules (`dev`) and reads its design workflow when a requirement changes the app's shape. |
 | `let's play cat and mouse`, `qa`, test an API against its spec, or run black-box smoke and fuzzy checks | [cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) | Verifies a spec or OpenAPI contract from outside (`qa` + `dev` loop) with chained IDs, seeded fuzzing, and plain-language questions. |
 | `free your mind`, `delega a Gemini` or `que lo razone Gemini` | [free-your-mind](.agents/skills/free-your-mind/SKILL.md) | Hands a code task's reasoning to your Gemini web session and applies the returned files without the client reading them. |
+| Connect project folders or shared files through symlinks | [joining-you](.agents/skills/joining-you/SKILL.md) | Applies a documented link layout, keeps one canonical source and validates every link. |
 | A change starts growing | [2-become-1](.agents/skills/2-become-1/SKILL.md) | Checks whether one intent still holds the change. |
 | Ask for pending stories | [long-story-short](.agents/skills/long-story-short/SKILL.md) | Sorts stories by what they wait on and distills the one you pick. |
 | Organize local changes into feature commits, split work into commits, or commit and push the changes | [push-it-to-the-limit](.agents/skills/push-it-to-the-limit/SKILL.md) | Groups and validates each feature, commits it, then pushes once to the configured upstream on any branch without another confirmation when Git accepts, and deploys or publishes through the project's own configured mechanism (e.g. GitHub pages); reports the destination and deploy result as warnings. |
 | `bye dove`, `chao dove`, `I'm done for now`, `let's wrap up`, `hasta aquí por hoy`, `lo dejamos aquí` or request a handoff | [bye-bye-bye](.agents/skills/bye-bye-bye/SKILL.md) | Writes the closing handoff, ends with a three-act TIL recap and stops. |
 | A secret may have entered history, such as an accidentally committed API key, or a vendor needs debranding | [dirrty](.agents/skills/dirrty/SKILL.md) | Detects, confirms and purges an exact value from files and history; also debrands vendor authorship as a last resort. |
 
-Supporting skills shape the work as it happens:
-[dove-voice](.agents/skills/dove-voice/SKILL.md) for conversation,
-[like-to-move-it](.agents/skills/like-to-move-it/SKILL.md) for code (`dev`) and requirement-led design, and
-[cat-and-mouse](.agents/skills/cat-and-mouse/SKILL.md) for contract QA and fuzzing.
-
 The [Session Diagram](patterns/the-lever-and-the-tape.md) connects these
 operations. A new request with its own intent starts its own work. Opening a
 session names the next step; publication and closing each need their own
 request.
 
-### Install Dove
-
-Choose the full Canon when you want the Dove agent, its skills and the rules,
-values and patterns those instructions refer to. Choose the mini skill when
-you only want Dove's concise conversational style in an existing project.
-
-#### CLI installer: `@joacorandom/dove`
-
-Wire the full Canon (`vendor/dove-canon` + symlinks) or install only
-`dove-voice-mini` interactively from the terminal:
-
-```sh
-npx @joacorandom/dove init
-npx @joacorandom/dove status
-npx @joacorandom/dove check .
-npx @joacorandom/dove check "the person guides the machine"
-```
-
-Directly from GitHub or locally via [build.sh](cli/build.sh) and [run.sh](cli/run.sh):
-
-```sh
-npx github:cangrejometralleta/dove-canon init
-./cli/build.sh && ./cli/run.sh --help
-```
-
-Contextual skill commands accept a string, file, or directory: `check`, `dirrty`, `growth`, `handoff` (aliases `yo`, `hey`, `hi` and `sup`), `join`, and `push`.
-
-#### Full Canon: clone or submodule
-
-Clone the repository:
-
-```sh
-git clone https://github.com/cangrejometralleta/dove-canon.git
-```
-
-Or add it to an existing project as a submodule:
-
-```sh
-git submodule add https://github.com/cangrejometralleta/dove-canon.git vendor/dove-canon
-```
-
-Then connect the shared agent and skills to the client's discovery folders.
-From the project root, for Claude code:
-
-```sh
-mkdir -p .claude
-ln -s ../vendor/dove-canon/.agents/agents .claude/agents
-ln -s ../vendor/dove-canon/.agents/skills .claude/skills
-```
-
-For Codex, connect the agent directory:
-
-```sh
-mkdir -p .codex
-ln -s ../vendor/dove-canon/.agents/agents .codex/agents
-```
-
-If you cloned the Canon directly into the project root instead of `vendor/`,
-use `../.agents/agents` and `../.agents/skills` as the link targets. The
-repository's own `.claude/agents`, `.claude/skills` and `.codex/agents` show
-this layout. Keep the Canon checkout in place: its relative links let the
-agent and skills read `AGENTS.md`, `RULES.md`, `VALUES.md` and `PATTERNS.md`.
-
-Update a submodule with:
-
-```sh
-git submodule update --remote vendor/dove-canon
-```
-
-#### Mini skill: install with `npx`
-
-To add only the portable short voice to a project:
-
-```sh
-npx skills add cangrejometralleta/dove-canon --skill dove-voice-mini
-```
-
-The mini is self-contained: it does not install the Dove agent or the rest of
-the Canon. To pin a published release, append its tag, for example:
-
-```sh
-npx skills add cangrejometralleta/dove-canon#v2.2.0 --skill dove-voice-mini
-```
-
-The full skill set may also be installed with `npx skills add`, but that does
-not install the agent or the Canon files its relative links point to. Use the
-clone or submodule route when you need the complete system.
-
-#### Publish the npm package
+### Publish the npm package
 
 The package is published as `@joacorandom/dove` to the public npm registry.
 Authenticate with `npm login` or `NODE_AUTH_TOKEN`, bump `package.json` to a
@@ -518,7 +500,7 @@ flowchart LR
 - `chaos/` has its own `.gitignore`, and only its example ships.
 - In a code project a decision lands in `docs/`, a rule in code held by a test, a promise in the API contract.
 
-An empty stories means the canon is current.
+An empty story list means the canon is current.
 [long-story-short](.agents/skills/long-story-short/SKILL.md) sorts them, one
 per turn.
 
