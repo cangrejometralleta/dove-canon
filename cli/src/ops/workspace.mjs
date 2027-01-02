@@ -18,62 +18,6 @@ function readGitLines(args, cwd) {
 }
 
 /**
- * Scan STORY.md and stories/ to rank pending Stories (stories-mini / long-story-short).
- */
-export function runStoriesTriage(rootDir) {
-  const resolved = path.resolve(rootDir);
-  const indexPath = path.join(resolved, 'STORY.md');
-  const storiesDir = path.join(resolved, 'stories');
-
-  const entries = [];
-  let declaredCount = null;
-
-  if (fs.existsSync(indexPath)) {
-    const lines = fs.readFileSync(indexPath, 'utf8').split(/\r?\n/);
-    for (const line of lines) {
-      const countMatch = line.match(/^(\d+)\s+active Stories/i);
-      if (countMatch) {
-        declaredCount = Number(countMatch[1]);
-      }
-
-      const itemMatch = line.match(/^-\s+\[([^\]]+)\]\(([^)]+)\)(.*)$/);
-      if (!itemMatch) continue;
-      const [, title, relPath, tail] = itemMatch;
-      const upperTail = tail.toUpperCase();
-      let status = 'READY';
-      if (upperTail.includes('BLOCKED')) status = 'BLOCKED';
-      else if (upperTail.includes('SPECULATIVE')) status = 'SPECULATIVE';
-
-      const absTarget = path.join(resolved, relPath);
-      const lineCount = fs.existsSync(absTarget)
-        ? fs.readFileSync(absTarget, 'utf8').split(/\r?\n/).length
-        : null;
-
-      entries.push({ title, path: relPath, status, lineCount });
-    }
-  }
-
-  const diskFiles = fs.existsSync(storiesDir)
-    ? fs.readdirSync(storiesDir).filter((name) => name.endsWith('.md')).sort()
-    : [];
-
-  const rankOrder = { READY: 0, SPECULATIVE: 1, BLOCKED: 2 };
-  const ranked = [...entries].sort((a, b) => {
-    const diff = rankOrder[a.status] - rankOrder[b.status];
-    if (diff !== 0) return diff;
-    return (a.lineCount ?? 999) - (b.lineCount ?? 999);
-  });
-
-  return {
-    hasIndex: fs.existsSync(indexPath),
-    declaredCount,
-    diskCount: diskFiles.length,
-    stories: ranked,
-    nextCandidate: ranked.find((item) => item.status === 'READY') || ranked[0] || null,
-  };
-}
-
-/**
  * Assess git working tree growth by area and file count (2-become-1 / change-growth).
  */
 export function runGrowthCheck(rootDir) {

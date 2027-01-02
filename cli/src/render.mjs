@@ -120,39 +120,6 @@ export function renderDirrtyOutput(report, theme) {
 }
 
 /**
- * Render Stories Mini triage list.
- */
-export function renderStoriesOutput(report, theme) {
-  if (!report.hasIndex) {
-    return renderBox([theme.muted('No STORY.md found in this directory.')], theme, {
-      title: theme.accent('Stories Mini'),
-    });
-  }
-
-  const countNote = report.declaredCount !== null
-    ? `${report.declaredCount} declared · ${report.diskCount} file(s) in stories/`
-    : `${report.stories.length} indexed · ${report.diskCount} file(s) in stories/`;
-
-  const lines = [theme.muted(countNote)];
-  for (const story of report.stories) {
-    const icon =
-      story.status === 'READY'
-        ? theme.ok('●')
-        : story.status === 'SPECULATIVE'
-          ? theme.accent('○')
-          : theme.warn('◐');
-    const size = story.lineCount ? theme.muted(` (${story.lineCount}L)`) : '';
-    lines.push(`${icon} ${padVisible(story.status, 12)} ${theme.ivory(story.title)}${size}`);
-  }
-  if (report.nextCandidate) {
-    lines.push('');
-    lines.push(`${theme.muted('Next candidate:')} ${theme.ivory(report.nextCandidate.path)}`);
-  }
-
-  return renderBox(lines, theme, { title: theme.accent('Stories Mini') });
-}
-
-/**
  * Render 2-Become-1 change growth summary.
  */
 export function renderGrowthOutput(report, theme) {
@@ -320,7 +287,6 @@ export function renderContextualCheckOutput(bundle, theme) {
     sections.push(renderStatusOutput(bundle.state, theme));
     sections.push(renderDirrtyOutput(bundle.dirrty, theme));
     if (bundle.growth) sections.push(renderGrowthOutput(bundle.growth, theme));
-    if (bundle.stories) sections.push(renderStoriesOutput(bundle.stories, theme));
     if (bundle.handoff) sections.push(renderHandoffOutput(bundle.handoff, theme));
   }
 

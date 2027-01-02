@@ -8,7 +8,6 @@ import {
   auditTranslationPair,
   runGrowthCheck,
   runHandoffCheck,
-  runStoriesTriage,
 } from './workspace.mjs';
 
 /**
@@ -79,14 +78,10 @@ export function runContextualCheck(target, cwd, { forceText = false, env = proce
   const state = inspectProjectState(classified.value);
   const dirrty = runDirrtyCheck(classified.value, { env });
   const growth = state.isGitRepo ? runGrowthCheck(classified.value) : null;
-  const stories = fs.existsSync(path.join(classified.value, 'STORY.md'))
-    ? runStoriesTriage(classified.value)
-    : null;
   const handoff = state.hasHandoff ? runHandoffCheck(classified.value) : null;
 
   const skillsApplied = ['joining-you', 'dirrty'];
   if (growth) skillsApplied.push('2-become-1');
-  if (stories) skillsApplied.push('stories-mini');
   if (handoff) skillsApplied.push('yo-yo-yo');
 
   return {
@@ -96,7 +91,6 @@ export function runContextualCheck(target, cwd, { forceText = false, env = proce
     state,
     dirrty,
     growth,
-    stories,
     handoff,
   };
 }

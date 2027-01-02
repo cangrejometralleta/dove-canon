@@ -15,7 +15,7 @@ import { renderDoveBanner } from './logo.mjs';
 import { runContextualCheck } from './ops/check.mjs';
 import { runDirrtyCheck } from './ops/dirrty.mjs';
 import { executePushPlan, inspectPushPlan } from './ops/push.mjs';
-import { runGrowthCheck, runHandoffCheck, runStoriesTriage } from './ops/workspace.mjs';
+import { runGrowthCheck, runHandoffCheck } from './ops/workspace.mjs';
 import {
   renderContextualCheckOutput,
   renderDirrtyOutput,
@@ -23,7 +23,6 @@ import {
   renderHandoffOutput,
   renderPushPlanOutput,
   renderStatusOutput,
-  renderStoriesOutput,
 } from './render.mjs';
 import { createSpinner, createTheme, detectColorMode, padVisible, renderBox } from './theme.mjs';
 
@@ -84,7 +83,6 @@ function printHelp(ctx) {
     `${padVisible(theme.ivory('dove skills'), 26)} ${theme.muted('List bundled Canon skills')}`,
     `${padVisible(theme.ivory('dove check <target>'), 26)} ${theme.muted('Run matching skills on a string, file, or directory')}`,
     `${padVisible(theme.ivory('dove dirrty [path]'), 26)} ${theme.muted('Audit trailers, .agents shape, and PURGE_VALUE')}`,
-    `${padVisible(theme.ivory('dove stories [dir]'), 26)} ${theme.muted('Rank pending Stories from STORY.md (stories-mini)')}`,
     `${padVisible(theme.ivory('dove growth [dir]'), 26)} ${theme.muted('Assess Git change growth (2-become-1)')}`,
     `${padVisible(theme.ivory('dove yo [dir]'), 26)} ${theme.muted('Compare .handoff.md with live Git state (yo-yo-yo)')}`,
     `${padVisible(theme.ivory('dove push [dir]'), 26)} ${theme.muted('Group, validate, commit, and push changes (push-it-to-the-limit)')}`,
@@ -378,12 +376,6 @@ export async function runDoveCli(argv, io = {}) {
       const report = runDirrtyCheck(target, { env });
       stdout.write(`${renderDirrtyOutput(report, ctx.theme)}\n`);
       return report.trailerHits.length > 0 || (report.secretReport?.matches ?? 0) > 0 ? 2 : 0;
-    }
-    if (command === 'stories' || command === 'stories-mini') {
-      const target = path.resolve(baseDir, positionals[1] || '.');
-      printBanner(ctx, `Stories in ${path.basename(target)}`);
-      stdout.write(`${renderStoriesOutput(runStoriesTriage(target), ctx.theme)}\n`);
-      return 0;
     }
     if (command === 'growth' || command === '2-become-1') {
       const target = path.resolve(baseDir, positionals[1] || '.');

@@ -386,7 +386,6 @@ Each skill is one operation, and its linked file holds the details.
 | `free your mind`, `delega a Gemini` or `que lo razone Gemini` | [free-your-mind](.agents/skills/free-your-mind/SKILL.md) | Hands a code task's reasoning to your Gemini web session and applies the returned files without the client reading them. |
 | A change starts growing | [2-become-1](.agents/skills/2-become-1/SKILL.md) | Checks whether one intent still holds the change. |
 | Ask for pending stories | [long-story-short](.agents/skills/long-story-short/SKILL.md) | Sorts stories by what they wait on and distills the one you pick. |
-| Ask for a quick task review | [stories-mini](.agents/skills/stories-mini/SKILL.md) | Checks stories and other project sources, then ranks work by priority and complexity. |
 | Organize local changes into feature commits, split work into commits, or commit and push the changes | [push-it-to-the-limit](.agents/skills/push-it-to-the-limit/SKILL.md) | Groups and validates each feature, commits it, then pushes once to the configured upstream on any branch without another confirmation when Git accepts, and deploys or publishes through the project's own configured mechanism (e.g. GitHub pages); reports the destination and deploy result as warnings. |
 | `bye dove`, `chao dove`, `I'm done for now`, `let's wrap up`, `hasta aquí por hoy`, `lo dejamos aquí` or request a handoff | [bye-bye-bye](.agents/skills/bye-bye-bye/SKILL.md) | Expands the checkpoint into a closing handoff, ends with a three-act TIL recap and stops. |
 | A secret may have entered history, such as an accidentally committed API key, or a vendor needs debranding | [dirrty](.agents/skills/dirrty/SKILL.md) | Detects, confirms and purges an exact value from files and history; also debrands vendor authorship as a last resort. |
@@ -426,7 +425,7 @@ npx github:cangrejometralleta/dove-canon init
 ./cli/build.sh && ./cli/run.sh --help
 ```
 
-Contextual skill commands accept a string, file, or directory: `check`, `dirrty`, `stories`, `growth`, `handoff` (aliases `yo`, `hey`, `hi` and `sup`), `join`, and `push`.
+Contextual skill commands accept a string, file, or directory: `check`, `dirrty`, `growth`, `handoff` (aliases `yo`, `hey`, `hi` and `sup`), `join`, and `push`.
 
 #### Full Canon: clone or submodule
 

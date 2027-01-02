@@ -395,7 +395,6 @@ Cada skill es una operación, y su archivo enlazado guarda los detalles.
 | `free your mind`, `delega a Gemini` o `que lo razone Gemini` | [free-your-mind](.agents/skills/free-your-mind/SKILL.md) | Delega el razonamiento de una tarea de código a tu sesión web de Gemini y aplica los archivos devueltos sin que el cliente los lea. |
 | Un cambio empieza a crecer | [2-become-1](.agents/skills/2-become-1/SKILL.md) | Revisa si una sola intención aún sostiene el cambio. |
 | Pedir las stories pendientes | [long-story-short](.agents/skills/long-story-short/SKILL.md) | Ordena las stories por lo que esperan y destila la que elijas. |
-| Pedir una revisión rápida de tareas | [stories-mini](.agents/skills/stories-mini/SKILL.md) | Revisa las historias y otras fuentes del proyecto, y ordena el trabajo por prioridad y complejidad. |
 | Organizar cambios en commits por feature, separar el trabajo en commits o commitear y pushear | [push-it-to-the-limit](.agents/skills/push-it-to-the-limit/SKILL.md) | Agrupa y valida cada feature, la commitea y luego pushea una vez al upstream configurado en cualquier rama, sin confirmación adicional si Git lo acepta, y luego hace deploy o publica con el mecanismo que el proyecto ya tiene configurado (p. ej. GitHub pages); avisa el destino y el resultado del deploy como advertencias. |
 | `bye dove`, `chao dove`, `I'm done for now`, `let's wrap up`, `hasta aquí por hoy`, `lo dejamos aquí` o pedir un handoff | [bye-bye-bye](.agents/skills/bye-bye-bye/SKILL.md) | Expande el checkpoint, termina con un resumen TIL de tres actos y se detiene. |
 | Un secreto pudo entrar al historial, como una API key commiteada por error, o hay que quitar la marca de un vendor | [dirrty](.agents/skills/dirrty/SKILL.md) | Detecta, confirma y purga un valor exacto de archivos e historial; también quita la autoría de vendors como último recurso. |
@@ -435,7 +434,7 @@ npx github:cangrejometralleta/dove-canon init
 ./cli/build.sh && ./cli/run.sh --help
 ```
 
-Los comandos contextuales aceptan una cadena, archivo o directorio: `check`, `dirrty`, `stories`, `growth`, `handoff` (alias `yo`, `hey`, `hi` y `sup`), `join` y `push`.
+Los comandos contextuales aceptan una cadena, archivo o directorio: `check`, `dirrty`, `growth`, `handoff` (alias `yo`, `hey`, `hi` y `sup`), `join` y `push`.
 
 #### Canon completo: clone o submodule
 

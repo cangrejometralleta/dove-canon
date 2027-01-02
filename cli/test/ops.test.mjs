@@ -8,7 +8,7 @@ import { runContextualCheck } from '../src/ops/check.mjs';
 import { auditMarkdownFile, checkString } from '../src/ops/text.mjs';
 import { runDirrtyCheck } from '../src/ops/dirrty.mjs';
 import { executePushPlan, inspectPushPlan } from '../src/ops/push.mjs';
-import { auditCodeFile, runGrowthCheck, runStoriesTriage } from '../src/ops/workspace.mjs';
+import { auditCodeFile, runGrowthCheck } from '../src/ops/workspace.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 const tempDirs = [];
@@ -95,14 +95,7 @@ describe('Dirrty and code audit operations', () => {
   });
 });
 
-describe('Workspace triage and contextual check router', () => {
-  it('triages active Stories in STORY.md', () => {
-    const triage = runStoriesTriage(REPO_ROOT);
-    assert.equal(triage.hasIndex, true);
-    assert.ok(triage.stories.length > 0);
-    assert.equal(triage.nextCandidate.status, 'READY');
-  });
-
+describe('Workspace checks and contextual router', () => {
   it('assesses Git growth on the repository root', () => {
     const growth = runGrowthCheck(REPO_ROOT);
     assert.equal(growth.isGitRepo, true);
@@ -121,7 +114,7 @@ describe('Workspace triage and contextual check router', () => {
 
     const dirBundle = runContextualCheck('.', REPO_ROOT);
     assert.equal(dirBundle.kind, 'directory');
-    assert.ok(dirBundle.skillsApplied.includes('stories-mini'));
+    assert.ok(dirBundle.skillsApplied.includes('2-become-1'));
 
     const out = makeMemoryStream();
     const code = await runDoveCli(['check', 'getUserAccountDataById', '--no-logo', '--plain'], {
