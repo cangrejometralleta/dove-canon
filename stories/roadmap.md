@@ -21,6 +21,6 @@ continuation of `The Guest you can Evict`. Wait until it exists.
 
 We question whether our own harness is useful, and only a test answers that.
 Each skill gets cases with a blank arm and negative controls, as
-[next-episode](../tests/agents/next_episode/run.py) has.
+[the agent tests](../tests/agents/README.md) have.
 What cannot show its gain is a candidate to leave,
 as [DeLaCase](../references/delacase-history.md) did.

@@ -1,0 +1,2 @@
+{"recorded_at": "2027-01-02", "models": ["claude-sonnet-5-6"], "reps": 1, "facts": 8, "note": "first real session; the resume arm read the real repository and does not count", "recalled": {"git": 3, "handoff": 5}}
+{"recorded_at": "2027-01-02", "models": ["claude-sonnet-5-6"], "reps": 1, "facts": 8, "note": "second real session, with pending work", "recalled": {"git": 2, "handoff": 8, "resume": 7}}

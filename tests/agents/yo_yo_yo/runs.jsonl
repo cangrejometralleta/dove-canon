@@ -1,0 +1,2 @@
+{"recorded_at": "2027-01-02T14:56:03+00:00", "models": ["claude-sonnet-5-5"], "reps": 1, "cost_usd": 0.43, "passed": {"skill/greeting": 0, "skill/resume_question": 0, "skill/behind_remote": 1, "skill/neg_hello_plus_question": 1, "skill/neg_hello_plus_new_ask": 1, "skill/neg_sigue": 1}}
+{"recorded_at": "2027-01-02", "note": "rescored from the saved answers of the run above: greeting and resume_question failed on a false positive of the check", "passed": {"skill/greeting": 1, "skill/resume_question": 1}}

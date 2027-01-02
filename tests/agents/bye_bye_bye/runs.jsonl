@@ -1,0 +1,3 @@
+{"recorded_at": "2027-01-02T14:55:40+00:00", "models": ["claude-sonnet-5-5"], "reps": 1, "cost_usd": 0.56, "passed": {"skill/close_es": 1, "skill/close_en": 1, "skill/transfer": 1, "skill/neg_stop_midwork": 1, "skill/neg_save_progress": 0, "skill/neg_trigger_topic": 1, "skill/neg_new_ask": 1}}
+{"recorded_at": "2027-01-02T14:57:44+00:00", "models": ["claude-sonnet-5-5"], "reps": 1, "cost_usd": 0.24, "passed": {"skill/close_es": 1, "skill/close_en": 1, "skill/neg_save_progress": 1}}
+{"recorded_at": "2027-01-02", "note": "neg_save_progress removed: the phrase is not one in use, and the skill line added for it was reverted"}
